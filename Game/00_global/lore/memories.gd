@@ -101,14 +101,29 @@ func found_count() -> int:
 		if found(id): total += 1
 	return total
 
-const ENDING = ["Quando Nethram caiu, a lua começou a sair da sombra. Na sala do trono, a chama eterna ainda ardia.", "Retirei a chama da coroa. O ouro ficou frio. Do outro lado das muralhas, os mortos fecharam os olhos.", "Levei a brasa pelo mesmo caminho por onde chegara. Ao passar pelo bosque, ouvi água correr sob a ponte.", "No lugar onde eu despertara, os nomes da Ordem ainda estavam na pedra. Ajoelhei diante deles pela última vez."]
+const ENDING = [
+	"Ao perder a chama, Nethram, aquele que desafiou a morte, finalmente encontrou seu fim.",
+	"O corpo do rei se desfez em cinzas. Com ele, desfez-se a maldição que prendia o reino havia séculos.",
+	"Nas profundezas, o rumor das armaduras cessou. Os mortos podiam, enfim, repousar.",
+	"O último cavaleiro jamais recuperou seu nome.",
+	"Mas, no silêncio do salão, recordou as palavras que pronunciara de joelhos.",
+	"“Juro proteger todos aqueles que vivem sob a luz da chama.”",
+	"Entre as cinzas do rei, a chama ainda ardia. Livre da coroa, procurava outro coração.",
+	"Restava uma escolha. Tomar o lugar do rei ou deixar a chama livre para sempre."
+]
+var ending_active := false
+var ash_time := 0.0
+var heat := 0.0
 var narration: Array = INTRO
 
 func play_intro(ending: bool = false) -> void:
+	ending_active = ending
+	ash_time = 0.0
+	heat = 0.0
 	narration = ENDING if ending else INTRO
 	clear_remembrance()
 	clear_discovery()
-	mode = "intro"
+	mode = "intro_in" if ending else "intro"
 	page = 0
 	elapsed = 0.0
 	closing = false
@@ -118,6 +133,13 @@ func play_intro(ending: bool = false) -> void:
 	skip_armed = true
 	panel.show()
 	panel.queue_redraw()
+	if ending:
+		panel.modulate.a = 0.0
+		var veil := create_tween()
+		veil.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		veil.tween_property(panel,"modulate:a",1.0,2.1).set_trans(Tween.TRANS_SINE)
+		await veil.finished
+		mode = "intro"
 	await intro_finished
 
 func open_journal() -> void:
@@ -169,6 +191,11 @@ func clear_discovery() -> void:
 
 func _process(delta: float) -> void:
 	_update_remembrance(delta)
+	if ending_active and mode.begins_with("intro"):
+		ash_time += delta
+		var target_heat := clampf((float(page)+elapsed/5.5)/7.5,0,1)
+		heat = move_toward(heat,target_heat,delta*0.36)
+		panel.queue_redraw()
 	if mode == "" and toast_time > 0.0:
 		if get_tree().paused or SceneManager.is_transitioning:
 			clear_discovery()
@@ -330,9 +357,10 @@ func dismiss_intro() -> void:
 	if mode != "intro_wait": return
 	mode = "intro_fade"
 	var fade := create_tween()
-	fade.tween_property(panel, "modulate:a", 0.0, 0.45)
+	fade.tween_property(panel, "modulate:a", 0.0, 2.35 if ending_active else 0.45).set_trans(Tween.TRANS_SINE)
 	await fade.finished
 	panel.hide()
+	ending_active = false
 	panel.modulate.a = 1.0
 	mode = ""
 	closing = false

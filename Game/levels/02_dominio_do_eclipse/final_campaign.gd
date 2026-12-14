@@ -18,7 +18,7 @@ func _record_victory() -> void:
 	if is_instance_valid(hero):
 		hero.respawn_grace_remaining = 10.0
 		hero.set_boss_transition_lock(self,true)
-	await get_tree().create_timer(5.5,false).timeout
+	await get_tree().create_timer(2.95,false).timeout
 	if not is_inside_tree(): return
 	if not saved: SaveManager.record_victory()
 	await Memories.play_intro(true)

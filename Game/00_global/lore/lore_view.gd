@@ -65,17 +65,42 @@ func _draw() -> void:
 		return
 	match manager.mode:
 		"intro": draw_intro()
-		"intro_wait", "intro_fade": draw_rect(Rect2(0,0,480,270),Color("09080b"))
+		"intro_in", "intro_wait", "intro_fade":
+			if manager.ending_active: draw_last_ashes()
+			else: draw_rect(Rect2(0,0,480,270),Color("09080b"))
 		"reading": draw_reading()
 		"journal": draw_journal()
 		"":
 			if manager.toast_time > 0.0 and manager.toast_id >= 0: draw_discovery()
 
+func draw_last_ashes() -> void:
+	var clock: float = manager.ash_time
+	var heat: float = manager.heat
+	draw_rect(Rect2(0,0,480,270),Color("09090b").lerp(Color("20090e"),heat))
+	for i in range(15):
+		draw_circle(Vector2(240,286),255-i*15,Color(1,0.13,0.015,0.013*heat))
+	for i in range(185):
+		var speed := 6.0+float(i*13%21)
+		var y := 280.0-fposmod(i*131.0+clock*speed,300.0)
+		var x := fposmod(i*197.0+clock*4+sin(i+clock*0.77)*16,500.0)-10.0
+		var glow := 0.6+0.4*sin(i*13+clock*2)
+		var ash := Color("423f40").lerp(Color("bab5af"),glow)
+		var ember := Color("dc1835").lerp(Color("ff9b25"),glow)
+		var tint := ash.lerp(ember,heat)
+		var pos := Vector2(x,y)
+		var visibility := 0.23 if absf(y-130)<43 and absf(x-240)<178 else 0.86
+		if i%3==0: draw_circle(pos,3.4,Color(ember,heat*visibility*0.15))
+		draw_line(pos,pos+Vector2(sin(i+clock)*1.6,1+i%3),Color(tint,visibility*(0.5+0.5*glow)),1.4 if i%5==0 else 1.0)
+
 func draw_intro() -> void:
-	draw_rect(Rect2(0,0,480,270),Color("09080b"))
-	draw_ash(manager.particle_style)
+	if manager.ending_active:
+		draw_last_ashes()
+	else:
+		draw_rect(Rect2(0,0,480,270),Color("09080b"))
+		draw_ash(manager.particle_style)
 	var a := clampf(manager.elapsed/0.65,0,1) * clampf((5.5-manager.elapsed)/0.65,0,1)
 	var color := RED if manager.page in [2,7] else CREAM
+	if manager.ending_active: color = Color("d4ceca").lerp(Color("ffdda5"),manager.heat)
 	wrap_text(str(manager.narration[manager.page]),Rect2(62,74,356,112),15,Color(color,a),true)
 	draw_string(TITLE,Vector2(22,250),"E  •  AVANÇAR",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
 	if manager.skip_hint_time > 0.0:

@@ -2,13 +2,12 @@ extends Control
 ## The last walk uses the same movement and interaction bindings as the campaign.
 const FONT := preload("res://general/fonts/alagard.ttf")
 const HERO := preload("res://player/sprites/hero_v29.png")
-const STONE := preload("res://00_global/lore/memorial_v3/20.png")
-const SWORD := preload("res://00_global/lore/memorial_v3/11.png")
-const WOODS := preload("res://levels/01_terras_abandonadas/art/v71/01_vila_trees2.png")
+const HALL := preload("res://environment/salao_trono_carmesim/arte/arquitetura_blood.png")
+const FLOOR_ART := preload("res://environment/salao_trono_carmesim/arte/piso_blood.png")
 const GOLD := Color("ffdb91")
 const IVORY := Color("fff0d4")
-const SHRINE := 324.0
-const FLOOR_Y := 215.0
+const SHRINE := 240.0
+const FLOOR_Y := 228.0
 const NIGHT := Color("151225")
 var x := 64.0
 var facing := 1
@@ -23,7 +22,8 @@ var memories := 0
 var shortcuts := 0
 var story: Array[String] = []
 var back := Button.new()
-var rubble := PackedVector2Array()
+var flame := ColorRect.new()
+var fire := ShaderMaterial.new()
 
 func _ready() -> void:
 	var p := get_tree().get_first_node_in_group("Player")
@@ -36,18 +36,21 @@ func _ready() -> void:
 	saved = bool(SaveManager.read_save_data().get("persistent_data",{}).get("guardian:ultima_vigilia",false))
 	for key in ["ecos","cinzas"]:
 		if SaveManager.persistent_data.get("switch:"+key,false): shortcuts += 1
-	story.append("A última brasa ainda ardia na palma da minha mão.")
-	story.append("Por um instante, tive medo de abrir os dedos.")
+	story.append("A chama pulsava no ritmo do meu coração.")
+	story.append("Por um instante, senti o peso da coroa.")
 	if complete:
-		story.append("Então ouvi meus irmãos. Desta vez, lembro cada voz.")
-		story.append("“Você jurou proteger quem vivia sob a luz.”")
+		story.append("E ouvi seis vozes repetirem meu juramento.")
+		story.append("Desta vez, pude me despedir.")
 	else:
-		story.append("Na vila, alguém abriu uma janela.")
-	story.append("Soltei a brasa. Ao longe, um sino chamou os vivos.")
-	story.append("Pela primeira vez em séculos, o reino amanheceu.")
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 760
-	for i in range(135): rubble.append(Vector2(rng.randi_range(0,479),rng.randi_range(1,15)))
+		story.append("Senti o ferro ceder sob os dedos.")
+	story.append("Deixei que a chama seguisse seu caminho.")
+	story.append("Pelas frestas do salão, entrou a manhã.")
+	fire.shader = preload("res://levels/eternal_fire.gdshader")
+	flame.material = fire
+	flame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flame.size = Vector2(178,190)
+	flame.position = Vector2(SHRINE-89,40)
+	add_child(flame)
 	back.text = "Voltar ao menu"
 	back.position = Vector2(161,231)
 	back.size = Vector2(158,26)
@@ -71,12 +74,12 @@ func _return_to_title() -> void:
 	await SceneManager.transition_scene("res://tile_screen/title_screen.tscn","",Vector2.ZERO,"up")
 
 func _input(event: InputEvent) -> void:
-	if leaving or SceneManager.is_transitioning or event.is_echo(): return
+	if leaving or SceneManager.is_transitioning or Memories.mode != "" or event.is_echo(): return
 	if not (event.is_action_pressed("action") or event.is_action_pressed("ui_accept")): return
 	get_viewport().set_input_as_handled()
 	if finished:
 		_return_to_title()
-	elif elapsed < 0 and absf(x-SHRINE) < 44:
+	elif elapsed < 0 and absf(x-SHRINE) < 80:
 		walking = false
 		elapsed = 0.0
 		facing = 1
@@ -87,16 +90,22 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if SceneManager.is_transitioning or leaving: return
 	clock += delta
+	fire.set_shader_parameter("age",clock)
+	fire.set_shader_parameter("freedom",_release())
+	flame.position.y = 40.0-24.0*_release()+sin(clock*1.7)*2.0
+	if Memories.mode != "":
+		queue_redraw()
+		return
 	if elapsed < 0:
 		var direction := Input.get_axis("left","right")
 		if direction == 0: direction = Input.get_axis("ui_left","ui_right")
-		walking = absf(direction)>0.05
+		walking = absf(direction)>0.05 and (direction<0 and x>24 or direction>0 and x<SHRINE-62)
 		if walking:
 			facing = 1 if direction>0 else -1
-			x = clampf(x+direction*delta*86.0,24,SHRINE-24)
+			x = clampf(x+direction*delta*86.0,24,SHRINE-62)
 	elif not finished:
 		elapsed += delta
-		x = move_toward(x,SHRINE-34,32.0*delta)
+		x = move_toward(x,SHRINE-62,32.0*delta)
 		if elapsed >= story.size()*4.5:
 			finished = true
 			back.show()
@@ -114,55 +123,73 @@ func _knight(at: float,frame: int,side: int,tint: Color) -> void:
 	draw_texture_rect_region(HERO,Rect2(-40,-40,80,80),src,tint)
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
-func _horizon(dawn: float) -> void:
-	var forest := preload("res://levels/01_terras_abandonadas/art/01_vila_bg.png")
-	draw_texture_rect_region(forest,Rect2(0,0,480,216),Rect2(200,0,480,198),Color("8b8197").lerp(Color("ffdeab"),dawn))
-	draw_rect(Rect2(0,0,480,216),Color(0.09,0.04,0.16,0.26*(1.0-dawn)))
-	for band in range(24):
-		draw_rect(Rect2(0,band*9,480,9),Color(1.0,0.62,0.31,dawn*0.22*(1.0-band/24.0)))
+func _release() -> float:
+	var start := (story.size()-2)*4.5
+	return smoothstep(start-1.2,start+3.5,elapsed)
 
 func _draw() -> void:
-	var dawn := smoothstep(0,story.size()*4.5-4,elapsed)
-	_horizon(dawn)
-	draw_texture_rect_region(preload("res://levels/01_terras_abandonadas/art/01_vila_terrain.png"),Rect2(0,FLOOR_Y,480,58),Rect2(180,240,480,58))
-	for i in range(42):
-		var pos := Vector2(fposmod(31*i+clock*6,480),FLOOR_Y-fposmod(75*i+clock*(8+i%9),170))
-		draw_rect(Rect2(pos,Vector2(1,2)),Color(GOLD,0.45+0.32*sin(clock*2+i)))
-	draw_texture(STONE,Vector2(SHRINE-32,FLOOR_Y-55))
-	draw_texture(SWORD,Vector2(142,FLOOR_Y-55))
-	_knight(x,12+int(clock*10)%8 if walking else 0,facing,Color.WHITE)
+	var light := _release()
+	var tint := Color("b2a3b0").lerp(Color("ffdb9c"),light)
+	draw_texture_rect(HALL,Rect2(0,0,480,FLOOR_Y),false,tint)
+	draw_texture_rect(FLOOR_ART,Rect2(0,FLOOR_Y,480,42),false,tint)
+	draw_rect(Rect2(0,0,480,270),Color(0.045,0.018,0.065,0.35-light*0.18))
+	for i in range(12):
+		var left := float(i*51-60)+sin(clock*0.33+i)*6
+		var beam := PackedVector2Array([Vector2(left,0),Vector2(left+10,0),Vector2(left-35,228),Vector2(left-83,228)])
+		draw_colored_polygon(beam,Color(1,0.84,0.44,light*0.1))
+	var origin := Vector2(SHRINE,155-24*light)
+	var gold := Color("ff3d19").lerp(Color("ffdd72"),light)
+	for i in range(16):
+		draw_circle(origin,112-i*6,Color(gold,0.014+0.008*light))
+		draw_rect(Rect2(240-i*4,228+i*2,i*8,2),Color(gold,(1.0-i/16.0)*0.46))
+	for i in range(110):
+		var phase := fposmod(i*0.618+clock*(0.12+0.013*(i%7)),1.0)
+		var drift := sin(i*17.0+phase*3.0+clock*0.4)
+		var width := (15.0+phase*66.0)*(1.0+light*2.2)
+		var at := Vector2(240+drift*width,220-phase*234)
+		draw_line(at,at+Vector2(drift,2+i%3),Color(gold,sin(phase*PI)*0.87),1)
+	for side in [-1,1]:
+		var previous := Vector2(240+side*30,155)
+		for j in range(20):
+			var t := j/19.0
+			var drop := smoothstep(0.0,0.74,light)*pow(1.0-t,2.0)
+			var at := Vector2(240+side*(30+t*124+drop*30),155+t*73+sin(t*PI)*19+drop*86)
+			var angle: float = (at-previous).angle() if j>0 else side*0.8
+			previous = at
+			var opacity := 1.0-smoothstep(0.05,0.8,light)
+			draw_set_transform(at,angle,Vector2(1.0,0.48 if j%2 else 1.0))
+			var link := PackedVector2Array()
+			for k in range(17):
+				var a := k*TAU/16
+				link.append(Vector2(6.6*cos(a),3.3*sin(a)))
+			draw_polyline(link,Color("180e1c",opacity),3.0,true)
+			draw_polyline(link,Color("aa7260",opacity),1.25,true)
+			draw_line(Vector2(-3,-3),Vector2(3,-3),Color("ffe5ad",opacity*0.8),0.9)
+			draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
+		if light>0:
+			for i in range(55):
+				var phase := fposmod(i*0.618+clock*0.16,1.0)
+				var at := Vector2(240+side*(26+phase*170),155-90*phase+sin(phase*5)*25+sin(i*87.1)*phase*48)
+				draw_line(at,at+Vector2(side*3,-2),Color(1,0.86,0.47,light*sin(PI*phase)),1.2)
 	if complete and elapsed >= 7:
 		var alpha := smoothstep(7,10,elapsed)*(1.0-smoothstep(16,20,elapsed))
-		for at in [51,92,134,206,389,435]:
-			_knight(at,0,1 if at<SHRINE else -1,Color(0.68,0.91,1.0,alpha*0.63))
-	var release_time := (story.size()-2)*4.5
-	var offering := smoothstep(release_time,release_time+2.8,elapsed)
-	var light := Vector2(x+facing*14,FLOOR_Y-30).lerp(Vector2(SHRINE,161),offering)
-	var height := 18.0+offering*14.0
-	for i in range(9):
-		draw_circle(light-Vector2(0,9),48-i*5,Color(1,0.55,0.12,0.038))
-	for i in range(3):
-		var h := height*(1.0-i*0.24)
-		var radius := h*0.34
-		var sway := sin(clock*6+i)*h*0.18
-		var tongue := PackedVector2Array([light+Vector2(-radius,0),light+Vector2(-radius,-h*0.46),light+Vector2(sway,-h),light+Vector2(radius*0.35,-h*0.55),light+Vector2(radius,-h*0.65),light+Vector2(radius,0),light+Vector2(0,3)])
-		draw_colored_polygon(tongue,[Color("f36737"),Color("ffc14f"),Color("fff3bb")][i])
-	for i in range(10):
-		var rise := fposmod(clock*17+i*9,48)
-		draw_circle(light+Vector2(sin(clock+i+rise*0.09)*8,-rise),1,Color(1,0.8,0.45,1.0-rise/48.0))
+		for at in [40,86,133,347,394,440]:
+			_knight(at,0,1 if at<SHRINE else -1,Color(1.0,0.88,0.65,alpha*0.72))
+	_knight(x,12+int(clock*10)%8 if walking else 0,facing,Color.WHITE)
+	draw_rect(Rect2(0,231,480,39),Color(NIGHT,0.68))
 	if finished:
 		draw_rect(Rect2(0,0,480,82),Color(NIGHT,0.51))
-		_caption("EPÍLOGO    •    CINZAS DA VIGÍLIA",22,11,GOLD)
+		_caption("A VIGÍLIA TERMINOU",22,11,GOLD)
 		_caption("Os nomes da Ordem" if complete else "A primeira aurora",50,23,IVORY)
 		_caption("Lembranças  %d / 6      •      Atalhos secretos  %d / 2" % [memories,shortcuts],71,12,GOLD)
 		if not saved: _caption("Não foi possível registrar a vitória.",105,12,IVORY)
 	elif elapsed < 0:
 		_caption("EPÍLOGO",29,12,GOLD)
 		_caption("O último juramento",55,22,IVORY)
-		_caption("[E]  Devolver a brasa" if absf(x-SHRINE)<44 else "A / D    •    Caminhe até o memorial",248,13,GOLD)
+		_caption("[E]  Libertar a chama" if absf(x-SHRINE)<44 else "A / D    •    Aproxime-se da chama",248,13,GOLD)
 	else:
 		var index := mini(story.size()-1,int(elapsed/4.5))
 		var t := fmod(elapsed,4.5)
 		var alpha := smoothstep(0,0.55,t)*(1.0-smoothstep(4,4.5,t))
-		_caption(story[index],48,15,Color(IVORY,alpha))
+		_caption(story[index],34,15,Color(IVORY,alpha))
 		_caption("E    •    Avançar",248,11,GOLD)
