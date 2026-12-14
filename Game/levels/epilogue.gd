@@ -43,19 +43,49 @@ var started := false
 var marker := 0
 var marks := []
 const CREDITS := [
-	["CINZAS DA VIGÍLIA",21],
-	["Criação e direção",12],
-	["Gabriel Oliveira Bhering",19],
-	["Arte de Nethram",12],
-	["artistworld",16],
-	["Efeitos visuais",12],
-	["Frakassets   ·   Willosuna",16],
-	["NogitsuneGurl   ·   Versaforge",16],
-	["PVFX Foundry",16],
-	["Motor de jogo",12],
-	["Godot Engine",16],
-	["A todos que caminharam conosco",12],
-	["Obrigado por jogar",19]
+	["CINZAS DA VIGÍLIA", 21],
+	["2026", 14],
+	["CRIAÇÃO E DIREÇÃO", 12],
+	["Gabriel Oliveira Bhering", 16],
+	["GAME DESIGN E NARRATIVA", 12],
+	["Gabriel Oliveira Bhering", 16],
+	["PROGRAMAÇÃO E DESENVOLVIMENTO", 12],
+	["Gabriel Oliveira Bhering", 16],
+	["DIREÇÃO ARTÍSTICA E SONORA", 12],
+	["Gabriel Oliveira Bhering", 16],
+	["BASE TÉCNICA E RECURSOS ORIGINAIS", 12],
+	["Michael Games (Michael Malaska)", 16],
+	["Metroidvania Forge", 16],
+	["ARTE ORIGINAL DOS CHEFES", 12],
+	["Nihros — oliveiramiro2", 16],
+	["Malgar — chierit", 16],
+	["Rei Nethram — artistworld", 16],
+	["ARTE DE INIMIGOS E GUARDIÕES", 12],
+	["CreativeKind · KiyoZ · Ansimuz", 16],
+	["LuizMelo · Mattz Art · MonoPixelArt", 16],
+	["EFEITOS VISUAIS", 12],
+	["Frakassets · Willosuna · NogitsuneGurl", 16],
+	["Versaforge · Frostwindz · Mira Forge", 16],
+	["Pimen · mrgolddevk4 · PVFX Foundry — Pixel VFX Studio", 16],
+	["TIPOGRAFIA", 12],
+	["Alagard — Hewett Tsoi (Pix3M)", 16],
+	["DIREÇÃO E EDIÇÃO MUSICAL", 12],
+	["Gabriel Oliveira Bhering", 16],
+	["GERAÇÃO DE TRILHA SONORA", 12],
+	["Stable Audio 3 — Stability AI", 16],
+	["GERAÇÃO DE EFEITOS SONOROS", 12],
+	["ElevenLabs Sound Effects", 16],
+	["elevenlabs.io", 16],
+	["ASSISTÊNCIA DE INTELIGÊNCIA ARTIFICIAL", 12],
+	["ChatGPT e Codex — OpenAI", 16],
+	["MOTOR DE JOGO", 12],
+	["Godot Engine — Licença MIT", 16],
+	["PROJETO ACADÊMICO", 12],
+	["Universidade Federal de Ouro Preto", 16],
+	["Design e Desenvolvimento de Jogos", 16],
+	["2026", 16],
+	["A todos que mantêm viva a chama da criação.", 14],
+	["Obrigado por jogar.", 19]
 ]
 var back := Button.new()
 var hall_light := ShaderMaterial.new()
@@ -234,7 +264,7 @@ func _tribute() -> void:
 		draw_texture_rect(halo,Rect2(target-Vector2(31,22),Vector2(62,66)),false,Color(1,0.53,0.08,warmth*0.24))
 
 func _spacing(px: int) -> float:
-	return 27.0 if px==12 else (74.0 if px>=19 else 39.0)
+	return 21.0 if px==12 else (36.0 if px>=19 else 27.0)
 
 func _credits() -> void:
 	var fade := smoothstep(0,2.4,elapsed-CREDITS_START)

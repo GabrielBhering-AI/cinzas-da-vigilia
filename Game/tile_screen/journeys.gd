@@ -197,10 +197,14 @@ func _draw():
 		return
 	if mode==2:
 		draw_rect(Rect2(72,0,336,270),INK)
-		var y:=26
-		for line in preload("res://levels/epilogue.gd").CREDITS:
-			label("Arte de personagem" if line[0]=="Arte de Nethram" else line[0],80,y,320,16 if line[1]>=19 else 12,GOLD if line[1]==12 else PALE)
-			y+=20 if line[1]>=19 else 16
+		const ROLL=preload("res://levels/epilogue.gd").CREDITS
+		var y:=31.0-fmod(maxf(0.,clock-1.5)*20.,ROLL.size()*24.+180.)
+		for line in ROLL:
+			if y>10 and y<222:
+				var tint:Color=GOLD if line[1]==12 else PALE
+				tint.a*=smoothstep(10.,28.,y)*smoothstep(222.,205.,y)
+				label(line[0],80,roundi(y),320,16 if line[1]>=19 else (11 if line[1]==12 else 14),tint)
+			y+=24.
 		action(0,"Voltar")
 		return
 	var center:=307 if style==8 else 240
