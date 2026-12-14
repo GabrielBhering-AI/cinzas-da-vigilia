@@ -78,7 +78,7 @@ func _ready() -> void:
 	boss._rest()
 	player.is_invulnerable = false
 	player.dash_invulnerable = false
-	player.slam_invulnerable = false
+
 	var player_hp: float = player.hp
 	check(boss._damage_in_rect(player.global_position + Vector2(0, -28), Vector2(50, 60), 2.0), "attack hits player through real combat")
 	check(player.hp == player_hp - 2.0, "player damage value")
@@ -104,7 +104,7 @@ func _ready() -> void:
 	var wave: Dictionary = boss.waves[0]
 	player.is_invulnerable = false
 	player.dash_invulnerable = false
-	player.slam_invulnerable = false
+
 	player.global_position = Vector2(wave.pos.x, boss.ground_y - 102.0)
 	check(boss._damage_in_rect(wave.pos, Vector2(40, wave.height), boss.impact_damage), "normal jump apex intersects tall wave")
 	player.is_invulnerable = false

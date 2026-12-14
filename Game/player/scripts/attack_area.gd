@@ -49,12 +49,12 @@ func flip( direction_x : float ) -> void:
 		scale.x = -1
 	pass
 
-# Only sword/slam owned by Player; at most one essence reward per target per swing.
+# Only sword owned by Player; at most one essence reward per target per swing.
 func confirm_enemy_damage(enemy: Node, actual_damage: float) -> void:
 	if actual_damage <= 0.0 or not is_instance_valid(enemy):
 		return
 	var player := get_parent() as Player
-	if player == null or (self != player.attack_area and self != player.slam_attack_area):
+	if player == null or self != player.attack_area:
 		return
 	var id := enemy.get_instance_id()
 	if essence_targets.has(id):

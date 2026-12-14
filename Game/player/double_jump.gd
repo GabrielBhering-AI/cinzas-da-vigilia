@@ -12,7 +12,7 @@ func enter() -> void:
 	player.air_jump_used = true
 
 	# Aplica a força do segundo salto
-	player.velocity.y = -double_jump_velocity
+	player.velocity.y = -get_jump_velocity()
 
 	# Restaura a gravidade normal
 	player.gravity_multiplier = 1.0
@@ -84,7 +84,7 @@ func set_jump_frame() -> void:
 
 	var frame: float = remap(
 		player.velocity.y,
-		-double_jump_velocity,
+		-get_jump_velocity(),
 		0.0,
 		0.0,
 		0.5
@@ -93,3 +93,7 @@ func set_jump_frame() -> void:
 	frame = clampf(frame, 0.0, 0.5)
 
 	player.animation_player.seek(frame, true)
+
+
+func get_jump_velocity() -> float:
+	return double_jump_velocity * (1.12 if player.has_upgraded_double_jump() else 1.0)

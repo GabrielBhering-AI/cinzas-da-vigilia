@@ -1,27 +1,31 @@
 extends Node2D
-## V54: deterministic visual-only ashes, spectral threads and residual glow.
+## V55: deterministic visual-only ashes, spectral threads and residual glow.
 var age := 0.0
 var mode := 0
 var facing := 1.0
 var intensity := 0.0
+var dissolve_start := 4.6
+var total_duration := 11.0
 
 func _ready() -> void:
 	z_index = 7
 	hide()
 
-func set_exhaustion(t: float, side: float) -> void:
+func set_exhaustion(t: float, side: float, duration: float = 7.0) -> void:
 	mode = 1
 	age = t
 	facing = side
-	intensity = smoothstep(0.0, 1.2, t)
+	intensity = smoothstep(0.0, 1.2, t) * lerpf(1.0, 0.28, smoothstep(1.5, duration, t))
 	show()
 	queue_redraw()
 
-func set_dissolve(t: float, side: float) -> void:
+func set_dissolve(t: float, side: float, start: float = 4.6, duration: float = 11.0) -> void:
 	mode = 2
+	dissolve_start = start
+	total_duration = duration
 	age = t
 	facing = side
-	intensity = 1.0
+	intensity = lerpf(0.28, 1.0, smoothstep(dissolve_start - 1.0, dissolve_start + 0.8, t))
 	show()
 	queue_redraw()
 
@@ -33,7 +37,7 @@ func clear() -> void:
 func _draw() -> void:
 	if mode == 0: return
 	var center := Vector2(0.0, -48.0 if mode == 1 else -20.0)
-	var fade := 1.0 - smoothstep(3.75, 5.25, age) if mode == 2 else 1.0
+	var fade := 1.0 - smoothstep(total_duration-2.0, total_duration, age) if mode == 2 else 1.0
 	# Receding blood magic; do not flash the whole screen or obscure the player.
 	var glow := (0.12 + 0.07*sin(age*6.0)) * intensity * fade
 	for j in range(5):
@@ -42,8 +46,8 @@ func _draw() -> void:
 	for i in range(count):
 		var r := fposmod(float(i)*0.61803399,1.0)
 		var q := fposmod(float(i)*0.38196601 + 0.21,1.0)
-		var delay := (float(i%23)/23.0)*2.65
-		var life := 1.4 + q*1.7
+		var delay := dissolve_start - 0.9 + (float(i%23)/23.0)*3.65
+		var life := 1.8 + q*1.8
 		var local := age-delay
 		if mode == 1:
 			local = fposmod(age+float(i)*0.139,life)

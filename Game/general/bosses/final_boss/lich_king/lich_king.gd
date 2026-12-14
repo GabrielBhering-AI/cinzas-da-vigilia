@@ -47,7 +47,11 @@ const NEW_ANIMS := {"SwordRain": "Summon", "Eclipse": "Cast", "RuinSlash": "Staf
 const STAGE_2_THRESHOLD := 2.0 / 3.0
 const STAGE_3_THRESHOLD := 1.0 / 3.0
 const ultimate_threshold := 0.0
-const FALSE_VICTORY_DURATION := 2.0
+const FALSE_VICTORY_DURATION := 5.5
+const EXHAUSTION_DURATION := 7.0
+const DEATH_ANIMATION_DURATION := 11.0
+const DEATH_DISSOLVE_START := 4.6
+const DEATH_DISSOLVE_END := 10.5
 var phase_bolt_cycle := 0
 var phase_ruin_cycle := 0
 var combat_stage: int:
@@ -96,7 +100,7 @@ const RITUAL_INTERVAL := 1.06
 const RITUAL_WARNING := 0.72
 const RITUAL_ACTIVE := 0.32
 const RITUAL_REPOSITION_START := 32.6
-const RITUAL_REPOSITION_DURATION := 1.5
+const RITUAL_REPOSITION_DURATION := 3.0
 const RITUAL_BLAST_START := RITUAL_REPOSITION_START + RITUAL_REPOSITION_DURATION
 const BLAST_CHARGE := 3.0
 const RITUAL_DURATION := RITUAL_BLAST_START + BLAST_CHARGE + 1.7
@@ -496,7 +500,7 @@ func _physics_process(delta: float) -> void:
 		"spectral_dash":
 			_dash_tick(delta)
 		"exhausted":
-			if state_time >= 3.0 and target.hp > 0.0:
+			if state_time >= EXHAUSTION_DURATION and target.hp > 0.0:
 				_die()
 				return
 		"rest":
@@ -594,7 +598,7 @@ func _update_pose(delta: float) -> void:
 		stretch = Vector2(1.0+0.035*sin(u*PI),1.0-0.025*sin(u*PI))
 	elif state == "exhausted":
 		# A visible, irreversible loss of strength; no collision or combat changes.
-		var fall := smoothstep(0.0, 2.8, state_time)
+		var fall := smoothstep(0.0, EXHAUSTION_DURATION - 0.4, state_time)
 		var breath := sin(state_time*TAU/0.85) * (1.0-fall)
 		lean = facing * (0.12 + 0.21*fall + 0.018*breath)
 		lift = 9.0 + 12.0*fall + 1.3*breath
@@ -1119,8 +1123,6 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	aggression = minf(1.0, aggression + 0.24)
 	var vulnerable := state in ["rest", "hurt", "move"]
 	var multiplier := 1.0 if vulnerable else armor_multiplier
-	if vulnerable and hit == target.slam_attack_area:
-		multiplier = slam_bonus
 	var essence_old_hp := hp
 	hp = maxf(0.0, hp - maxf(hit.damage, 0.0) * multiplier)
 	# A very large hit cannot skip an entire phase. Normal hits keep their overflow.
@@ -1135,8 +1137,6 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	if hp <= 0.0:
 		# Let the next physics tick begin the false victory before any attack updates.
 		_update_hurtbox()
-	elif vulnerable and hit == target.slam_attack_area:
-		hurt_pending = true
 
 func _die() -> void:
 	_lock_player(false)
@@ -1167,16 +1167,25 @@ func _finish_death() -> void:
 	if not death_music_started and lich_music_enabled and is_instance_valid(battle_music):
 		battle_music.begin_elegy()
 		death_music_started = true
-	sprite.rotation = 0.0
-	sprite.position.y = 0.0
+	# Ease from the final exhausted posture into the original collapse atlas.
+	var exhausted_rotation := sprite.rotation
+	var exhausted_lift := sprite.position.y
+	var exhausted_scale := sprite.scale
 	_play("Death")
+	sprite.rotation = exhausted_rotation
+	sprite.position.y = exhausted_lift
+	sprite.scale = exhausted_scale
 	var death_clock := 0.0
-	while death_clock < 5.3 and is_inside_tree():
+	while death_clock < DEATH_ANIMATION_DURATION and is_inside_tree():
 		await get_tree().process_frame
 		if not is_inside_tree(): return
 		var dt := get_process_delta_time()
 		death_clock += dt
-		if not finished: _advance_animation(dt * 0.78)
+		if not finished: _advance_animation(dt * 0.52)
+		var settle := smoothstep(0.0, 1.4, death_clock)
+		sprite.rotation = lerpf(exhausted_rotation, 0.0, settle)
+		sprite.position.y = lerpf(exhausted_lift, 0.0, settle)
+		sprite.scale = exhausted_scale.lerp(Vector2.ONE * visual_scale, settle)
 		_update_death_visual(death_clock, true)
 	sprite.hide()
 	shadow.hide()
@@ -1190,13 +1199,13 @@ func _update_death_visual(t: float, dying: bool) -> void:
 	death_material.set_shader_parameter("design", 9)
 	death_material.set_shader_parameter("strength", 1.0)
 	death_material.set_shader_parameter("phase_time", clock+t)
-	death_material.set_shader_parameter("death_weakness", 1.0 if dying else smoothstep(0.0, 2.8, t))
-	death_material.set_shader_parameter("dissolve", smoothstep(2.0, 5.0, t) if dying else 0.0)
+	death_material.set_shader_parameter("death_weakness", 1.0 if dying else smoothstep(0.0, EXHAUSTION_DURATION - 0.4, t))
+	death_material.set_shader_parameter("dissolve", smoothstep(DEATH_DISSOLVE_START, DEATH_DISSOLVE_END, t) if dying else 0.0)
 	if dying:
-		shadow.modulate.a = 0.48*(1.0-smoothstep(2.0,5.0,t))
-		if is_instance_valid(death_fx): death_fx.set_dissolve(t, facing)
+		shadow.modulate.a = 0.48*(1.0-smoothstep(DEATH_DISSOLVE_START,DEATH_DISSOLVE_END,t))
+		if is_instance_valid(death_fx): death_fx.set_dissolve(t, facing, DEATH_DISSOLVE_START, DEATH_ANIMATION_DURATION)
 	elif is_instance_valid(death_fx):
-		death_fx.set_exhaustion(t, facing)
+		death_fx.set_exhaustion(t, facing, EXHAUSTION_DURATION)
 
 
 # V8: the final third has its own attack pool. All body poses use the original atlas.
@@ -1327,37 +1336,43 @@ func _setup_dash() -> void:
 	dash_pause = 0.0
 	dash_wait = 0.90 if dash_count == 0 else 0.78
 	dash_origin = global_position.x
-	# Cross to the far side, then alternate ends; the player cannot shorten the dash.
-	var midpoint := (_dash_left() + _dash_right()) * 0.5
-	if absf(dash_origin - midpoint) <= 4.0:
-		var target_x := _predict_x(0.16)
-		var dx := target_x - global_position.x
-		# When the player jumps across the boss right as the tell begins, current x can be
-		# too ambiguous. Use horizontal velocity as tie-breaker so the dash commits to the
-		# player's actual side instead of the opposite one.
-		if absf(dx) <= 10.0:
-			if absf(observed_velocity.x) > 8.0:
-				dx = observed_velocity.x
-			else:
-				dx = target.global_position.x - global_position.x
-		if absf(dx) <= 3.0:
-			dx = facing
-		facing = 1.0 if dx >= 0.0 else -1.0
-		dash_goal = _dash_right() if facing > 0.0 else _dash_left()
-	else:
-		dash_goal = _dash_right() if dash_origin < midpoint else _dash_left()
-	facing = signf(dash_goal - dash_origin)
+	# V57: each charge aims at the player's real side, never the arena midpoint.
+	_aim_dash()
 	glide_speed = 0.0
 	_play("StaffSweep")
 	_sfx(&"dash_charge" if dash_count == 0 else &"dash_charge_short", global_position)
 
+# Update only during anticipation. Once launched, dash_goal and facing stay locked.
+func _aim_dash() -> void:
+	var direction := signf(target.global_position.x - global_position.x)
+	if direction == 0.0:
+		# Exact horizontal overlap has no preferred side. Keep the visible facing,
+		# unless that side is blocked by a wall.
+		direction = facing if facing != 0.0 else 1.0
+		if (direction > 0.0 and global_position.x >= _dash_right()) or (direction < 0.0 and global_position.x <= _dash_left()):
+			direction = -direction
+	dash_goal = _dash_right() if direction > 0.0 else _dash_left()
+	if direction != facing:
+		facing = direction
+		_sync_frame()
+
 func _dash_tick(delta: float) -> void:
-	if not dash_launched and state_time < dash_wait:
-		# Recoil in the opposite direction, then hold the original wind-up pose.
-		var recoil := smoothstep(0.0, 0.55, clampf(state_time/dash_wait,0,1))
-		global_position.x = clampf(dash_origin - facing * 13.0 * recoil, _dash_left(), _dash_right())
-		return
 	if not dash_launched:
+		_aim_dash()
+		if state_time < dash_wait:
+			# Preserve the visible recoil. Near a wall, make room behind the boss
+			# rather than launching in the wrong direction or into a zero-length dash.
+			var recoil := smoothstep(0.0, 0.55, clampf(state_time/dash_wait,0,1))
+			var recoil_x := clampf(dash_origin - facing * 13.0 * recoil, _dash_left(), _dash_right())
+			if (dash_goal - recoil_x) * facing < 64.0 * recoil:
+				recoil_x = clampf(dash_goal - facing * 64.0 * recoil, _dash_left(), _dash_right())
+			global_position.x = clampf(move_toward(global_position.x, recoil_x, 180.0 * delta), _dash_left(), _dash_right())
+			return
+		# If the player crosses at the very end of the tell next to a wall,
+		# finish a short visible backstep before committing to the new side.
+		if (dash_goal - global_position.x) * facing < 24.0:
+			global_position.x = clampf(move_toward(global_position.x, dash_goal - facing * 24.0, 180.0 * delta), _dash_left(), _dash_right())
+			return
 		dash_launched = true
 		dash_start = global_position.x
 		dash_duration = clampf(absf(dash_goal-dash_start)/460.0 + 0.14,0.34,1.45)
@@ -1699,8 +1714,10 @@ func _ritual_tick() -> void:
 		_clear_hazards()
 		_lock_player(false)
 		_play("Idle")
+		if lich_music_enabled and is_instance_valid(battle_music): battle_music.begin_reposition()
 	if ritual_reposition_started and ritual_step == RITUAL_WAVES and t >= RITUAL_BLAST_START:
 		_play("Cast")
+		if lich_music_enabled and is_instance_valid(battle_music): battle_music.begin_final_eclipse()
 		phase_fx.load_group(5,43.3,47.5,true)
 		_vigil_prepare_tentacles(true)
 		special.append({"kind":"final_blast","pos":Vector2((combat_wall_left+combat_wall_right)*0.5,ground_y-46.0),"age":0.0,"hit":false})
@@ -1730,7 +1747,7 @@ func _tick_exhausted_pose() -> void:
 	# Original staff/body frames, not idle and not repeated hit flashes.
 	var next_frame := 1
 	if state_time < .22: next_frame = 1 if state_time < .10 else 2
-	elif state_time >= 2.65: next_frame = 2
+	elif state_time >= (EXHAUSTION_DURATION - 0.4 if state == "exhausted" else 2.65): next_frame = 2
 	else: next_frame = 2 if sin(state_time*TAU/1.05) > -.2 else 1
 	if frame_index != next_frame:
 		frame_index = next_frame

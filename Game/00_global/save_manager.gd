@@ -49,16 +49,17 @@ func prepare_new_game(scene_path: String) -> void:
 		"scene_uid": scene_uid,
 		"x": 60,
 		"y": 230,
-		"hp": 20,
-		"max_hp": 20,
-		"heal_charges": 6,
-		"max_heal_charges": 6,
+		"hp": 10,
+		"max_hp": 10,
+		"heal_charges": 1,
+		"max_heal_charges": 1,
+		"upgrade_levels": {},
+		"progression_version": 1,
 		"essence_hits": 0,
 		"dash": false,
 		"dash_upgrade": false,
 		"double_jump": false,
-		"ground_slam": false,
-		"ground_slam_upgrade": false,
+		"double_jump_upgrade": false,
 		"morph_roll": false,
 		"discovered_areas": discovered_areas,
 		"persistent_data": persistent_data
@@ -99,7 +100,7 @@ func save_game() -> void:
 	if player == null:
 		push_warning("Nao foi possivel salvar: jogador nao encontrado.")
 		return
-	if player.hp <= 0.0:
+	if player.hp <= 0.0 or player.progression_test_mode:
 		return
 	var scene_path: String = SceneManager.get_current_scene_path()
 	if not SceneManager.is_valid_scene(scene_path):
@@ -121,8 +122,9 @@ func save_game() -> void:
 		"dash": player.dash,
 		"dash_upgrade": player.dash_upgrade,
 		"double_jump": player.double_jump,
-		"ground_slam": player.ground_slam,
-		"ground_slam_upgrade": player.ground_slam_upgrade,
+		"double_jump_upgrade": player.double_jump_upgrade,
+		"upgrade_levels": player.upgrade_levels.duplicate(),
+		"progression_version": 1,
 		"morph_roll": player.morph_roll,
 		"discovered_areas": discovered_areas,
 		"persistent_data": persistent_data
@@ -211,10 +213,13 @@ func setup_player() -> bool:
 	if player == null:
 		push_error("Nao foi possivel restaurar o jogador.")
 		return false
-	player.max_hp = float(save_data.get("max_hp", 20))
-	player.hp = clampf(float(save_data.get("hp", 20)), 0.0, player.max_hp)
 	player.cancel_heal()
-	player.max_heal_charges = clampi(int(save_data.get("max_heal_charges", player.max_heal_charges)), 1, 9)
+	# Loading campaign stats must never inherit debug abilities.
+	if not player.progression_test_mode:
+		player.unlock_all_abilities_for_testing = false
+		player.test_upgraded_dash = false
+	player.apply_progression(read_progression(save_data))
+	player.hp = clampf(float(save_data.get("hp", player.max_hp)), 0.0, player.max_hp)
 	player.heal_charges = clampi(int(save_data.get("heal_charges", player.max_heal_charges)), 0, player.max_heal_charges)
 	player.essence_hits = 0 if player.heal_charges == player.max_heal_charges else clampi(int(save_data.get("essence_hits", 0)), 0, maxi(0, player.hits_per_heal - 1))
 	apply_saved_abilities(player)
@@ -230,10 +235,22 @@ func apply_saved_abilities(player: Player) -> void:
 	# Saves anteriores nao possuem este campo: inicia bloqueado.
 	player.dash_upgrade = save_data.get("dash_upgrade", false)
 	player.double_jump = save_data.get("double_jump", false)
-	player.ground_slam = save_data.get("ground_slam", false)
-	player.ground_slam_upgrade = save_data.get("ground_slam_upgrade", false)
+	player.double_jump_upgrade = bool(save_data.get("double_jump_upgrade", false)) and player.double_jump
 	player.morph_roll = save_data.get("morph_roll", false)
 
 
 func get_file_name() -> String:
 	return "user://" + SLOTS[current_slot] + ".sav"
+
+
+# Saves da V59: converte vida e capacidade antiga para os novos niveis.
+# Dano, velocidade e eficiencia de cura ainda nao tinham progressao persistida.
+func read_progression(data: Dictionary) -> Dictionary:
+	var saved: Variant = data.get("upgrade_levels", null)
+	if saved is Dictionary:
+		return saved
+	return {
+		"health": clampi(floori((float(data.get("max_hp", 10)) - 10.0) / 5.0), 0, 3),
+		"damage": 0, "speed": 0, "healing": 0,
+		"flasks": clampi(int(data.get("max_heal_charges", 1)) - 1, 0, 2)
+	}

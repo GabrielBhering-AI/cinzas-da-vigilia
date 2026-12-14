@@ -17,8 +17,6 @@ signal ability_acquired(ability_name: String)
 @onready var death_state: PlayerStateDeath = %Death
 @onready var dash_state: PlayerState = %Dash
 @onready var ability_visuals: PlayerAbilityVisuals = $AbilityVisuals
-@onready var ground_slam_state: PlayerStateGroundSlam = %GroundSlam
-@onready var slam_attack_area: AttackArea = $SlamAttackArea
 @onready var morph_state: PlayerStateMorphRoll = %MorphRoll
 @onready var collision_morph: CollisionShape2D = $CollisionMorph
 #endregion
@@ -38,11 +36,11 @@ var blink_dimmed: bool = false
 @export_file("*.tscn") var game_over_scene: String
 
 var game_over_instance: CanvasLayer = null
+var test_room_retry_pending := false
 @export_category("Ability Debug")
 
 @export var unlock_all_abilities_for_testing: bool = false
 @export var test_upgraded_dash: bool = false
-@export var test_upgraded_ground_slam: bool = false
 #endregion
 
 #region /// State Machine Variables
@@ -54,14 +52,24 @@ var previous_state : PlayerState :
 #endregion
 
 #region /// player stats
-var hp : float = 20
-var max_hp : float = 20
+var hp : float = 10
+var max_hp : float = 10
+const HP_LEVELS := [10.0, 15.0, 20.0, 25.0]
+const DAMAGE_LEVELS := [0.60, 0.80, 1.00, 1.15]
+const ATTACK_LEVELS := [0.48, 0.42, 0.38, 0.34]
+const HEAL_LEVELS := [5.0, 7.0, 9.0, 10.0]
+const FLASK_LEVELS := [1, 2, 3]
+const MAX_UPGRADE_LEVELS := {"health": 3, "damage": 3, "speed": 3, "healing": 3, "flasks": 2}
+var upgrade_levels: Dictionary = {"health": 0, "damage": 0, "speed": 0, "healing": 0, "flasks": 0}
+var attack_duration: float = 0.48
+var progression_test_mode := false
+signal progression_changed
 @export_category("Cura / Frasco de Cinzas")
-@export_range(1, 9, 1) var max_heal_charges: int = 6
-@export var heal_amount: float = 5.0
+var max_heal_charges: int = 1
+var heal_amount: float = 5.0
 @export_range(0.25, 2.0, 0.05) var heal_cast_time: float = 0.85
-var heal_charges: int = 6
-@export_range(1, 50, 1) var hits_per_heal: int = 10
+var heal_charges: int = 1
+const hits_per_heal: int = 5
 var essence_hits: int = 0
 var essence_refill_serial: int = 0
 var essence_hit_serial: int = 0
@@ -72,9 +80,7 @@ var dash : bool = false
 var dash_upgrade: bool = false
 var dash_invulnerable: bool = false
 var double_jump : bool = false
-var ground_slam : bool = false
-var ground_slam_upgrade: bool = false
-var slam_invulnerable: bool = false
+var double_jump_upgrade: bool = false
 var morph_roll : bool = false
 var morph_active: bool = false
 var air_jump_used: bool = false
@@ -113,7 +119,6 @@ func set_boss_transition_lock(owner: Node, locked: bool, look_x: float = INF) ->
 		velocity.x = 0.0
 		direction = Vector2.ZERO
 		attack_area.set_activate(false)
-		slam_attack_area.set_activate(false)
 	if look_x != INF and absf(look_x-global_position.x)>1.0:
 		var side := signf(look_x-global_position.x)
 		sprite.flip_h = side < 0.0
@@ -133,8 +138,7 @@ func _ready() -> void:
 
 	heal_charges = max_heal_charges
 	essence_hits = 0
-	ground_slam = false
-	ground_slam_upgrade = false
+	apply_progression(upgrade_levels, true)
 	initialize_states()
 
 	call_deferred("reparent", get_tree().root)
@@ -156,7 +160,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# TESTE TEMPORARIO DE DANO - TECLA K
 	if event is InputEventKey:
 
-		if event.keycode == KEY_K and event.pressed and not event.echo:
+		if OS.is_debug_build() and progression_test_mode and event.keycode == KEY_K and event.pressed and not event.echo:
 
 			take_damage(5.0)
 
@@ -176,9 +180,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Bloqueia comandos durante habilidades
 	if current_state == dash_state:
-		return
-
-	if current_state == ground_slam_state:
 		return
 
 	# =====================================
@@ -319,13 +320,6 @@ func _physics_process(_delta: float) -> void:
 	# Define o limite de velocidade vertical
 	var fall_limit: float = max_fall_velocity
 
-	# Permite uma queda mais rapida durante o Slam
-	if current_state == ground_slam_state:
-
-		fall_limit = maxf(
-			max_fall_velocity,
-			ground_slam_state.get_active_slam_speed()
-		)
 
 	velocity.y = clampf(
 		velocity.y,
@@ -346,13 +340,7 @@ func _physics_process(_delta: float) -> void:
 
 		if not was_on_floor and is_on_floor():
 
-			# O Ground Slam possui audio proprio
-			if current_state != ground_slam_state:
-
-				AudioManager.play_world(
-					AudioManager.land,
-					global_position
-				)
+			AudioManager.play_world(AudioManager.land, global_position)
 
 	# Atualiza o estado do chao
 	was_on_floor = is_on_floor()
@@ -425,9 +413,6 @@ func update_direction() -> void:
 		return
 
 	if current_state == dash_state:
-		return
-
-	if current_state == ground_slam_state:
 		return
 
 	if morph_active:
@@ -554,7 +539,7 @@ func take_damage(
 	if amount <= 0.0:
 		return false
 
-	if hp <= 0.0 or is_boss_transition_locked() or is_invulnerable or dash_invulnerable or slam_invulnerable:
+	if hp <= 0.0 or is_boss_transition_locked() or is_invulnerable or dash_invulnerable:
 		return false
 
 	
@@ -652,9 +637,17 @@ func die() -> void:
 	change_state(death_state)
 
 
-func show_game_over() -> void:
-	if game_over_instance != null:
+func show_game_over(allow_room_retry: bool = true) -> void:
+	if game_over_instance != null or test_room_retry_pending:
 		return
+	# Temporary arena retry. The Player persists outside the current scene.
+	# Reload the entire room instead of partially restoring a dead boss.
+	var room := get_tree().current_scene
+	if allow_room_retry and is_instance_valid(room) and room.has_method("allows_test_room_retry"):
+		if bool(room.call("allows_test_room_retry")) and not room.scene_file_path.is_empty():
+			test_room_retry_pending = true
+			_retry_test_room.call_deferred(room.scene_file_path)
+			return
 
 	if game_over_scene.is_empty():
 		push_error("Configure Game Over Scene no Inspector.")
@@ -671,10 +664,35 @@ func show_game_over() -> void:
 	get_tree().root.add_child(game_over_instance)
 
 
+func _retry_test_room(room_path: String) -> void:
+	# SceneManager persists across scene changes, with the existing fade.
+	# No checkpoint is loaded, written or modified.
+	var success: bool = await SceneManager.transition_scene(
+		room_path, "", Vector2.ZERO, "up", Callable(self, "_restore_test_room_player")
+	)
+	test_room_retry_pending = false
+	if not success:
+		show_game_over(false)
+
+func _restore_test_room_player() -> bool:
+	var room := get_tree().current_scene
+	if not is_instance_valid(room):
+		return false
+	var spawn := room.find_child("PlayerSpawn", true, false) as Node2D
+	if not is_instance_valid(spawn):
+		return false
+	reset_after_death()
+	global_position = spawn.global_position
+	velocity = Vector2.ZERO
+	# The room has been recreated while Player (and its Camera2D) persisted.
+	# Re-select the arena camera before SceneManager reveals the new room.
+	if room.has_method("restore_arena_camera"):
+		room.call("restore_arena_camera")
+	return true
+
 func reset_after_death() -> void:
 	boss_transition_locks.clear()
 	dash_invulnerable = false
-	slam_invulnerable = false
 	# Restaura a vida e os frascos
 	hp = max_hp
 	heal_charges = max_heal_charges
@@ -712,7 +730,6 @@ func reset_after_death() -> void:
 
 	# Garante que nao exista ataque ativo
 	attack_area.set_deferred("monitoring", false)
-	slam_attack_area.set_deferred("monitoring", false)
 	
 	ability_visuals.clear_effects()
 
@@ -726,7 +743,7 @@ func can_use_ability(ability_name: String) -> bool:
 	if ability_name == "ground_slam" or ability_name == "ground_slam_upgrade":
 		return false
 
-	if unlock_all_abilities_for_testing:
+	if unlock_all_abilities_for_testing and ability_name in ["dash", "double_jump", "morph_roll"]:
 		return true
 
 	return has_ability(ability_name)
@@ -737,8 +754,8 @@ func has_upgraded_dash() -> bool:
 	return dash_upgrade or test_upgraded_dash
 
 
-func has_upgraded_ground_slam() -> bool:
-	return false
+func has_upgraded_double_jump() -> bool:
+	return double_jump_upgrade
 
 
 func can_double_jump() -> bool:
@@ -907,6 +924,8 @@ func has_ability(ability_name: String) -> bool:
 
 		"double_jump":
 			return double_jump
+		"double_jump_upgrade":
+			return double_jump_upgrade
 
 		"dash":
 			return dash
@@ -935,11 +954,17 @@ func unlock_ability(ability_name: String) -> bool:
 
 		"double_jump":
 			double_jump = true
+		"double_jump_upgrade":
+			if not double_jump:
+				return false
+			double_jump_upgrade = true
 
 		"dash":
 			dash = true
 
 		"dash_upgrade":
+			if not dash:
+				return false
 			dash_upgrade = true
 
 		"ground_slam", "ground_slam_upgrade":
@@ -956,4 +981,44 @@ func unlock_ability(ability_name: String) -> bool:
 
 	print("Habilidade adquirida: ", ability_name)
 
+	return true
+
+
+# V60: indices independentes (0 = inicial). Somente esta funcao deriva atributos.
+func apply_progression(levels: Dictionary, refill: bool = false) -> void:
+	var normalized: Dictionary = {}
+	for key in MAX_UPGRADE_LEVELS:
+		normalized[key] = clampi(int(levels.get(key, 0)), 0, int(MAX_UPGRADE_LEVELS[key]))
+	upgrade_levels = normalized
+	max_hp = HP_LEVELS[int(upgrade_levels["health"])]
+	attack_area.damage = DAMAGE_LEVELS[int(upgrade_levels["damage"])]
+	attack_duration = ATTACK_LEVELS[int(upgrade_levels["speed"])]
+	heal_amount = HEAL_LEVELS[int(upgrade_levels["healing"])]
+	max_heal_charges = FLASK_LEVELS[int(upgrade_levels["flasks"])]
+	hp = max_hp if refill else clampf(hp, 0.0, max_hp)
+	heal_charges = max_heal_charges if refill else clampi(heal_charges, 0, max_heal_charges)
+	if refill or heal_charges == max_heal_charges:
+		essence_hits = 0
+	else:
+		essence_hits = clampi(essence_hits, 0, hits_per_heal - 1)
+	progression_changed.emit()
+
+func can_upgrade_stat(kind: String) -> bool:
+	return MAX_UPGRADE_LEVELS.has(kind) and int(upgrade_levels.get(kind, 0)) < int(MAX_UPGRADE_LEVELS[kind])
+
+func upgrade_stat(kind: String) -> bool:
+	if hp <= 0.0 or not can_upgrade_stat(kind):
+		return false
+	var old_max := max_hp
+	var old_capacity := max_heal_charges
+	var levels := upgrade_levels.duplicate()
+	levels[kind] = int(levels[kind]) + 1
+	apply_progression(levels)
+	# A melhoria concede apenas a capacidade adicional, sem recarga gratuita total.
+	if kind == "health":
+		hp = minf(max_hp, hp + max_hp - old_max)
+	if kind == "flasks":
+		heal_charges = mini(max_heal_charges, heal_charges + max_heal_charges - old_capacity)
+		if heal_charges == max_heal_charges:
+			essence_hits = 0
 	return true

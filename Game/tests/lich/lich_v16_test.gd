@@ -70,7 +70,7 @@ func run() -> void:
 		player.hp=20.0
 		player.is_invulnerable=false
 		player.dash_invulnerable=false
-		player.slam_invulnerable=false
+
 		var x: float=26.0 if side<0 else 614.0
 		var y:=304.0
 		var vy:=0.0

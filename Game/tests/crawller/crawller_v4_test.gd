@@ -22,6 +22,7 @@ func _ready() -> void:
 	await frames(30)
 	var boss = level.get_node("Crawller")
 	var player: Player = get_tree().get_first_node_in_group("Player")
+	player.apply_progression({"health": 2, "flasks": 2}, true)
 	boss.set_physics_process(false)
 	boss._rest()
 	player.global_position = Vector2(140, boss.ground_y)

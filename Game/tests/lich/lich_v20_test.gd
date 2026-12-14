@@ -56,7 +56,7 @@ func run() -> void:
 				player.hp=20.0
 				player.is_invulnerable=false
 				player.dash_invulnerable=false
-				player.slam_invulnerable=false
+
 				boss._spawn_ritual_bolt(air_only,false)
 				for tick in range(180): boss._update_effects(1.0/60.0)
 				check((player.hp<20.0)==(air_only==airborne),"bolt height threatens intended player posture side="+str(side)+" air="+str(air_only)+" airborne="+str(airborne))
@@ -68,7 +68,7 @@ func run() -> void:
 			player.hp=20.0
 			player.is_invulnerable=false
 			player.dash_invulnerable=false
-			player.slam_invulnerable=false
+
 			boss._spawn_ritual_bolt(false,true)
 			for tick in range(180): boss._update_effects(1.0/60.0)
 			check((player.hp<20.0)==jumping,"high pause bolt threatens jump apex, not ground side="+str(side)+" jumping="+str(jumping))
@@ -99,7 +99,7 @@ func run() -> void:
 			player.hp=20.0
 			player.is_invulnerable=false
 			player.dash_invulnerable=false
-			player.slam_invulnerable=false
+
 			boss._spawn_ritual_sword_group(group)
 			for tick in range(110): boss._update_special(1.0/60.0)
 			check(player.hp<20.0,"stationary player threatened group="+str(group)+" x="+str(spot))
@@ -148,7 +148,7 @@ func run() -> void:
 		player.hp=20.0
 		player.is_invulnerable=false
 		player.dash_invulnerable=false
-		player.slam_invulnerable=false
+
 		var x: float=26.0 if side<0 else 614.0
 		var y:=304.0
 		var vy:=0.0

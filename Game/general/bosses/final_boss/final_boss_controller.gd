@@ -8,8 +8,14 @@ enum Phase { CRAWLLER, TRANSITION, LICH_READY }
 @export var lich_scene: PackedScene
 @export var enable_abilities_for_test := false
 @export var enable_upgrades_for_test := false
+## Temporary playtest mode; disable to restore the normal Game Over.
+@export var retry_in_room_for_test := false
 var test_player: Player
 var old_test_flags: Array[bool] = []
+var old_progression: Dictionary = {}
+var old_hp: float
+var old_charges: int
+var old_essence: int
 var phase: Phase = Phase.CRAWLLER
 @onready var arena = $FinalBossArena
 @onready var crawller = $Crawller
@@ -37,6 +43,8 @@ var lich_spawned := false
 var death_origin := Vector2.ZERO
 
 func _ready() -> void:
+	# The persistent Player camera can already be current on a room retry.
+	restore_arena_camera()
 	transition_audio = TRANSITION_AUDIO.new()
 	transition_audio.name = "ArenaTransitionAudio"
 	add_child(transition_audio)
@@ -57,6 +65,19 @@ func _ready() -> void:
 		phase = Phase.TRANSITION
 		arena.set_phase(1)
 
+func restore_arena_camera() -> void:
+	# Explicitly select this room's fixed camera, not the persistent Player camera.
+	var camera := get_node_or_null("ArenaCamera") as Camera2D
+	if not is_instance_valid(camera):
+		return
+	camera.enabled = true
+	camera.make_current()
+	camera.reset_smoothing()
+	camera.force_update_scroll()
+
+func allows_test_room_retry() -> bool:
+	return retry_in_room_for_test
+
 func _enable_test_abilities() -> void:
 	# PlayerSpawn instancia o jogador de forma adiada. Somente a cena de teste ativa isso.
 	for i in range(30):
@@ -64,11 +85,16 @@ func _enable_test_abilities() -> void:
 		var player := get_tree().get_first_node_in_group("Player") as Player
 		if is_instance_valid(player):
 			test_player = player
-			old_test_flags.assign([player.unlock_all_abilities_for_testing, player.test_upgraded_dash, player.test_upgraded_ground_slam])
+			old_test_flags.assign([player.unlock_all_abilities_for_testing, player.test_upgraded_dash])
+			old_progression = player.upgrade_levels.duplicate()
+			old_hp = player.hp
+			old_charges = player.heal_charges
+			old_essence = player.essence_hits
+			player.progression_test_mode = true
+			player.apply_progression(Player.MAX_UPGRADE_LEVELS, true)
 			player.unlock_all_abilities_for_testing = true
 			if enable_upgrades_for_test:
 				player.test_upgraded_dash = true
-				player.test_upgraded_ground_slam = false
 			return
 
 func _on_crawller_defeated() -> void:
@@ -218,10 +244,14 @@ func _restore_camera() -> void:
 func _exit_tree() -> void:
 	_release_entrance_player()
 	_restore_camera()
-	if is_instance_valid(test_player) and old_test_flags.size() == 3:
+	if is_instance_valid(test_player) and not test_player.is_queued_for_deletion() and old_test_flags.size() == 2:
 		test_player.unlock_all_abilities_for_testing = old_test_flags[0]
 		test_player.test_upgraded_dash = old_test_flags[1]
-		test_player.test_upgraded_ground_slam = old_test_flags[2]
+		test_player.progression_test_mode = false
+		test_player.apply_progression(old_progression)
+		test_player.hp = clampf(old_hp, 0.0, test_player.max_hp)
+		test_player.heal_charges = clampi(old_charges, 0, test_player.max_heal_charges)
+		test_player.essence_hits = 0 if test_player.heal_charges == test_player.max_heal_charges else old_essence
 
 
 func _on_final_boss_defeated() -> void:

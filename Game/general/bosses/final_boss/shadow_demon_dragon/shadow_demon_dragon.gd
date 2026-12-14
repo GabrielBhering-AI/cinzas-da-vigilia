@@ -284,7 +284,7 @@ func _query_player_damage(shape: Shape2D, transform_value: Transform2D) -> Damag
 	return null
 
 func _apply_hit(area: DamageArea, attack: AttackArea) -> bool:
-	if target.hp <= 0.0 or target.is_invulnerable or target.dash_invulnerable or target.slam_invulnerable:
+	if target.hp <= 0.0 or target.is_invulnerable or target.dash_invulnerable:
 		return false
 	var old_hp := target.hp
 	area.take_damage(attack)

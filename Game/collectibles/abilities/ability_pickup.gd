@@ -1,7 +1,7 @@
 class_name AbilityPickup extends Area2D
 
 @export_category("Ability Settings")
-@export_enum("double_jump", "dash", "ground_slam", "morph_roll", "dash_upgrade", "ground_slam_upgrade")
+@export_enum("double_jump", "dash", "morph_roll", "dash_upgrade", "double_jump_upgrade")
 var ability_name: String = "double_jump"
 
 @export_category("Visual Settings")
@@ -17,7 +17,7 @@ var ability_name: String = "double_jump"
 @export var upgrade_aura_color: Color = Color("ff873b")
 @export var upgrade_extra_embers: int = 12
 
-@export_category("Impacto da Forja")
+@export_category("Salto Duplo Aprimorado")
 @export var forge_aura_color: Color = Color("ff632b")
 @export var forge_extra_embers: int = 18
 
@@ -106,7 +106,7 @@ func _ready() -> void:
 		"dash_upgrade":
 			active_aura_color = upgrade_aura_color
 			sprite.material = make_shadow_icon_material()
-		"ground_slam_upgrade":
+		"double_jump_upgrade":
 			active_aura_color = forge_aura_color
 			sprite.material = make_forge_icon_material()
 	var effect_material := CanvasItemMaterial.new()
@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 		return
 	# Reavalia a coleta se a habilidade basica for adquirida
 	# enquanto o jogador ainda estiver dentro da area.
-	if ability_name in ["dash_upgrade", "ground_slam_upgrade"] and monitoring and not SaveManager.is_loading:
+	if ability_name in ["dash_upgrade", "double_jump_upgrade"] and monitoring and not SaveManager.is_loading:
 		for body in get_overlapping_bodies():
 			_on_body_entered(body)
 			if collected or is_queued_for_deletion():
@@ -149,8 +149,8 @@ func setup_ability_icon() -> void:
 			first_frame = 0
 		"double_jump":
 			first_frame = 5
-		"ground_slam", "ground_slam_upgrade":
-			first_frame = 10
+		"double_jump_upgrade":
+			first_frame = 5
 		"morph_roll":
 			first_frame = 15
 	sprite.frame = first_frame
@@ -175,7 +175,7 @@ func _draw() -> void:
 	else:
 		if ability_name == "dash_upgrade":
 			draw_shadow_aura()
-		elif ability_name == "ground_slam_upgrade":
+		elif ability_name == "double_jump_upgrade":
 			draw_forge_aura()
 		draw_idle_aura()
 		draw_orbit_particles()
@@ -280,7 +280,7 @@ func _on_body_entered(body: Node2D) -> void:
 	# Aprimoramentos exigem a aquisicao real da habilidade basica.
 	if ability_name == "dash_upgrade" and not player.has_ability("dash"):
 		return
-	if ability_name == "ground_slam_upgrade" and not player.has_ability("ground_slam"):
+	if ability_name == "double_jump_upgrade" and not player.has_ability("double_jump"):
 		return
 	collect_ability(player)
 
@@ -331,7 +331,7 @@ func draw_acquire_effect() -> void:
 	second_color.a = (1.0 - progress) * 0.4
 	draw_arc(center, wave_radius * 0.75, 0.0, TAU, 48, second_color, 1.0, false)
 	if progress < 0.20:
-		var flash_color := Color(1.0, 0.76, 0.38) if ability_name in ["dash_upgrade", "ground_slam_upgrade"] else Color(0.85, 1.0, 0.95)
+		var flash_color := Color(1.0, 0.76, 0.38) if ability_name in ["dash_upgrade", "double_jump_upgrade"] else Color(0.85, 1.0, 0.95)
 		flash_color.a = (1.0 - progress / 0.20) * 0.35
 		draw_circle(center, 12.0 + progress * 45.0, flash_color)
 	for i in range(burst_particle_amount):

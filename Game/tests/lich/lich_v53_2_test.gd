@@ -50,7 +50,7 @@ func run() -> void:
 	player.global_position = Vector2(danger.get_center().x, boss.ground_y)
 	player.is_invulnerable = true
 	player.dash_invulnerable = true
-	player.slam_invulnerable = true
+
 	check(boss._fatal_vigil_blast(danger) and player.hp == 0.0, "red blast kills even through invulnerability")
 	boss._physics_process(1.0/60.0)
 	check(not boss.ultimate_started and boss.hp == boss.max_hp and victories == 0, "player death resets fight without victory")
@@ -66,7 +66,7 @@ func run() -> void:
 	check(boss.ritual_reposition_started and boss.special.is_empty() and not player.is_boss_transition_locked(), "free movement window without hazards")
 	boss.state_time = boss.RITUAL_BLAST_START - 0.01
 	boss._ritual_tick()
-	check(boss.special.is_empty(), "eclipse does not start before 1.5 second window ends")
+	check(boss.special.is_empty(), "eclipse does not start before reposition window ends")
 	boss.state_time = boss.RITUAL_BLAST_START
 	boss._ritual_tick()
 	check(boss.special.size() == 1 and boss.special[0].kind == "final_blast", "last eclipse begins after window")
@@ -76,7 +76,7 @@ func run() -> void:
 	boss.state_time = boss.RITUAL_DURATION
 	boss._ritual_tick()
 	check(boss.state == "exhausted" and boss._intangible() and victories == 0, "exhaustion before true death")
-	boss.state_time = 3.0
+	boss.state_time = boss.EXHAUSTION_DURATION
 	boss._physics_process(1.0/60.0)
 	check(boss.is_dead and victories == 1 and not boss.hud.visible, "automatic death and victory after exhaustion")
 	print("V53.2 regression failures: ", failed)

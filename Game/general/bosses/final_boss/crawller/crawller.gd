@@ -636,8 +636,6 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	active = true
 	hud.show()
 	var multiplier := armor_damage_multiplier if _guarded() else 1.0
-	if hit == target.slam_attack_area and not _guarded():
-		multiplier = slam_recovery_multiplier
 	var essence_old_hp := hp
 	hp = maxf(0.0, hp - maxf(0.0, hit.damage) * multiplier)
 	hit.confirm_enemy_damage(self, essence_old_hp - hp)

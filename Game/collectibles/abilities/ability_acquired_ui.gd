@@ -45,15 +45,10 @@ const ABILITIES := {
 		"description": "Realize um segundo salto enquanto estiver no ar e alcance lugares antes inacessiveis.",
 		"action": "jump", "usage": "Enquanto estiver no ar"
 	},
-	"ground_slam": {
-		"row": 2, "title": "GROUND SLAM",
-		"description": "Desca violentamente contra o solo e cause dano aos inimigos proximos.",
-		"action": "down", "usage": "Enquanto estiver no ar"
-	},
-	"ground_slam_upgrade": {
-		"row": 2, "title": "IMPACTO DA FORJA",
-		"description": "Desça com força e proteção, causando mais dano em uma área maior de impacto.",
-		"action": "down", "usage": "Enquanto estiver no ar"
+	"double_jump_upgrade": {
+		"row": 1, "title": "SALTO DUPLO APRIMORADO",
+		"description": "Aumenta a altura do segundo salto, permitindo alcançar plataformas mais elevadas.",
+		"action": "jump", "usage": "Enquanto estiver no ar"
 	},
 	"morph_roll": {
 		"row": 3, "title": "MORPH ROLL",
@@ -339,8 +334,8 @@ func open_ability(ability_name: String) -> void:
 	current_frame = -1
 	var data: Dictionary = ABILITIES[ability_name]
 	current_row = int(data["row"])
-	current_is_forge = ability_name == "ground_slam_upgrade"
-	current_is_upgrade = ability_name in ["dash_upgrade", "ground_slam_upgrade"]
+	current_is_forge = ability_name == "double_jump_upgrade"
+	current_is_upgrade = ability_name in ["dash_upgrade", "double_jump_upgrade"]
 	current_accent = accent_cyan
 	icon.material = null
 	if current_is_forge:

@@ -31,7 +31,7 @@ const STREAMS := {
 	&"death": preload("res://audio/audios/lich/lich_death.wav"),
 	&"stage2_ritual": preload("res://audio/audios/lich/lich_stage2_ritual.wav"),
 	&"stage2_release": preload("res://audio/audios/lich/lich_stage2_release.wav"),
-	&"stage3_chains": preload("res://audio/audios/lich/lich_stage3_chains.wav"),
+	&"stage3_chains": preload("res://audio/audios/lich/lich_stage3_chains_voice_v56.wav"),
 	&"stage3_necro": preload("res://audio/audios/lich/lich_stage3_necro.wav"),
 	&"stage3_vortex": preload("res://audio/audios/lich/lich_stage3_vortex.wav"),
 	&"eclipse_birth": preload("res://audio/audios/lich/lich_eclipse_birth.wav"),
@@ -130,6 +130,11 @@ func play_cue(key: StringName, world_pos: Vector2, fit_seconds: float = 0.0) -> 
 	var stream: AudioStream = STREAMS.get(key)
 	if stream == null:
 		return
+	# V56: the embedded Infernal Chains line is arena-wide and is not
+	# attenuated by distance or the simultaneous spatial voice count.
+	if key == &"stage3_chains":
+		_play_chains_voice(stream)
+		return
 	if VIGIL_GAIN_DB.has(key):
 		_play_vigil_cue(key, stream)
 		return
@@ -190,6 +195,16 @@ func _play_vigil_cue(key: StringName, stream: AudioStream) -> void:
 	voice.bus = &"SFX"
 	voice.volume_db = float(VIGIL_GAIN_DB[key]) + volume_offset_db
 	voice.set_meta("cue", key)
+	add_child(voice)
+	voice.finished.connect(voice.queue_free)
+	voice.play()
+
+func _play_chains_voice(stream: AudioStream) -> void:
+	var voice := AudioStreamPlayer.new()
+	voice.stream = stream
+	voice.bus = &"SFX"
+	voice.volume_db = -1.0 + volume_offset_db
+	voice.set_meta("cue", &"stage3_chains")
 	add_child(voice)
 	voice.finished.connect(voice.queue_free)
 	voice.play()

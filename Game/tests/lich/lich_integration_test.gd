@@ -44,11 +44,6 @@ func run() -> void:
 	lich._on_damage_taken(player.attack_area)
 	lich._on_damage_taken(player.attack_area)
 	check(is_equal_approx(lich.hp, old - 2.0), "sword damage only once per activation")
-	player.slam_attack_area.damage = 4.0
-	player.slam_attack_area.activation_id += 1
-	old = lich.hp
-	lich._on_damage_taken(player.slam_attack_area)
-	check(is_equal_approx(lich.hp, old - 5.0), "slam bonus")
 	lich.global_position = Vector2(380, 304)
 	player.global_position = Vector2(190, 304)
 	lich._begin_attack("Cast")
@@ -69,7 +64,7 @@ func run() -> void:
 	player.global_position = point
 	player.is_invulnerable = false
 	player.dash_invulnerable = false
-	player.slam_invulnerable = false
+
 	player.damage_cooldown.stop()
 	old = player.hp
 	lich._update_effects(0.8)

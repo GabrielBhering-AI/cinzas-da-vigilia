@@ -104,7 +104,7 @@ func process(delta: float) -> PlayerState:
 
 			dash_buffered = false
 
-		elif attack_elapsed >= dash_cancel_delay:
+		elif attack_elapsed >= dash_cancel_delay * player.attack_duration / 0.30:
 
 			dash_buffered = false
 
@@ -165,9 +165,10 @@ func do_attack() -> void:
 			player.global_position
 		)
 
-	player.animation_player.play(anim_name)
-
-	player.attack_area.activate()
+	var base_duration := player.animation_player.get_animation(anim_name).length
+	var playback_speed := base_duration / player.attack_duration
+	player.animation_player.play(anim_name, -1.0, playback_speed)
+	player.attack_area.activate(0.1 / playback_speed)
 
 
 

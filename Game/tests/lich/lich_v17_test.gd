@@ -68,7 +68,7 @@ func run() -> void:
 			player.hp=20.0
 			player.is_invulnerable=false
 			player.dash_invulnerable=false
-			player.slam_invulnerable=false
+
 			boss._spawn_ritual_sword_group(group)
 			for tick in range(110): boss._update_special(1.0/60.0)
 			check(player.hp<20.0,"stationary player threatened group="+str(group)+" x="+str(spot))
@@ -94,7 +94,7 @@ func run() -> void:
 		player.hp=20.0
 		player.is_invulnerable=false
 		player.dash_invulnerable=false
-		player.slam_invulnerable=false
+
 		var x: float=26.0 if side<0 else 614.0
 		var y:=304.0
 		var vy:=0.0

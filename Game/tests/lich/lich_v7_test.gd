@@ -41,7 +41,7 @@ func run() -> void:
 	player.global_position = Vector2(p.pos.x, 62.0)
 	player.is_invulnerable = false
 	player.dash_invulnerable = false
-	player.slam_invulnerable = false
+
 	player.damage_cooldown.stop()
 	var old := player.hp
 	boss._update_effects(0.8)

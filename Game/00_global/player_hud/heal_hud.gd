@@ -65,7 +65,7 @@ func _draw() -> void:
 				draw_circle(Vector2(bx, by), 0.38, Color(1.0, 0.92, 0.66, 0.75), true, -1.0, true)
 	if hit_flash > 0.0:
 		draw_arc(CENTER, 15.0, 0, TAU, 32, Color(1.0, 0.66, 0.23, hit_flash * 2.0), 1.0)
-	for i in range(player.max_heal_charges):
+	for i in range(clampi(player.max_heal_charges, 1, 3)):
 		var filled := i < player.heal_charges
 		if transfer_time > 0.12 and i == transfer_slot:
 			filled = false

@@ -96,7 +96,7 @@ func run() -> void:
 			player.hp=20.0
 			player.is_invulnerable=false
 			player.dash_invulnerable=false
-			player.slam_invulnerable=false
+
 			player.damage_cooldown.stop()
 			if stage==2: boss._fire_bolts()
 			else: boss._spawn_ruin()
