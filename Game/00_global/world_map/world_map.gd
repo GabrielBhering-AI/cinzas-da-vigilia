@@ -83,6 +83,10 @@ func can_open() -> bool:
 
 func _input(event: InputEvent) -> void:
 	if PlayerStatus.opened: return
+	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_J or event.keycode == KEY_J):
+		get_viewport().set_input_as_handled()
+		show_memories()
+		return
 	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_I or event.keycode == KEY_I):
 		get_viewport().set_input_as_handled()
 		show_status()
@@ -157,3 +161,7 @@ func icon_active(item: Dictionary) -> bool:
 func show_status() -> void:
 	_close(false)
 	PlayerStatus._open()
+
+func show_memories() -> void:
+	_close(false)
+	Memories.open_journal()

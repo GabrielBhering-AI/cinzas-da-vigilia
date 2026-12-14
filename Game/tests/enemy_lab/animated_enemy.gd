@@ -641,7 +641,9 @@ func _draw() -> void:
 			draw_arc(front, 12.0, angle - 1.4, angle + 1.4, 14, Color(0.72,0.25,1.0,alpha), 3.0, true)
 			draw_circle(front, 8.0, Color(0.50,0.12,0.85,alpha * 0.32))
 	if not _elite() or not bar_visible: return
-	var caption := "NightBorne" if kind == "nightborne" else "Arch King"
+	var caption := "Arauto do Lamento" if kind == "nightborne" else "Vigia da Penumbra"
+	if guardian_id == "nightborne": caption = "Vigia da Penumbra"
+	elif guardian_id == "archdemon": caption = "Arauto do Lamento"
 	var font := ThemeDB.fallback_font
 	var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
 	draw_string(font, Vector2(-width * 0.5, -110), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.9,0.83,0.75))

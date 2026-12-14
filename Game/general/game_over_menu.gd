@@ -43,7 +43,7 @@ func setup_visual() -> void:
 	menu_box.add_theme_constant_override("separation", 10)
 
 
-	title_label.text = "A VIGILIA TERMINOU"
+	title_label.text = "A VIGÍLIA TERMINOU"
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_label.add_theme_color_override(
 		"font_color",
@@ -66,7 +66,7 @@ func setup_visual() -> void:
 )
 
 	retry_button.text = "TENTAR NOVAMENTE"
-	menu_button.text = "VOLTAR AO TITULO"
+	menu_button.text = "VOLTAR AO TÍTULO"
 
 	if font != null:
 		title_label.add_theme_font_override("font", font)
@@ -224,7 +224,7 @@ func _on_retry_pressed() -> void:
 
 
 # =====================================
-# VOLTAR AO TITULO
+# VOLTAR AO TÍTULO
 # =====================================
 
 func _on_menu_pressed() -> void:

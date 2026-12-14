@@ -207,6 +207,8 @@ func transition_scene(
 
 		setup_success = await before_reveal.call()
 
+	# Prepare world inscriptions behind the opaque transition.
+	Memories.prepare_room(get_tree().current_scene)
 	await get_tree().process_frame
 
 	# Revela a nova sala

@@ -19,6 +19,3 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(p) or SceneManager.is_transitioning or SaveManager.is_loading: return
 	if p.global_position.x >= 265.0 and p.global_position.x <= 325.0 and p.hp > 0.0:
 		SaveManager.persistent_data["switch:morph_tunnel_seen"] = true
-	var hint := get_node_or_null("InstrucaoRoll") as Label
-	if hint != null:
-		hint.text = "Q: Rolamento\nEspaço / Z: salto em esfera" if p.has_ability("morph_roll") else "Passagem estreita\nProcure o selo no Baluarte."

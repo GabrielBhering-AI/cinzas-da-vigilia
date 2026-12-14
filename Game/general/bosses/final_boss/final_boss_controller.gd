@@ -112,6 +112,7 @@ func _on_crawller_death_finished() -> void:
 	if phase != Phase.CRAWLLER:
 		return
 	phase = Phase.TRANSITION
+	preload("res://general/bosses/boss_presentation.gd").show_victory(self, crawller.boss_name)
 	throne_active = false
 	throne_fx.clear()
 	calm_pending = true
@@ -259,25 +260,4 @@ func _on_final_boss_defeated() -> void:
 		return
 	victory_shown = true
 	final_boss_defeated.emit()
-	var overlay := CanvasLayer.new()
-	overlay.layer = 18
-	add_child(overlay)
-	var label := Label.new()
-	overlay.add_child(label)
-	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	label.position = get_viewport_rect().size * 0.5 - Vector2(180, 24)
-	label.size = Vector2(360, 48)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.text = "A VIGÍLIA FOI VENCIDA"
-	label.add_theme_font_override("font", preload("res://general/fonts/alagard.ttf"))
-	label.add_theme_font_size_override("font_size", 22)
-	label.add_theme_color_override("font_color", Color("f6ce9e"))
-	label.add_theme_color_override("font_shadow_color", Color.BLACK)
-	label.add_theme_constant_override("shadow_offset_x", 2)
-	label.add_theme_constant_override("shadow_offset_y", 2)
-	label.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(label, "modulate:a", 1.0, 0.7)
-	tween.tween_interval(3.5)
-	tween.tween_property(label, "modulate:a", 0.0, 1.0)
-	tween.tween_callback(overlay.queue_free)
+	preload("res://general/bosses/boss_presentation.gd").show_victory(self, "Rei Nethram, Aquele que Desafiou a Morte", "A VIGÍLIA FOI VENCIDA")

@@ -337,7 +337,7 @@ func _draw() -> void:
 	if guardian and engaged:
 		draw_rect(Rect2(-47,-103,94,5),Color("24151c"))
 		draw_rect(Rect2(-46,-102,92*health/max_health,3),Color("bf455b"))
-		draw_string(FONT,Vector2(-50,-109),"Guardião do Selo",HORIZONTAL_ALIGNMENT_CENTER,100,9,Color("f1c889"))
+		draw_string(FONT,Vector2(-70,-109),"Carcereiro dos Condenados",HORIZONTAL_ALIGNMENT_CENTER,140,9,Color("f1c889"))
 
 func _fell_into_void() -> bool:
 	var scene := get_tree().current_scene

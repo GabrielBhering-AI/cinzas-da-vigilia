@@ -3,13 +3,13 @@ extends "res://levels/01_terras_abandonadas/region_room.gd"
 const GOLD := Color("d8b781")
 const FONT := preload("res://general/fonts/alagard.ttf")
 const STATIONS := [
-	{"x": 0.0, "title": "01  |  OS PRIMEIROS PASSOS", "keys": "A / D  MOVER     S  AGACHAR", "body": "Avance pela trilha. A barra no alto mostra sua vida; ao zerar, você morre."},
+	{"x": 0.0, "title": "01  |  OS PRIMEIROS PASSOS", "keys": "A / D  MOVER     S  AGACHAR", "body": "Avance pela trilha. E permite ler vestígios de memória. Ao zerar sua vida, você morre."},
 	{"x": 219.0, "title": "02  |  TRAVESSIA", "keys": "ESPAÇO / Z  SALTAR     S + SALTO  DESCER", "body": "Salte sobre a plataforma. Agache e salte para descer por plataformas atravessáveis."},
 	{"x": 493.0, "title": "03  |  A LÂMINA", "keys": "X / BOTÃO ESQUERDO  ATACAR", "body": "Treine no boneco e quebre a caixa. Ataque novamente para encadear golpes; você também ataca no ar."},
-	{"x": 757.0, "title": "04  |  COMBATE E ESQUIVA", "keys": "ATAQUE, RECUO E SALTO", "body": "Leia o movimento dos inimigos, ataque nas aberturas e não encoste neles. Pratique no slime."},
+	{"x": 757.0, "title": "04  |  COMBATE E ESQUIVA", "keys": "ATAQUE, RECUO E SALTO", "body": "Leia o movimento dos inimigos, ataque nas aberturas e não encoste neles. Pratique na criatura gelatinosa."},
 	{"x": 1031.0, "title": "05  |  FRASCO DE CINZAS", "keys": "F  CURAR (NO CHÃO)", "body": "Comece com 1 frasco: cura 5 de vida. F exige ficar parado por um instante; receber dano cancela. Com frasco vazio, 10 acertos em inimigos recuperam uma carga."},
 	{"x": 1295.0, "title": "06  |  SANTUÁRIO", "keys": "E  INTERAGIR / SALVAR     ESC  PAUSA", "body": "Interaja com o altar para salvar, restaurar vida e frascos. Ao morrer, volte ao último altar; sem ele, ao início."},
-	{"x": 1450.0, "title": "07  |  ALÉM DA VIGÍLIA", "keys": "E  PASSAGEM     M  MAPA     I  INVENTÁRIO", "body": "Explore caminhos e procure segredos. M revela as salas visitadas; I mostra suas melhorias e habilidades. Retorne às passagens bloqueadas mais tarde."}
+	{"x": 1450.0, "title": "07  |  ALÉM DA VIGÍLIA", "keys": "M  MAPA     I  INVENTÁRIO     J  MEMÓRIAS", "body": "Explore caminhos e procure segredos. M revela as salas visitadas; I mostra suas melhorias; J abre as memórias. Retorne às passagens bloqueadas mais tarde."}
 ]
 var guide: Panel
 var guide_title: Label
@@ -80,7 +80,7 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(p):
 		guide.hide()
 		return
-	guide.visible = p.hp > 0.0 and not SceneManager.is_transitioning and not SaveManager.is_loading
+	guide.visible = p.hp > 0.0 and not SceneManager.is_transitioning and not SaveManager.is_loading and not (Memories.remembrance_id >= 0 and Memories.remembrance_delay <= 0.0)
 	if not guide.visible: return
 	var index := 0
 	for i in range(STATIONS.size()):

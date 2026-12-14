@@ -51,6 +51,7 @@ var changing_panel: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("cursor_pause_menu")
 
 	# Estiliza os sliders
 	_style_slider_grabbers()
@@ -108,7 +109,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if WorldMap.owns_pause or PlayerStatus.opened:
+	if Memories.mode != "" or WorldMap.owns_pause or PlayerStatus.opened:
 		return
 	if event.is_action_pressed("pause") and not event.is_echo():
 		# Upgrade overlays own the pause until they are explicitly dismissed.
@@ -400,3 +401,4 @@ func _on_quit_to_menu_pressed() -> void:
 
 	if persistent_player != null:
 		persistent_player.queue_free()
+

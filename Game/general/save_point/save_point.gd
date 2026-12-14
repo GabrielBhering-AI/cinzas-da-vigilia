@@ -26,6 +26,9 @@ func _on_player_interacted(_player: Player) -> void:
 	Messages.player_healed.emit(999)
 	_player.refill_heals()
 
+	# Register the memory before saving, so the first activation persists atomically.
+	Memories.recover_at_sanctuary(self, _player)
+
 	# Salva o jogador ja recuperado
 	SaveManager.save_game()
 

@@ -186,7 +186,8 @@ func handle_event(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				if Rect2(16, 29, 141, 20).has_point(p): _set_region(1)
 				elif Rect2(161, 29, 141, 20).has_point(p) and _region_visible(2): _set_region(2)
-				elif Rect2(15, 8, 65, 17).has_point(p): manager.show_status()
+				elif Rect2(15, 8, 80, 17).has_point(p): manager.show_status()
+				elif Rect2(97,8,72,17).has_point(p): manager.show_memories()
 				elif Rect2(441, 8, 25, 17).has_point(p): manager._close(true)
 				elif Rect2(345, 29, 41, 20).has_point(p): reset_view()
 				elif Rect2(389, 29, 22, 20).has_point(p): _change_zoom(1.0/1.18, AREA.get_center())
@@ -402,8 +403,9 @@ func _draw() -> void:
 		draw_line(Vector2(i,0),Vector2(i,270),Color(0.65,0.4,0.37,0.025),0.5)
 	draw_rect(Rect2(5,5,470,260),Color("805b56"),false,1.0)
 	draw_rect(Rect2(8,8,464,254),Color("3e3039"),false,0.65)
-	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(82,8,352,18),GOLD,14)
-	_button(Rect2(15,8,65,17),"I · Status")
+	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(170,8,262,18),GOLD,14)
+	_button(Rect2(97,8,72,17),"J · Memórias")
+	_button(Rect2(15,8,80,17),"I · Inventário")
 	_button(Rect2(441,8,25,17),"X")
 	_button(Rect2(16,29,141,20),"1  Terras Abandonadas",region==1)
 	if _region_visible(2):

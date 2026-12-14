@@ -31,18 +31,18 @@ const ICON_CENTER := Vector2(210.0, 70.0)
 
 const ABILITIES := {
 	"dash": {
-		"row": 0, "title": "DASH",
-		"description": "Avance rapidamente e atravesse distancias antes impossiveis, no chao ou no ar.",
-		"action": "dash", "usage": "No chao ou no ar"
+		"row": 0, "title": "INVESTIDA",
+		"description": "Avance rapidamente e atravesse distâncias antes impossíveis, no chão ou no ar.",
+		"action": "dash", "usage": "No chão ou no ar"
 	},
 	"dash_upgrade": {
-		"row": 0, "title": "DASH SOMBRIO",
+		"row": 0, "title": "INVESTIDA SOMBRIA",
 		"description": "Atravesse inimigos e barreiras de luz carmesim durante a investida sombria.",
-		"action": "dash", "usage": "Atravesse os raios com o Dash Sombrio"
+		"action": "dash", "usage": "Atravesse os raios com o Investida Sombria"
 	},
 	"double_jump": {
 		"row": 1, "title": "SALTO DUPLO",
-		"description": "Realize um segundo salto enquanto estiver no ar e alcance lugares antes inacessiveis.",
+		"description": "Realize um segundo salto enquanto estiver no ar e alcance lugares antes inacessíveis.",
 		"action": "jump", "usage": "Enquanto estiver no ar"
 	},
 	"double_jump_upgrade": {
@@ -51,7 +51,7 @@ const ABILITIES := {
 		"action": "jump", "usage": "Enquanto estiver no ar"
 	},
 	"morph_roll": {
-		"row": 3, "title": "MORPH ROLL",
+		"row": 3, "title": "ROLAMENTO",
 		"description": "Transforme-se em uma esfera para atravessar passagens estreitas e explorar caminhos ocultos.",
 		"action": "morph_roll", "usage": "Transformar ou retornar"
 	}
@@ -350,7 +350,7 @@ func open_ability(ability_name: String) -> void:
 	ability_title.text = str(data["title"])
 	description_label.text = str(data["description"])
 	# Acentos nos textos exibidos; os nomes internos permanecem iguais.
-	description_label.text = description_label.text.replace("distancias", "distâncias").replace("impossiveis", "impossíveis").replace("chao", "chão").replace("inacessiveis", "inacessíveis").replace("Desca", "Desça").replace("proximos", "próximos")
+	description_label.text = description_label.text.replace("distancias", "distâncias").replace("impossiveis", "impossíveis").replace("chao", "chão").replace("inacessíveis", "inacessíveis").replace("Desca", "Desça").replace("proximos", "próximos")
 	var usage: String = str(data["usage"]).replace("chao", "chão")
 	key_hint_label.text = "%s — %s" % [get_action_key_name(str(data["action"])), usage]
 	if ability_name == "morph_roll":
@@ -456,11 +456,11 @@ func get_action_key_name(action_name: String) -> String:
 				elif key != 0:
 					name_text = OS.get_keycode_string(key).to_upper()
 			elif event is InputEventMouseButton:
-				name_text = "MOUSE %d" % event.button_index
+				name_text = "BOTÃO %d" % event.button_index
 			elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
-				name_text = event.as_text()
+				name_text = "CONTROLE %d" % event.button_index if event is InputEventJoypadButton else "EIXO %d" % event.axis
 			if not name_text.is_empty() and not names.has(name_text):
 				names.append(name_text)
 	if not names.is_empty():
 		return " / ".join(names)
-	return action_name.to_upper().replace("_", " ")
+	return "COMANDO NÃO CONFIGURADO"

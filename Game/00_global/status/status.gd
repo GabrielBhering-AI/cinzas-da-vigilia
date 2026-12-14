@@ -13,13 +13,22 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and opened:
 		var p: Vector2 = event.position * Vector2(480,270) / panel.size
-		if Rect2(211,43,254,24).has_point(p):
+		if Rect2(341,43,124,24).has_point(p):
+			get_viewport().set_input_as_handled()
+			_close(false)
+			Memories.open_journal()
+		elif Rect2(211,43,124,24).has_point(p):
 			get_viewport().set_input_as_handled()
 			_show_map()
 		return
 	if not (event is InputEventKey) or not event.pressed or event.echo: return
 	var key: int = event.physical_keycode if event.physical_keycode!=0 else event.keycode
 	if opened:
+		if key == KEY_J:
+			get_viewport().set_input_as_handled()
+			_close(false)
+			Memories.open_journal()
+			return
 		get_viewport().set_input_as_handled()
 		if key == KEY_M: _show_map()
 		elif key in [KEY_I,KEY_ESCAPE]: _close(true)

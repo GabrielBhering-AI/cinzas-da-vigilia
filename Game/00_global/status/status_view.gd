@@ -29,12 +29,14 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,BASE),Color("151119"))
 	draw_rect(Rect2(5,5,470,260),BORDER,false,1)
 	draw_rect(Rect2(8,8,464,254),Color("44303b"),false,0.7)
-	_text("STATUS DA VIGÍLIA",Rect2(12,9,456,18),16,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("INVENTÁRIO DA VIGÍLIA",Rect2(12,9,456,18),16,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
 	_text("Cinzas da Vigília",Rect2(12,27,456,11),8,DIM,HORIZONTAL_ALIGNMENT_CENTER)
 	_frame(Rect2(15,43,190,24),GOLD)
-	_frame(Rect2(211,43,254,24))
-	_text("STATUS",Rect2(15,43,190,24),11,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
-	_text("M  ·  CARTOGRAFIA",Rect2(211,43,254,24),10,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
+	_frame(Rect2(211,43,124,24))
+	_text("INVENTÁRIO",Rect2(15,43,190,24),11,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("M  ·  MAPA",Rect2(211,43,124,24),10,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
+	_frame(Rect2(341,43,124,24))
+	_text("J  ·  MEMÓRIAS",Rect2(341,43,124,24),10,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 	_frame(Rect2(15,73,190,73))
 	draw_texture_rect_region(HERO,Rect2(30,80,28,56),Rect2(23,23,28,56),Color.WHITE)
 	_text("Vigília",Rect2(77,78,120,15),12,GOLD)
@@ -63,7 +65,7 @@ func _draw() -> void:
 				points.append(points[0]);draw_polyline(points,DIM,0.8,true)
 	_frame(Rect2(211,73,254,168))
 	_text("HABILIDADES",Rect2(220,75,234,13),11,GOLD)
-	var abilities := [["dash","Dash","Avanço rápido. C / Shift",0],["double_jump","Salto duplo","Segundo salto no ar. Espaço / Z",5],["morph_roll","Morph Roll","Forma esférica. Q",15],["dash_upgrade","Dash Sombrio","Atravessa barreiras sombrias. C / Shift",0]]
+	var abilities := [["dash","Investida","Avanço rápido. C / Shift",0],["double_jump","Salto duplo","Segundo salto no ar. Espaço / Z",5],["morph_roll","Rolamento","Q: esfera. Espaço / Z: salto",15],["dash_upgrade","Investida Sombria","Atravessa barreiras sombrias. C / Shift",0]]
 	for i in range(abilities.size()):
 		var entry: Array = abilities[i]
 		var acquired := player.has_ability(str(entry[0]))
@@ -79,7 +81,7 @@ func _draw() -> void:
 		else: _text("?",Rect2(222,y+2,26,27),19,DIM,HORIZONTAL_ALIGNMENT_CENTER)
 		_text(str(entry[1]) if acquired else "Habilidade desconhecida",Rect2(253,y+2,199,12),10,GOLD if acquired else DIM)
 		_text(str(entry[2]) if acquired else "???",Rect2(253,y+15,199,12),8,PAPER if acquired else DIM)
-	_text("I / Esc voltar   •   M cartografia",Rect2(15,245,450,14),10,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("I / Esc voltar   •   M mapa   •   J memórias",Rect2(15,245,450,14),10,DIM,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _upgrade_icon(key: String, p: Vector2) -> void:
 	var tint: Color = {"health":Color("d56369"),"damage":Color("d8ae72"),"speed":Color("a9c9e0"),"healing":Color("8fbda0"),"flasks":Color("e5aa58")}.get(key,GOLD)

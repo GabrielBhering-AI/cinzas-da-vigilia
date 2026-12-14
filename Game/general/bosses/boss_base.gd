@@ -3,7 +3,9 @@ extends CharacterBody2D
 
 signal defeated
 
-@export var boss_name: String = "BOSS"
+@export var boss_name: String = "CHEFE"
+@export_enum("Minichefe", "Malgar", "Nihros", "Nethram") var presentation_kind: int = 0
+const BOSS_PRESENTATION = preload("res://general/bosses/boss_presentation.gd")
 @export var max_hp: float = 24.0
 @export var contact_attack_damage: float = 2.0
 @export var activation_distance: float = 180.0
@@ -255,6 +257,8 @@ func _die() -> void:
 			global_position
 		)
 
+	if presentation_kind == 1:
+		BOSS_PRESENTATION.show_victory(get_tree().current_scene, boss_name)
 	defeated.emit()
 
 	call_deferred("_finish_death")
@@ -443,5 +447,17 @@ func _build_hud() -> void:
 	)
 
 	panel.add_child(health_bar)
+
+	if presentation_kind != 0:
+		# Mantém a barra original como referência de HP dos scripts de combate.
+		# Apenas sua representação é substituída, sem alterar o cálculo de dano.
+		root.hide()
+		var presentation := BOSS_PRESENTATION.new()
+		presentation.name = "ApresentacaoChefe"
+		presentation.boss = self
+		presentation.boss_name = boss_name
+		presentation.subtitle = boss_name.get_slice(",",1).strip_edges()
+		hud.add_child(presentation)
+		presentation.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	hud.hide()

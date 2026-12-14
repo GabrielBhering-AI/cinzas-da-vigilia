@@ -125,6 +125,8 @@ func _on_new_game_pressed() -> void:
 
 	await _animate_menu_exit()
 
+	await Memories.play_intro()
+
 	# O SaveManager permanece na arvore
 	# mesmo depois da TitleScreen desaparecer
 	var success: bool = await (
@@ -134,6 +136,7 @@ func _on_new_game_pressed() -> void:
 	# Se a transicao falhar, restaura o menu
 	if not success and is_inside_tree():
 
+		Memories.dismiss_intro()
 		restore_menu()
 
 

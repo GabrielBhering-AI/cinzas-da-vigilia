@@ -5,6 +5,7 @@ const DEFAULT_LEVEL: String = "res://levels/00_tutorial/00_limiar.tscn"
 const LEGACY_REGION_ENTRY: String = "res://levels/01_terras_abandonadas/01_vila.tscn"
 
 var current_slot: int = 0
+var narrative_lab_mode := false
 var save_data: Dictionary
 var discovered_areas: Array = []
 var persistent_data: Dictionary
@@ -18,7 +19,7 @@ func _ready() -> void:
 
 # DEBUG INPUT
 func _unhandled_key_input(event: InputEvent) -> void:
-	if is_loading or SceneManager.is_transitioning:
+	if is_loading or SceneManager.is_transitioning or Memories.mode != "":
 		return
 	if event is InputEventKey:
 		if not event.pressed or event.echo:
@@ -253,7 +254,7 @@ func apply_saved_abilities(player: Player) -> void:
 
 
 func get_file_name() -> String:
-	return "user://" + SLOTS[current_slot] + ".sav"
+	return "user://" + ("narrative_lab_" if narrative_lab_mode else "") + SLOTS[current_slot] + ".sav"
 
 
 # Saves da V59: converte vida e capacidade antiga para os novos niveis.
@@ -276,7 +277,7 @@ func capture_retry_progress(player: Player) -> Dictionary:
 		return {}
 	var collected: Dictionary = {}
 	for key in persistent_data:
-		if (str(key).begins_with("upgrade:") or str(key).begins_with("guardian:")) and bool(persistent_data[key]):
+		if (str(key).begins_with("upgrade:") or str(key).begins_with("guardian:") or str(key).begins_with("memory:") or str(key).begins_with("remembrance:")) and bool(persistent_data[key]):
 			collected[key] = true
 	return {"dash": player.dash, "dash_upgrade": player.dash_upgrade,
 		"double_jump": player.double_jump, "double_jump_upgrade": player.double_jump_upgrade,
