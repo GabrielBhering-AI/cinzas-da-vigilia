@@ -34,8 +34,7 @@ func _ready():
 	layer.exit_panel.connect(_back)
 	layer.launch.connect(_launch)
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-	AudioManager.play_music(AudioManager.music_menu)
-	AudioManager.music_player.volume_db=-32 if short else -60
+	AudioManager.title()
 
 func _sound():
 	if menu_intro_started: AudioManager.play_ui(AudioManager.ui_hover)
@@ -75,7 +74,6 @@ func _process(delta):
 	reveal.set_shader_parameter("progress",t)
 	$Background/LiveEffects.modulate.a=smoothstep(.49,.78,t)
 	$Embers.modulate.a=smoothstep(.14,.52,t)
-	AudioManager.music_player.volume_db=linear_to_db(maxf(.001,smoothstep(0,.85,t)))
 	if t>.73:
 		menu_panel.show()
 		for i in range(4):buttons[i].modulate.a=smoothstep(.73+i*.045,.865+i*.045,t)

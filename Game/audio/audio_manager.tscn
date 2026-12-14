@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bdmh6adganvdl"]
 
 [ext_resource type="Script" uid="uid://eqxsyjtklbn3" path="res://audio/audio_manager.gd" id="1_5jhky"]
-[ext_resource type="AudioStream" uid="uid://cocuvnxlca4m8" path="res://audio/music/title_01.ogg" id="2_0xv67"]
-[ext_resource type="AudioStream" uid="uid://1q463o5r16l6" path="res://audio/music/forest_01.ogg" id="3_oyqdx"]
+[ext_resource type="AudioStream" path="res://audio/music/soundtrack/01_tela_titulo.wav" id="2_0xv67"]
+[ext_resource type="AudioStream" path="res://audio/music/soundtrack/02_terras_abandonadas.wav" id="3_oyqdx"]
 [ext_resource type="AudioStream" uid="uid://b6vxs4yok47ui" path="res://audio/audios/jump.wav" id="4_tmngx"]
 [ext_resource type="AudioStream" uid="uid://bcdepfbqou5an" path="res://audio/audios/land.wav" id="5_h3g62"]
 [ext_resource type="AudioStream" uid="uid://ciqc4hlsje652" path="res://audio/audios/dash.wav" id="6_gnfy0"]

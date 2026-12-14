@@ -148,6 +148,7 @@ var narration: Array = INTRO
 
 func play_intro(ending: bool = false) -> void:
 	ending_active = ending
+	if ending:AudioManager.narrative()
 	ash_time = 0.0
 	heat = 0.0
 	narration = ENDINGS[variant_id()] if ending else INTRO
@@ -224,7 +225,10 @@ func _process(delta: float) -> void:
 	if ending_active and mode.begins_with("intro"):
 		ash_time += delta
 		var target_heat := clampf((float(page)-4.0+minf(1,elapsed/page_length()))/3.75,0,1)
-		heat = move_toward(heat,target_heat,delta*0.36)
+		if page>=4 and mode=="intro":
+			AudioManager.awaken()
+			target_heat=maxf(target_heat,0.42*smoothstep(1.9,4.6,AudioManager.music_player.get_playback_position()))
+		heat = move_toward(heat,maxf(heat,target_heat),delta*0.36)
 		panel.queue_redraw()
 	if mode == "" and toast_time > 0.0:
 		if get_tree().paused or SceneManager.is_transitioning:
@@ -379,6 +383,12 @@ func advance_intro() -> void:
 func finish_intro() -> void:
 	if closing or mode != "intro": return
 	closing = true
+	if ending_active and AudioManager.cue==-1:
+		var king=AudioManager.boss_owner
+		if is_instance_valid(king) and king.get("current_track")==5:
+			var voice=king.players[king.active_slot]
+			AudioManager.score(6,.18,voice.get_playback_position())
+			king.fade_elegy()
 	mode = "intro_wait"
 	panel.queue_redraw()
 	intro_finished.emit()

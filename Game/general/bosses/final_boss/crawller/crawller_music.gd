@@ -57,6 +57,7 @@ func _claim_music() -> void:
 		previous_stream = global_player.stream
 		previous_playing = global_player.playing
 		previous_position = global_player.get_playback_position() if previous_playing else 0.0
+		AudioManager.claim_battle(self)
 		global_player.stop()
 	owns_music = true
 
@@ -102,7 +103,8 @@ func reset_music(restore_previous: bool = true) -> void:
 	if owns_music and restore_previous and previous_playing and previous_stream != null:
 		var global_player: AudioStreamPlayer = AudioManager.music_player
 		if is_instance_valid(global_player) and not global_player.playing and global_player.stream == previous_stream:
-			global_player.play(previous_position)
+			AudioManager.boss_owner=null
+			AudioManager.score(AudioManager.region,1.2,previous_position)
 	owns_music = false
 	previous_stream = null
 	previous_playing = false

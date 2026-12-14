@@ -6,6 +6,7 @@ class_name SavePoint extends Node2D
 
 
 func _ready() -> void:
+	add_to_group("score_altar")
 	area_2d.body_entered.connect(_on_player_entered)
 	area_2d.body_exited.connect(_on_player_exited)
 
@@ -28,6 +29,9 @@ func _on_player_interacted(_player: Player) -> void:
 
 	if _player.hp<=0 or not area_2d.overlaps_body(_player) or SceneManager.is_transitioning: return
 	if animation_player.is_playing() and animation_player.current_animation=="game_saved":return
+	if AudioManager.cue in [1,2] and not AudioManager.cinematic:
+		AudioManager.sanctum=true
+		AudioManager.score(3)
 	# Recupera a vida primeiro
 	Messages.player_healed.emit(999)
 	_player.refill_heals()

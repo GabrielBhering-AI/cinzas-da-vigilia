@@ -73,7 +73,9 @@ const BUS_NAMES: Array[StringName] = [
 
 
 func _ready() -> void:
+	process_mode=Node.PROCESS_MODE_ALWAYS
 	music_player.bus = &"Music"
+	get_tree().scene_changed.connect(_sync_room)
 	load_volume_settings()
 	SceneManager.load_scene_started.connect(clear_world_sounds)
 
@@ -82,26 +84,152 @@ func _ready() -> void:
 # REPRODUZIR MUSICA
 # ==================================
 
-func play_music(stream: AudioStream) -> void:
-	if stream == null:
-		return
+const SCORE = [
+	preload("res://audio/music/soundtrack/01_tela_titulo.wav"),
+	preload("res://audio/music/soundtrack/02_terras_abandonadas.wav"),
+	preload("res://audio/music/soundtrack/03_dominio_eclipse.wav"),
+	preload("res://audio/music/soundtrack/05_santuarios.wav"),
+	preload("res://audio/music/soundtrack/06A_despertar_da_chama.wav"),
+	preload("res://audio/music/soundtrack/06B_ultimo_juramento.wav"),
+	preload("res://audio/music/lich/ashes_of_a_king.wav")
+]
+const TRIM = [-4.,-7.,-7.,-10.,-4.,-2.,-4.]
+const OVERLAP = [1.45,3.,3.,2.2,2.,0.,3.]
+var cue := -1
+var region := 1
+var resume := {}
+var fade_in: Tween
+var tail: AudioStreamPlayer
+var fade_out: Tween
+var cinematic := false
+var boss_owner: Node
+var sanctum := false
+var dwell := 0.0
 
-	if music_player.playing and music_player.stream == stream:
-		return
+func _clean_tail():
+	if fade_out: fade_out.kill()
+	if is_instance_valid(tail):
+		tail.stop()
+		tail.queue_free()
+		tail = null
 
+func _release(seconds:float):
+	if fade_in: fade_in.kill()
+	_clean_tail()
+	if not music_player.playing:return
+	var at := music_player.get_playback_position()
+	if cue in [1,2]: resume[cue]=at
+	if seconds>0:
+		tail=AudioStreamPlayer.new()
+		tail.bus=&"Music"
+		tail.stream=music_player.stream
+		tail.volume_db=music_player.volume_db
+		add_child(tail)
+		tail.play(at)
+		fade_out=create_tween()
+		fade_out.tween_property(tail,"volume_linear",0.,seconds).set_trans(Tween.TRANS_SINE)
+		fade_out.tween_callback(tail.stop)
 	music_player.stop()
-	music_player.volume_db = 0.0
-	music_player.stream = stream
+
+# Compensação limitada à curva do slider. A dinâmica da gravação permanece intacta.
+func score_level(id:int) -> float:
+	var bus_db:=AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Music"))
+	return db_to_linear(TRIM[id]+clampf(-bus_db*.65,0.,18.))
+
+func score(id:int,seconds:=2.0,at:=-1.0):
+	if id==cue and music_player.playing and at<0:return
+	_release(seconds)
+	cue=id
+	music_player.stream=SCORE[id]
+	music_player.volume_db=-75
+	var offset:float=at if at>=0 else resume.get(id,0.)
+	if offset>=music_player.stream.get_length()-float(OVERLAP[id]):offset=0.
+	music_player.play(offset)
+	fade_in=create_tween()
+	fade_in.tween_property(music_player,"volume_linear",score_level(id),seconds).set_trans(Tween.TRANS_SINE)
+
+func title():
+	cinematic=false
+	boss_owner=null
+	sanctum=false
+	score(0)
+	resume.clear()
+
+func _sync_room():
+	var scene=get_tree().current_scene
+	if scene!=null:room(scene.scene_file_path)
+
+func room(path:String):
+	if not path.begins_with("res://levels/0"):return
+	if cinematic and Memories.ending_active:return
+	if cue==-1 and music_player.playing and "09_malgar" in path:return
+	cinematic=false
+	if is_instance_valid(boss_owner) and boss_owner.is_inside_tree() and path.ends_with("/17_trono.tscn"):return
+	boss_owner=null
+	region=2 if "02_dominio_do_eclipse" in path else 1
+	dwell=0
+	sanctum=path.get_file().begins_with("save_")
+	score(3 if sanctum else region,2.4)
+
+func claim_battle(owner_node:Node):
+	boss_owner=owner_node
+	_clean_tail()
+	if fade_in:fade_in.kill()
+	if cue in [1,2]:resume[cue]=music_player.get_playback_position()
+	cue=-1
+
+func narrative():
+	cinematic=true
+	if not is_instance_valid(boss_owner) or boss_owner.get("current_track")!=5:
+		score(6,1.6,0.)
+
+func awaken():
+	if cue==4:return
+	if is_instance_valid(boss_owner) and boss_owner.has_method("fade_elegy"):
+		boss_owner.fade_elegy()
+	score(4,2.4)
+
+func _process(delta:float):
+	if cue<0:return
+	if cue!=5:
+		var limit:float=17.7 if cue==4 else SCORE[cue].get_length()-OVERLAP[cue]
+		if not music_player.playing or music_player.get_playback_position()>=limit:
+			score(cue,OVERLAP[cue],11.8 if cue==4 else 0.)
+	if cinematic or cue==0 or SceneManager.is_transitioning or SaveManager.is_loading or get_tree().paused:return
+	var p=get_tree().get_first_node_in_group("Player")
+	if not is_instance_valid(p) or p.hp<=0:return
+	var scene=get_tree().current_scene
+	if scene==null or scene.scene_file_path.get_file().begins_with("save_"):return
+	var near:=false
+	for altar in get_tree().get_nodes_in_group("score_altar"):
+		if altar.global_position.distance_to(p.global_position)<(115 if sanctum else 78):near=true
+	if near==sanctum:
+		dwell=0
+		return
+	dwell+=delta
+	if dwell>0.35:
+		sanctum=near
+		dwell=0
+		score(3 if near else region,2.2)
+
+func play_music(stream: AudioStream) -> void:
+	if stream==null or cinematic or is_instance_valid(boss_owner):return
+	if stream==music_menu:title();return
+	if stream in SCORE:
+		boss_owner=null
+		score(SCORE.find(stream))
+		return
+	if music_player.playing and music_player.stream==stream:return
+	_release(0.0)
+	cue=-1
+	music_player.volume_db=0.
+	music_player.stream=stream
 	music_player.play()
 
+func stop_music():
+	_release(0.)
+	cue=-1
 
-func stop_music() -> void:
-	music_player.stop()
-
-
-# ==================================
-# REPRODUZIR EFEITOS SONOROS
-# ==================================
 
 func play_world(
 	stream: AudioStream,
@@ -176,6 +304,10 @@ func set_bus_volume(bus_name: StringName, value: float) -> void:
 			linear_to_db(value)
 		)
 
+	if bus_name==&"Music" and cue>=0 and value>0:
+		if fade_in:fade_in.kill()
+		fade_in=create_tween()
+		fade_in.tween_property(music_player,"volume_linear",score_level(cue),.09)
 	save_volume_settings()
 
 

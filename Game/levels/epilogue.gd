@@ -1,5 +1,5 @@
 extends Control
-## The last walk uses the same movement and interaction bindings as the campaign.
+## Marcadores em segundos de O Último Juramento.
 const FONT := preload("res://general/fonts/alagard.ttf")
 const HERO := preload("res://player/sprites/hero_v29_hq2x.png")
 const HALL := preload("res://environment/salao_trono_carmesim/arte/arquitetura_blood.png")
@@ -33,7 +33,15 @@ var ending := 0
 var played := 0
 const WORDS = [["Não me recordo de vocês...", "Mas que esta chama jamais esqueça seu sacrifício."], ["Ainda existem lembranças que não consegui recuperar.", "Mas aqueles de quem me recordo jamais serão esquecidos novamente."], ["Perdoem-me pela demora, meus irmãos.", "Nosso juramento foi cumprido.", "Agora, vocês podem descansar."]]
 const LAST = ["O PASSADO PERMANECE EM CINZAS.","NEM TODAS AS CINZAS FORAM ESQUECIDAS.","A VIGÍLIA TERMINOU."]
-const SCROLL_SPEED := 21.0
+var SCROLL_SPEED := 21.0
+const TOUCH := 5.78
+const WALK := 1.85
+const ARRIVE := 5.23
+var music_time := 0.
+var summary_age := 0.
+var started := false
+var marker := 0
+var marks := []
 const CREDITS := [
 	["CINZAS DA VIGÍLIA",21],
 	["Criação e direção",12],
@@ -60,15 +68,23 @@ func _ready() -> void:
 	if is_instance_valid(p): p.queue_free()
 	Messages.input_hint_changed.emit("")
 	Memories.clear_remembrance()
-	AudioManager.play_music(preload("res://audio/music/forest_01.ogg"))
+	AudioManager.cinematic=true
 	ending = Memories.variant_id()
 	for i in range(6):
 		if Memories.remembrance_found(i): ids.append(i)
 	memories = ids.size()
 	strength = memories/6.0
-	CREDITS_START = [17.0,22.0,28.0][ending]
-	AudioManager.music_player.volume_db = -28
+	CREDITS_START = [28.35,28.75,29.15][ending]-TOUCH
 	complete = memories == Memories.REMEMBRANCES.size()
+	marks=[[WALK,"passos"],[ARRIVE,"parada"],[TOUCH,"chama"]]
+	if memories:
+		marks.append([TOUCH+.6,"lapides"])
+		marks.append([TOUCH+4.3,"voo"])
+		marks.append([TOUCH+6.95+1.12*(memories-1),"ultima_luz"])
+	if complete:marks.append([TOUCH+13.65,"ouro"])
+	marks.append([TOUCH+CREDITS_START-4,"frase"])
+	marks.append([TOUCH+CREDITS_START,"creditos"])
+	marks.append([78.65,"resumo"])
 	saved = bool(SaveManager.read_save_data().get("persistent_data",{}).get("guardian:ultima_vigilia",false))
 	for key in ["ecos","cinzas"]:
 		if SaveManager.persistent_data.get("switch:"+key,false): shortcuts += 1
@@ -83,6 +99,7 @@ func _ready() -> void:
 	halo.fill_to = Vector2(1.0,0.5)
 	for row in CREDITS:
 		credits_height += _spacing(row[1])
+	SCROLL_SPEED=(credits_height+285)/(78.65-TOUCH-CREDITS_START)
 	back.text = "Voltar ao menu"
 	back.position = Vector2(161,229)
 	back.size = Vector2(158,26)
@@ -106,26 +123,35 @@ func _return_to_title() -> void:
 	await SceneManager.transition_scene("res://tile_screen/title_screen.tscn","",Vector2.ZERO,"up")
 
 func _input(event: InputEvent) -> void:
-	if leaving or SceneManager.is_transitioning or Memories.mode != "" or event.is_echo(): return
-	if not (event.is_action_pressed("action") or event.is_action_pressed("ui_accept")): return
-	get_viewport().set_input_as_handled()
-	if finished:
+	if not finished or summary_age<0.65:
+		if event is InputEventKey and event.alt_pressed and event.keycode==KEY_F4:return
+		get_viewport().set_input_as_handled()
+		return
+	if not leaving and not event.is_echo() and (event.is_action_pressed("action") or event.is_action_pressed("ui_accept")):
+		get_viewport().set_input_as_handled()
 		_return_to_title()
-	elif elapsed < 0 and x >= SHRINE-79:
-		walking = false
-		elapsed = 0.0
-		facing = 1
-		AudioManager.play_ui(Memories.DISCOVERY_SOUND)
 
 func _process(delta: float) -> void:
-	if SceneManager.is_transitioning or leaving: return
-	clock += delta
+	if SceneManager.is_transitioning or leaving:return
+	if not started:
+		started=true
+		AudioManager.score(5,1.35,0.)
+	var voice:=AudioManager.music_player
+	var pos:=voice.get_playback_position()
+	if voice.playing:
+		music_time=maxf(music_time,pos+clampf(AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency(),-.15,.025))
+	else:
+		music_time+=delta
+	while marker<marks.size() and music_time>=marks[marker][0]:
+		print("CUE ",memories," ",marks[marker][1]," ",snappedf(pos,.001)," ",snappedf(music_time,.001))
+		marker+=1
+	clock=music_time
+	walking=clock>=WALK and clock<ARRIVE
+	x=lerpf(64.,SHRINE-66.,clampf((clock-WALK)/(ARRIVE-WALK),0.,1.))
+	if elapsed<0 and clock>=TOUCH:AudioManager.play_ui(Memories.DISCOVERY_SOUND)
+	elapsed=clock-TOUCH
 	queue_redraw()
-	var dawn := daylight()
-	var gain := lerpf(-11,-4,strength)
-	if complete:
-		gain += 3*smoothstep(3,12,elapsed)-18*smoothstep(12.5,13.2,elapsed)*(1-smoothstep(13.7,15.0,elapsed))
-	AudioManager.music_player.volume_db = lerpf(-28,gain,smoothstep(0,2.5,clock))
+	var dawn:=daylight()
 	if played < ids.size() and elapsed>=6.95+1.12*played:
 		played+=1
 		var bell := AudioStreamPlayer.new()
@@ -138,24 +164,15 @@ func _process(delta: float) -> void:
 		bell.play()
 	hall_light.set_shader_parameter("dawn",dawn)
 	hall_light.set_shader_parameter("heat",(0.23+strength*0.63+0.05*sin(clock*5.4))*(1.0-strength*smoothstep(7,12.5,elapsed)))
-	if Memories.mode != "": return
-	if elapsed < 0:
-		var direction := Input.get_axis("left","right")
-		if direction == 0: direction = Input.get_axis("ui_left","ui_right")
-		var next_x := clampf(x+direction*delta*86.0,24,SHRINE-66)
-		walking = not is_equal_approx(next_x,x)
-		if walking: facing = 1 if direction>0 else -1
-		x = next_x
-	elif not finished:
-		elapsed += delta
-		if elapsed >= CREDITS_START:
-			var fast := Input.is_action_pressed("action") or Input.is_action_pressed("ui_accept")
-			credit_time += delta*(4.0 if fast else 1.0)
-			if credit_time*SCROLL_SPEED > credits_height+285:
-				finished = true
-				WorldMap.refresh_known()
-				back.show()
-				back.grab_focus()
+	credit_time=maxf(0,elapsed-CREDITS_START)
+	if clock>=78.65:
+		if not finished:
+			finished=true
+			WorldMap.refresh_known()
+		summary_age+=delta
+		if summary_age>=0.65 and not back.visible:
+			back.show()
+			back.grab_focus()
 
 func _caption(line: String, y: int, px: int, tint: Color) -> void:
 	var pos := Vector2(0,y)
@@ -229,9 +246,6 @@ func _credits() -> void:
 		if alpha>0:
 			_caption(row[0],roundi(y),row[1],Color(GOLD if row[1]==12 else IVORY,alpha))
 		y += _spacing(row[1])
-	if credit_time<5:
-		_caption(Preferences.display_text("Segure E para acelerar"),258,10,Color(GOLD,fade*(1.0-smoothstep(4,5,credit_time))))
-
 func _draw() -> void:
 	draw_texture_rect(HALL,Rect2(0,0,480,228),false)
 	draw_texture_rect(FLOOR_ART,Rect2(0,228,480,42),false)
@@ -252,22 +266,19 @@ func _draw() -> void:
 	_knight(x,frame,facing,Color.WHITE)
 	if finished:
 		_summary()
+		draw_rect(Rect2(0,0,480,270),Color(NIGHT,1.-smoothstep(0.,.72,summary_age)))
 	elif elapsed >= CREDITS_START:
 		draw_rect(Rect2(0,0,480,270),NIGHT)
 		_credits()
-	elif elapsed<0:
-
-
-		_caption(Preferences.display_text("[E]  Honrar os caídos" if x>=SHRINE-79 else "A / D    •    Aproxime-se da chama"),255,13,GOLD)
-	else:
-		var dark := smoothstep(CREDITS_START-6,CREDITS_START-4,elapsed)
+	elif elapsed>=0:
+		var dark := smoothstep(CREDITS_START-5.4,CREDITS_START-4,elapsed)
 		draw_rect(Rect2(0,0,480,270),Color(NIGHT,dark))
 		if dark>=1:
 			var t := CREDITS_START-elapsed
 			_caption(LAST[ending],141,19 if complete else 15,Color(GOLD,smoothstep(0,.8,t)*smoothstep(0,.8,4-t)))
 		else:
-			var starts:Array = [[0,4],[0,6],[0,8.8,16.7]][ending]
-			var ends:Array = [[4,9],[5.7,13.5],[5,12.55,20.8]][ending]
+			var starts:Array = [[0,4],[0,6],[0,6.4,13.65]][ending]
+			var ends:Array = [[4,9],[5.7,13.5],[5,11.9,17.95]][ending]
 			for k in range(starts.size()):
 				var alpha := smoothstep(0,.62,elapsed-starts[k])*smoothstep(0,.62,ends[k]-elapsed)
 				if alpha>0: _caption(WORDS[ending][k],34,13 if ending==1 else 15,Color(IVORY,alpha))
