@@ -40,7 +40,7 @@ Dicas para o testador:
 - Para concluir a campanha, atravesse o Domínio do Eclipse e vença o confronto no Salão do Trono. A homenagem e os créditos avançam automaticamente.
 
 == VÍDEOS ==
-Vídeo do jogo / gameplay no YouTube: [INSERIR URL DO YOUTUBE]
+Vídeo do jogo / gameplay no YouTube: https://youtu.be/0bn_92vlYLY
 Vídeo original: [INSERIR URL DO GOOGLE DRIVE PARA GAMEPLAY.MP4]
 
 == INFORMAÇÕES COMPLEMENTARES ==
