@@ -20,6 +20,7 @@ var is_transitioning: bool = false
 
 
 func _ready() -> void:
+	add_to_group("cursor_game_over")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 100
 
