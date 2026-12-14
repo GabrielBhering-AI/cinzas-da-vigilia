@@ -50,7 +50,7 @@ var changing_panel: bool = false
 
 
 func _ready() -> void:
-	selector_bar.color=Color("64212cba")
+	selector_bar.color=Color("00000000")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("cursor_pause_menu")
 

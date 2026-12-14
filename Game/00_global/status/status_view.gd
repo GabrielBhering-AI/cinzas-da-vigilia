@@ -3,10 +3,10 @@ const FONT := preload("res://general/fonts/alagard.ttf")
 const HERO := preload("res://player/sprites/hero_v29.png")
 const ICONS := preload("res://general/sprites/abilities_vigilia_animadas.png")
 var shadow_icon: Texture2D
-const GOLD := Color("dfbb83")
+const GOLD := Color("eac183")
 const PAPER := Color("eee0c9")
 const DIM := Color("9d899a")
-const BORDER := Color("95704d")
+const BORDER := Color("9b7047")
 const BASE := Vector2(480,270)
 var player: Player
 func _ready() -> void:
@@ -20,17 +20,17 @@ func _text(value: String, rect: Rect2, font_size: int, color: Color, align: int 
 	var y := rect.position.y+(rect.size.y-FONT.get_height(font_size))*0.5+FONT.get_ascent(font_size)
 	draw_string(FONT,Vector2(rect.position.x,y),value,align,rect.size.x,font_size,color)
 func _frame(rect: Rect2, color: Color = BORDER) -> void:
-	draw_rect(rect,Color("21181e"))
+	draw_rect(rect,Color("49212a") if rect.position.y==43 and color==GOLD else Color("1c1419"))
 	draw_rect(rect,color,false,0.8)
 	draw_rect(rect.grow(-2),Color(color.r,color.g,color.b,0.35),false,0.5)
 func _draw() -> void:
 	if not is_instance_valid(player): return
 	draw_set_transform(Vector2.ZERO,0,size/BASE)
-	draw_rect(Rect2(Vector2.ZERO,BASE),Color("151119"))
-	draw_rect(Rect2(5,5,470,260),BORDER,false,1)
-	draw_rect(Rect2(8,8,464,254),Color("44303b"),false,0.7)
-	_text("INVENTÁRIO DA VIGÍLIA",Rect2(12,9,456,18),16,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
-	_text("Cinzas da Vigília",Rect2(12,27,456,11),8,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+	draw_rect(Rect2(Vector2.ZERO,BASE),Color("120e13"))
+	preload("res://00_global/medieval.gd").frame(self)
+	preload("res://00_global/medieval.gd").title(self,Vector2(240,25),108,66)
+	_text("INVENTÁRIO DA VIGÍLIA",Rect2(12,16,456,18),16,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+
 	_frame(Rect2(15,43,190,24),GOLD)
 	_frame(Rect2(211,43,124,24))
 	_text("INVENTÁRIO",Rect2(15,43,190,24),11,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
@@ -82,7 +82,7 @@ func _draw() -> void:
 		else: _text("?",Rect2(222,y+2,26,27),19,DIM,HORIZONTAL_ALIGNMENT_CENTER)
 		_text(str(entry[1]) if acquired else "Habilidade desconhecida",Rect2(253,y+2,199,12),10,GOLD if acquired else DIM)
 		_text(str(entry[2]) if acquired else "???",Rect2(253,y+15,199,12),8,PAPER if acquired else DIM)
-	_text("I / Esc voltar   •   M mapa   •   J memórias",Rect2(15,245,450,14),10,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("I / Esc voltar   •   M mapa   •   J memórias",Rect2(15,242,450,14),10,DIM,HORIZONTAL_ALIGNMENT_CENTER)
 
 func _upgrade_icon(key: String, p: Vector2) -> void:
 	var tint: Color = {"health":Color("d56369"),"damage":Color("d8ae72"),"speed":Color("a9c9e0"),"healing":Color("8fbda0"),"flasks":Color("e5aa58")}.get(key,GOLD)

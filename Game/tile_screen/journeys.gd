@@ -3,10 +3,10 @@ signal exit_panel
 signal launch(index,empty)
 const FONT=preload("res://general/fonts/alagard.ttf")
 const FIRE=preload("res://levels/aurora_3.png")
-const GOLD=Color("f7cf88")
+const GOLD=Color("eac183")
 const ASH=Color("c8b39f")
 const PALE=Color("fff1d7")
-const EDGE=Color("997142")
+const EDGE=Color("9b7047")
 const INK=Color("140f10f5")
 const BUSES=["Master","Music","SFX","UI","Ambience"]
 const NAMES=["Geral","Música","Efeitos","Interface","Ambiente"]
@@ -55,8 +55,8 @@ func box(i:int)->Rect2:
 	match mode:
 		0:
 			if i<4:return slot(i)
-			if i==7:return Rect2(174,235,132,26)
-			return Rect2(24+(i-4)*147,235,139,26)
+			if i==7:return Rect2(174,231,132,24)
+			return Rect2(24+(i-4)*147,231,139,24)
 		1:return Rect2(115,61+i*28,250,22)
 		2:return Rect2(165,234,150,26)
 		_:return Rect2(116+i*131,155,117,26)
@@ -167,8 +167,9 @@ func rule(x,y,w):
 	diamond(Vector2(x+w/2,y),3,GOLD)
 func action(i,text):
 	var r:=box(i)
+	draw_rect(r,EDGE,false,1)
 	if focus==i:
-		draw_rect(r,Color("51212a"))
+		draw_rect(r,Color("49212a"))
 		draw_rect(r,EDGE,false,1)
 	label(text,r.position.x,r.position.y+17,r.size.x,13,GOLD if focus==i else ASH)
 
@@ -177,7 +178,7 @@ func _draw():
 	draw_rect(Rect2(0,0,480,270),Color(.035,.022,.033,.47 if style==8 and mode==0 else .81))
 	if mode==3:
 		draw_rect(Rect2(63,68,354,135),INK)
-		draw_rect(Rect2(63,68,354,135),EDGE,false,1)
+		preload("res://00_global/medieval.gd").frame(self,Rect2(63,68,354,135))
 		label("EXCLUIR JORNADA %02d?"%(sel+1),0,99,480,18,GOLD)
 		label("Todo o progresso desta jornada será perdido.",0,121,480,13,PALE)
 		label("Esta ação não poderá ser desfeita.",0,138,480,12,ASH)
@@ -203,9 +204,9 @@ func _draw():
 		action(0,"Voltar")
 		return
 	var center:=307 if style==8 else 240
-	rule(center-154,20,64)
-	rule(center+90,20,64)
-	label("Suas Jornadas",center-90,27,180,21,GOLD)
+	preload("res://00_global/medieval.gd").frame(self)
+	preload("res://00_global/medieval.gd").title(self,Vector2(center,23),93,73)
+	label("Suas Jornadas",center-90,30,180,19,GOLD)
 	for i in range(rows.size()):card(i,style)
 	if focus<4 or focus==7:
 		action(7,"Voltar")
@@ -222,9 +223,9 @@ func card(i,style):
 	var data:Dictionary=item.data
 	var empty:=data.is_empty()
 	var hot:float=amount[i]
-	var edge:Color=(Color("997142") if item.won else Color("715047")).lerp(GOLD,hot)
+	var edge:Color=(Color("9b7047") if item.won else Color("715047")).lerp(GOLD,hot)
 	if style==3:edge=Color("736e70").lerp(PALE,hot)
-	draw_rect(r,Color("110d12d9" if style==8 else "150f12ef").lerp(Color("492029fa"),hot))
+	draw_rect(r,Color("110d12d9" if style==8 else "150f12ef").lerp(Color("49212afa"),hot))
 	if style!=1:
 		draw_rect(r,edge,false,1)
 	else:draw_line(r.position+Vector2.DOWN*42,r.end,edge)

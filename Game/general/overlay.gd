@@ -1,7 +1,7 @@
 
 extends Control
 
-var gold: Color = Color("#c49765")
+var gold: Color = Color("#eac183")
 var cream: Color = Color("#f2e8da")
 var muted: Color = Color("#b5a89a")
 
@@ -13,6 +13,19 @@ func _ready() -> void:
 	main_menu.add_theme_constant_override("separation", 7)
 	options_panel.add_theme_constant_override("separation", 3)
 
+	var backing=Control.new()
+	backing.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(backing)
+	move_child(backing,2)
+	backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backing.draw.connect(func():
+		var area=Rect2(83,24,314,222)
+		backing.draw_rect(area,Color("120e13f5"))
+		preload("res://00_global/medieval.gd").frame(backing,area)
+		preload("res://00_global/medieval.gd").title(backing,Vector2(240,59),102,28)
+	)
+	main_menu.get_node("ContinueButton").text="CONTINUAR"
+	main_menu.add_theme_constant_override("separation",10)
 	apply_styles(main_menu)
 	apply_styles(options_panel)
 
@@ -60,7 +73,9 @@ func style_button(button: Button) -> void:
 
 	# Aparencia normal: fundo transparente
 	var normal: StyleBoxFlat = StyleBoxFlat.new()
-	normal.bg_color = Color.TRANSPARENT
+	normal.bg_color = Color("1c1419")
+	normal.set_border_width_all(1)
+	normal.border_color=Color("9b7047")
 
 	normal.content_margin_left = 8
 	normal.content_margin_right = 8
@@ -70,7 +85,7 @@ func style_button(button: Button) -> void:
 	# Aparencia quando o mouse passa
 	var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
 
-	hover.bg_color = Color(0.25, 0.16, 0.09, 0.4)
+	hover.bg_color = Color("49212a")
 	hover.border_width_left = 2
 	hover.border_color = gold
 
@@ -80,7 +95,8 @@ func style_button(button: Button) -> void:
 
 	# Destaque para navegacao por teclado
 	var focus: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
-	focus.border_width_left = 2
+	focus.bg_color=Color("49212a")
+	focus.border_width_left = 3
 	focus.border_color = gold
 
 	button.add_theme_stylebox_override("normal", normal)
