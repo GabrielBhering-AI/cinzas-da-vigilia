@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bgwyguonabnc3"]
+
+[ext_resource type="Texture2D" uid="uid://pnfds1aldphk" path="res://general/sprites/props_destructible.png" id="1_ufo5m"]
+[ext_resource type="Script" uid="uid://bjhhq8a6fg716" path="res://levels/props/hazard_area.gd" id="1_vy2xt"]
+[ext_resource type="Script" uid="uid://cimu54o1wyfrh" path="res://general/scripts/damage_area.gd" id="2_sr3th"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufo5m"]
+atlas = ExtResource("1_ufo5m")
+region = Rect2(16, 51, 16, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsvoc"]
+size = Vector2(14, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ql4l"]
+size = Vector2(16, 31)
+
+[node name="HazardArea" type="Area2D" unique_id=499026611]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_vy2xt")
+
+[node name="VisualPivot" type="Node2D" parent="." unique_id=1014518046]
+position = Vector2(0, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualPivot" unique_id=1545428418]
+position = Vector2(0, -16)
+texture = ExtResource("1_ufo5m")
+region_enabled = true
+region_rect = Rect2(33, 17, 14, 31)
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=1431883495]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_ufo5m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1926699291]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_dsvoc")
+debug_color = Color(0.7019608, 0, 0.011764706, 0)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1328141324 groups=["TrainingDummyDamage"]]
+position = Vector2(0, -27.5)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_sr3th")
+metadata/_custom_type_script = "uid://cimu54o1wyfrh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=524787998]
+shape = SubResource("RectangleShape2D_3ql4l")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+
+[node name="DamageTimer" type="Timer" parent="." unique_id=1920258093]
+wait_time = 0.2

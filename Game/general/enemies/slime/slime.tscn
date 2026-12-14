@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://bjb6jbnm3ye0"]
+
+[ext_resource type="Script" uid="uid://g5l72ktrj8n4" path="res://general/enemies/slime/slime.gd" id="1_5x8et"]
+[ext_resource type="Texture2D" uid="uid://ctjcllakn2eyb" path="res://general/enemies/slime/sprite/slime.png" id="1_mge7c"]
+[ext_resource type="Script" uid="uid://cimu54o1wyfrh" path="res://general/scripts/damage_area.gd" id="1_ohwth"]
+[ext_resource type="AudioStream" uid="uid://4h8idset2c4i" path="res://audio/audios/slime_hit.wav" id="2_3ita7"]
+[ext_resource type="Script" uid="uid://bqfqaaf1uvvpv" path="res://player/scripts/attack_area.gd" id="2_mge7c"]
+[ext_resource type="AudioStream" uid="uid://dea3leirqcych" path="res://audio/audios/slime_death.wav" id="3_02s25"]
+[ext_resource type="Script" uid="uid://ckivthsg3ad60" path="res://general/enemies/states/enemy_idle.gd" id="5_31gm4"]
+[ext_resource type="Script" uid="uid://d3rl1dtof0t1g" path="res://general/enemies/states/enemy_patrol.gd" id="6_svhfj"]
+[ext_resource type="Script" uid="uid://0fve7o3s2er7" path="res://general/enemies/states/enemy_chase.gd" id="7_3ita7"]
+[ext_resource type="Script" uid="uid://8uo8pp44w4ke" path="res://general/enemies/slime/contact_area.gd" id="7_ie4g6"]
+[ext_resource type="Script" uid="uid://dayulnytl0qv4" path="res://general/enemies/states/enemy_attack.gd" id="8_02s25"]
+[ext_resource type="Script" uid="uid://cp67bpsywstwg" path="res://general/enemies/states/enemy_stun.gd" id="9_ie4g6"]
+[ext_resource type="Script" uid="uid://gsuebkuohkvb" path="res://general/enemies/states/enemy_death.gd" id="10_hqywt"]
+[ext_resource type="Script" uid="uid://bn6qgvi23y8ap" path="res://general/enemies/slime/slime_visual.gd" id="13_02s25"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfk4y"]
+size = Vector2(24, 14)
+
+[sub_resource type="Animation" id="Animation_5x8et"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_n3gsk"]
+resource_name = "attack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_mge7c"]
+resource_name = "death"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_tg4kw"]
+resource_name = "idle"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_10bk3"]
+resource_name = "move"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_hfk4y"]
+resource_name = "spawn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [12, 13, 14, 15, 16]
+}
+
+[sub_resource type="Animation" id="Animation_fo5rn"]
+resource_name = "take_damage"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fo5rn"]
+_data = {
+&"RESET": SubResource("Animation_5x8et"),
+&"attack": SubResource("Animation_n3gsk"),
+&"death": SubResource("Animation_mge7c"),
+&"idle": SubResource("Animation_tg4kw"),
+&"move": SubResource("Animation_10bk3"),
+&"spawn": SubResource("Animation_hfk4y"),
+&"take_damage": SubResource("Animation_fo5rn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31gm4"]
+size = Vector2(28, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svhfj"]
+size = Vector2(28, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ita7"]
+radius = 100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ql4l"]
+size = Vector2(29, 18)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1846562277]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_5x8et")
+target_height_tolerance = 16.0
+jump_attack_speed = 130.0
+jump_attack_force = 230.0
+hit_sound = ExtResource("2_3ita7")
+death_sound = ExtResource("3_02s25")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1454937902]
+position = Vector2(0, -16)
+texture = ExtResource("1_mge7c")
+hframes = 6
+vframes = 3
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1060735269]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_hfk4y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1675930922]
+libraries/ = SubResource("AnimationLibrary_fo5rn")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=171540899]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_ohwth")
+metadata/_custom_type_script = "uid://cimu54o1wyfrh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=75746145]
+position = Vector2(-1, -9)
+shape = SubResource("RectangleShape2D_31gm4")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=2104520078]
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+script = ExtResource("2_mge7c")
+metadata/_custom_type_script = "uid://bqfqaaf1uvvpv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1498037785]
+position = Vector2(-1, -9)
+shape = SubResource("RectangleShape2D_svhfj")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2124769419]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1172814662]
+shape = SubResource("CircleShape2D_3ita7")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1683949514]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("7_ie4g6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=558556597]
+position = Vector2(-0.5, -9)
+shape = SubResource("RectangleShape2D_3ql4l")
+
+[node name="GroundCheck" type="RayCast2D" parent="." unique_id=1223812709]
+position = Vector2(16, -5)
+target_position = Vector2(0, 16)
+collision_mask = 3
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=1489065318]
+position = Vector2(0, -8)
+target_position = Vector2(18, 0)
+
+[node name="States" type="Node" parent="." unique_id=191360153]
+unique_name_in_owner = true
+
+[node name="Idle" type="Node" parent="States" unique_id=2021639084]
+unique_name_in_owner = true
+script = ExtResource("5_31gm4")
+
+[node name="Patrol" type="Node" parent="States" unique_id=1969226867]
+unique_name_in_owner = true
+script = ExtResource("6_svhfj")
+
+[node name="Chase" type="Node" parent="States" unique_id=973091977]
+unique_name_in_owner = true
+script = ExtResource("7_3ita7")
+
+[node name="Attack" type="Node" parent="States" unique_id=1651585572]
+unique_name_in_owner = true
+script = ExtResource("8_02s25")
+preparation_duration = 0.25
+
+[node name="Stun" type="Node" parent="States" unique_id=2040366708]
+unique_name_in_owner = true
+script = ExtResource("9_ie4g6")
+
+[node name="Death" type="Node" parent="States" unique_id=655564772]
+unique_name_in_owner = true
+script = ExtResource("10_hqywt")
+
+[node name="SlimeVisual" type="Node" parent="." unique_id=1800477415]
+script = ExtResource("13_02s25")
+landing_hold_time = 0.12

@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://general/bosses/final_boss/shadow_demon_dragon/shadow_demon_dragon.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://general/bosses/final_boss/shadow_demon_dragon/sprites/dragon_frames.tres" id="2"]
+[ext_resource type="Script" path="res://player/scripts/attack_area.gd" id="3"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="4"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(72, 103)
+
+[sub_resource type="RectangleShape2D" id="Claw"]
+size = Vector2(111, 49)
+
+[sub_resource type="RectangleShape2D" id="Contact"]
+size = Vector2(82, 106)
+
+[node name="ShadowDemonDragon" type="CharacterBody2D"]
+z_index = 1
+texture_filter = 1
+collision_layer = 32
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1")
+boss_name = "DRAGÃO SOMBRIO"
+max_hp = 48.0
+contact_attack_damage = 2.0
+activation_distance = 370.0
+reward_ability = ""
+ui_font = ExtResource("4")
+body_width = 76.0
+body_height = 106.0
+hud_width = 260.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -161)
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -51.5)
+shape = SubResource("Body")
+debug_color = Color(0.18, 0.65, 0.95, 0.35)
+
+[node name="ClawAttackArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+script = ExtResource("3")
+damage = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClawAttackArea"]
+position = Vector2(-82, -44)
+shape = SubResource("Claw")
+debug_color = Color(1, 0.25, 0.13, 0.4)
+
+[node name="ContactAttackArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+script = ExtResource("3")
+damage = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactAttackArea"]
+position = Vector2(0, -53)
+shape = SubResource("Contact")
+debug_color = Color(1, 0.58, 0.14, 0.3)
+
+[node name="RewardPoint" type="Marker2D" parent="."]

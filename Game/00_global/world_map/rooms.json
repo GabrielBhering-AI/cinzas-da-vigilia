@@ -1,0 +1,3779 @@
+{
+  "res://levels/00_tutorial/00_limiar.tscn": {
+    "path": "res://levels/00_tutorial/00_limiar.tscn",
+    "title": "O Limiar das Cinzas",
+    "region": 1,
+    "width": 1664,
+    "height": 384,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/01_vila.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1616,
+          230.0
+        ],
+        "route": [
+          [
+            77.305,
+            194.356
+          ],
+          [
+            83.2,
+            194.356
+          ],
+          [
+            93.6,
+            194.356
+          ],
+          [
+            104,
+            194.356
+          ],
+          [
+            110.619,
+            194.356
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 1370,
+        "y": 230.0
+      }
+    ],
+    "xy": [
+      29.12,
+      192.48
+    ],
+    "map_width": 108.16,
+    "map_height": 24.96
+  },
+  "res://levels/01_terras_abandonadas/01_vila.tscn": {
+    "path": "res://levels/01_terras_abandonadas/01_vila.tscn",
+    "title": "Entrada da Floresta",
+    "region": 1,
+    "width": 1280,
+    "height": 384,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/01b_rua.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1232.0,
+          198.0
+        ],
+        "route": [
+          [
+            181.305,
+            192.776
+          ],
+          [
+            187.2,
+            192.776
+          ],
+          [
+            197.6,
+            192.776
+          ],
+          [
+            197.6,
+            192.633
+          ],
+          [
+            208,
+            192.633
+          ],
+          [
+            213.924,
+            192.633
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      145.6,
+      192.48
+    ],
+    "map_width": 83.2,
+    "map_height": 24.96
+  },
+  "res://levels/01_terras_abandonadas/01b_rua.tscn": {
+    "path": "res://levels/01_terras_abandonadas/01b_rua.tscn",
+    "title": "Trilha dos Viajantes",
+    "region": 1,
+    "width": 1472,
+    "height": 416,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/01_vila.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            213.924,
+            192.633
+          ],
+          [
+            208,
+            192.633
+          ],
+          [
+            197.6,
+            192.633
+          ],
+          [
+            197.6,
+            192.776
+          ],
+          [
+            187.2,
+            192.776
+          ],
+          [
+            181.305,
+            192.776
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1424.0,
+          230.0
+        ],
+        "route": [
+          [
+            297.756,
+            192.633
+          ],
+          [
+            303.68,
+            192.633
+          ],
+          [
+            313.84,
+            192.633
+          ],
+          [
+            313.84,
+            192.521
+          ],
+          [
+            324,
+            192.521
+          ],
+          [
+            329.933,
+            192.521
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      255.84,
+      191.52
+    ],
+    "map_width": 95.68,
+    "map_height": 27.04
+  },
+  "res://levels/01_terras_abandonadas/02_bosque.tscn": {
+    "path": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+    "title": "Bosque dos Ecos",
+    "region": 1,
+    "width": 1536,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/01b_rua.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            329.933,
+            192.521
+          ],
+          [
+            324,
+            192.521
+          ],
+          [
+            313.84,
+            192.521
+          ],
+          [
+            313.84,
+            192.633
+          ],
+          [
+            303.68,
+            192.633
+          ],
+          [
+            297.756,
+            192.633
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/03_trilha.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          416.0,
+          166.0
+        ],
+        "route": [
+          [
+            352.415,
+            187.567
+          ],
+          [
+            352.415,
+            176
+          ],
+          [
+            352.415,
+            54.521
+          ],
+          [
+            363,
+            54.521
+          ],
+          [
+            368.911,
+            54.521
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/04_patio.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          230.0
+        ],
+        "route": [
+          [
+            417.908,
+            190.87
+          ],
+          [
+            423.84,
+            190.87
+          ],
+          [
+            433.92,
+            190.87
+          ],
+          [
+            433.92,
+            189.824
+          ],
+          [
+            444,
+            189.824
+          ],
+          [
+            449.924,
+            189.824
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/save_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          660.0,
+          198.0
+        ],
+        "route": [
+          [
+            367.322,
+            189.218
+          ],
+          [
+            367.322,
+            176
+          ],
+          [
+            367.322,
+            99.638
+          ],
+          [
+            379,
+            99.638
+          ],
+          [
+            384.558,
+            99.638
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/05_santuario.tscn",
+        "ability": "",
+        "switch": "hub_shrine",
+        "door_xy": [
+          928.0,
+          230.0
+        ],
+        "route": [
+          [
+            383.695,
+            190.87
+          ],
+          [
+            383.695,
+            176
+          ],
+          [
+            383.695,
+            150.251
+          ],
+          [
+            396,
+            150.251
+          ],
+          [
+            401.924,
+            150.251
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/06_ponte.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1072.0,
+          262.0
+        ],
+        "route": [
+          [
+            392.493,
+            192.521
+          ],
+          [
+            392.493,
+            205.12
+          ],
+          [
+            392.493,
+            243.755
+          ],
+          [
+            444,
+            243.755
+          ],
+          [
+            449.933,
+            243.755
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      373.92,
+      190.56
+    ],
+    "map_width": 99.84,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/03_trilha.tscn": {
+    "path": "res://levels/01_terras_abandonadas/03_trilha.tscn",
+    "title": "Trilha dos Espinhos",
+    "region": 1,
+    "width": 1376,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            368.911,
+            54.521
+          ],
+          [
+            363,
+            54.521
+          ],
+          [
+            352.415,
+            54.521
+          ],
+          [
+            352.415,
+            176
+          ],
+          [
+            352.415,
+            187.567
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "v62_damage_02"
+      }
+    ],
+    "xy": [
+      407.72,
+      52.56
+    ],
+    "map_width": 89.44,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/04_patio.tscn": {
+    "path": "res://levels/01_terras_abandonadas/04_patio.tscn",
+    "title": "Ruínas da Sentinela",
+    "region": 1,
+    "width": 1472,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          326.0
+        ],
+        "route": [
+          [
+            449.924,
+            189.824
+          ],
+          [
+            444,
+            189.824
+          ],
+          [
+            433.92,
+            189.824
+          ],
+          [
+            433.92,
+            190.87
+          ],
+          [
+            423.84,
+            190.87
+          ],
+          [
+            417.908,
+            190.87
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      491.84000000000003,
+      184.56
+    ],
+    "map_width": 95.68,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/05_santuario.tscn": {
+    "path": "res://levels/01_terras_abandonadas/05_santuario.tscn",
+    "title": "Santuário Velado",
+    "region": 1,
+    "width": 1472,
+    "height": 416,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            401.924,
+            150.251
+          ],
+          [
+            396,
+            150.251
+          ],
+          [
+            383.695,
+            150.251
+          ],
+          [
+            383.695,
+            176
+          ],
+          [
+            383.695,
+            190.87
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "boss",
+        "key": "nightborne"
+      },
+      {
+        "type": "upgrade",
+        "key": "v62_health_01"
+      },
+      {
+        "type": "ability",
+        "key": "dash"
+      },
+      {
+        "type": "save",
+        "key": "",
+        "x": 144.0,
+        "y": 262.0
+      }
+    ],
+    "xy": [
+      443.84000000000003,
+      147.52
+    ],
+    "map_width": 95.68,
+    "map_height": 27.04
+  },
+  "res://levels/01_terras_abandonadas/06_ponte.tscn": {
+    "path": "res://levels/01_terras_abandonadas/06_ponte.tscn",
+    "title": "Travessia Partida",
+    "region": 1,
+    "width": 1536,
+    "height": 480,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            449.933,
+            243.755
+          ],
+          [
+            444,
+            243.755
+          ],
+          [
+            392.493,
+            243.755
+          ],
+          [
+            392.493,
+            205.12
+          ],
+          [
+            392.493,
+            192.521
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+        "ability": "dash",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          230.0
+        ],
+        "route": [
+          [
+            537.908,
+            242.075
+          ],
+          [
+            543.84,
+            242.075
+          ],
+          [
+            554.92,
+            242.075
+          ],
+          [
+            554.92,
+            241.755
+          ],
+          [
+            566,
+            241.755
+          ],
+          [
+            571.933,
+            241.755
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "v62_speed_01",
+        "x": 1384
+      }
+    ],
+    "xy": [
+      493.92,
+      242.6
+    ],
+    "map_width": 99.84,
+    "map_height": 31.2
+  },
+  "res://levels/01_terras_abandonadas/07_raizes.tscn": {
+    "path": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+    "title": "Raízes do Abismo",
+    "region": 1,
+    "width": 1536,
+    "height": 480,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/06_ponte.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            571.933,
+            241.755
+          ],
+          [
+            566,
+            241.755
+          ],
+          [
+            554.92,
+            241.755
+          ],
+          [
+            554.92,
+            242.075
+          ],
+          [
+            543.84,
+            242.075
+          ],
+          [
+            537.908,
+            242.075
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/save_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          624.0,
+          326.0
+        ],
+        "route": [
+          [
+            607.122,
+            245.115
+          ],
+          [
+            607.122,
+            256.2
+          ],
+          [
+            607.122,
+            291.637
+          ],
+          [
+            620,
+            291.637
+          ],
+          [
+            625.558,
+            291.637
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/07b_jardim.tscn",
+        "ability": "double_jump",
+        "switch": "",
+        "door_xy": [
+          992.0,
+          102.0
+        ],
+        "route": [
+          [
+            629.605,
+            233.355
+          ],
+          [
+            629.605,
+            225
+          ],
+          [
+            629.605,
+            192.521
+          ],
+          [
+            642,
+            192.521
+          ],
+          [
+            647.906,
+            192.521
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/08_torre.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          230.0
+        ],
+        "route": [
+          [
+            659.908,
+            240.075
+          ],
+          [
+            665.84,
+            240.075
+          ],
+          [
+            675.92,
+            240.075
+          ],
+          [
+            675.92,
+            238.776
+          ],
+          [
+            686,
+            238.776
+          ],
+          [
+            691.924,
+            238.776
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/09_cripta.tscn",
+        "ability": "",
+        "switch": "crypt_heal",
+        "door_xy": [
+          368.0,
+          294.0
+        ],
+        "route": [
+          [
+            591.482,
+            243.435
+          ],
+          [
+            591.482,
+            256.2
+          ],
+          [
+            591.482,
+            343.173
+          ],
+          [
+            603,
+            343.173
+          ],
+          [
+            608.915,
+            343.173
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      615.92,
+      240.6
+    ],
+    "map_width": 99.84,
+    "map_height": 31.2
+  },
+  "res://levels/01_terras_abandonadas/07b_jardim.tscn": {
+    "path": "res://levels/01_terras_abandonadas/07b_jardim.tscn",
+    "title": "Jardim Esquecido",
+    "region": 1,
+    "width": 1344,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            647.906,
+            192.521
+          ],
+          [
+            642,
+            192.521
+          ],
+          [
+            629.605,
+            192.521
+          ],
+          [
+            629.605,
+            225
+          ],
+          [
+            629.605,
+            233.355
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      685.68,
+      190.56
+    ],
+    "map_width": 87.36,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/08_torre.tscn": {
+    "path": "res://levels/01_terras_abandonadas/08_torre.tscn",
+    "title": "Torre do Lamento",
+    "region": 1,
+    "width": 1472,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          422.0
+        ],
+        "route": [
+          [
+            691.924,
+            238.776
+          ],
+          [
+            686,
+            238.776
+          ],
+          [
+            675.92,
+            238.776
+          ],
+          [
+            675.92,
+            240.075
+          ],
+          [
+            665.84,
+            240.075
+          ],
+          [
+            659.908,
+            240.075
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/10_portao.tscn",
+        "ability": "double_jump",
+        "switch": "",
+        "door_xy": [
+          1424.0,
+          102.0
+        ],
+        "route": [
+          [
+            775.756,
+            221.505
+          ],
+          [
+            781.68,
+            221.505
+          ],
+          [
+            794.34,
+            221.505
+          ],
+          [
+            794.34,
+            217.824
+          ],
+          [
+            807,
+            217.824
+          ],
+          [
+            812.883,
+            217.824
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "boss",
+        "key": "archdemon"
+      },
+      {
+        "type": "upgrade",
+        "key": "v62_healing_01"
+      },
+      {
+        "type": "save",
+        "key": "",
+        "x": 144.0,
+        "y": 422.0
+      },
+      {
+        "type": "ability",
+        "key": "double_jump"
+      }
+    ],
+    "xy": [
+      733.84,
+      230.68
+    ],
+    "map_width": 95.68,
+    "map_height": 35.36
+  },
+  "res://levels/01_terras_abandonadas/09_cripta.tscn": {
+    "path": "res://levels/01_terras_abandonadas/09_cripta.tscn",
+    "title": "Cripta do Vigia",
+    "region": 1,
+    "width": 1408,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          294.0
+        ],
+        "route": [
+          [
+            608.915,
+            343.173
+          ],
+          [
+            603,
+            343.173
+          ],
+          [
+            591.482,
+            343.173
+          ],
+          [
+            591.482,
+            256.2
+          ],
+          [
+            591.482,
+            243.435
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/passagem_ecos.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1320,
+          294
+        ],
+        "route": [
+          [
+            682,
+            343
+          ],
+          [
+            682,
+            354.12
+          ],
+          [
+            682,
+            369
+          ],
+          [
+            362,
+            369
+          ],
+          [
+            362,
+            335
+          ],
+          [
+            348.5,
+            335
+          ],
+          [
+            342,
+            335
+          ]
+        ],
+        "secret": "passage:ecos"
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "v62_flasks_01"
+      }
+    ],
+    "xy": [
+      648.76,
+      339.56
+    ],
+    "map_width": 91.52,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/10_portao.tscn": {
+    "path": "res://levels/01_terras_abandonadas/10_portao.tscn",
+    "title": "Portão das Profundezas",
+    "region": 1,
+    "width": 1216,
+    "height": 448,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/08_torre.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          326.0
+        ],
+        "route": [
+          [
+            812.883,
+            217.824
+          ],
+          [
+            807,
+            217.824
+          ],
+          [
+            794.34,
+            217.824
+          ],
+          [
+            794.34,
+            221.505
+          ],
+          [
+            781.68,
+            221.505
+          ],
+          [
+            775.756,
+            221.505
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/01_aqueduto.tscn",
+        "ability": "double_jump",
+        "switch": "",
+        "door_xy": [
+          1168,
+          198
+        ],
+        "route": [
+          [
+            879,
+            215
+          ],
+          [
+            886.04,
+            215
+          ],
+          [
+            898,
+            215
+          ]
+        ],
+        "secret": ""
+      }
+    ],
+    "icons": [],
+    "xy": [
+      846.52,
+      212.56
+    ],
+    "map_width": 79.04,
+    "map_height": 29.12
+  },
+  "res://levels/01_terras_abandonadas/save_bosque.tscn": {
+    "path": "res://levels/01_terras_abandonadas/save_bosque.tscn",
+    "title": "Refúgio dos Ecos",
+    "region": 1,
+    "width": 512,
+    "height": 320,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/02_bosque.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            384.558,
+            99.638
+          ],
+          [
+            379,
+            99.638
+          ],
+          [
+            367.322,
+            99.638
+          ],
+          [
+            367.322,
+            176
+          ],
+          [
+            367.322,
+            189.218
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/passagem_ecos.tscn",
+        "ability": "",
+        "switch": "ecos",
+        "door_xy": [
+          424,
+          230
+        ],
+        "route": [
+          [
+            391,
+            90
+          ],
+          [
+            379,
+            90
+          ],
+          [
+            282,
+            90
+          ],
+          [
+            282,
+            335
+          ],
+          [
+            297.5,
+            335
+          ],
+          [
+            306,
+            335
+          ]
+        ],
+        "secret": "switch:ecos"
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 272.0,
+        "y": 230.0
+      }
+    ],
+    "xy": [
+      395.64,
+      96.4
+    ],
+    "map_width": 33.28,
+    "map_height": 20.8
+  },
+  "res://levels/01_terras_abandonadas/save_raizes.tscn": {
+    "path": "res://levels/01_terras_abandonadas/save_raizes.tscn",
+    "title": "Refúgio das Raízes",
+    "region": 1,
+    "width": 512,
+    "height": 320,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/07_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            625.558,
+            291.637
+          ],
+          [
+            620,
+            291.637
+          ],
+          [
+            607.122,
+            291.637
+          ],
+          [
+            607.122,
+            256.2
+          ],
+          [
+            607.122,
+            245.115
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 272.0,
+        "y": 230.0
+      }
+    ],
+    "xy": [
+      636.64,
+      288.4
+    ],
+    "map_width": 33.28,
+    "map_height": 20.8
+  },
+  "res://levels/02_dominio_do_eclipse/01_aqueduto.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/01_aqueduto.tscn",
+    "title": "Aqueduto Carmesim",
+    "region": 2,
+    "width": 768,
+    "height": 288,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/10_portao.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          89.0,
+          198.0
+        ],
+        "route": [
+          [
+            6.755,
+            102.062
+          ],
+          [
+            0.0,
+            102.062
+          ],
+          [
+            -12.0,
+            102.8125
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/02_galerias.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          720.0,
+          134.0
+        ],
+        "route": [
+          [
+            33.812,
+            99.514
+          ],
+          [
+            38.4,
+            99.514
+          ],
+          [
+            45.4,
+            99.514
+          ],
+          [
+            47.4,
+            99.514
+          ],
+          [
+            47.4,
+            95.557
+          ],
+          [
+            49.4,
+            95.557
+          ],
+          [
+            56.4,
+            95.557
+          ],
+          [
+            61.13,
+            95.557
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 159.0,
+        "y": 198.0
+      }
+    ],
+    "xy": [
+      19.2,
+      100
+    ],
+    "map_width": 38.4,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/02_galerias.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/02_galerias.tscn",
+    "title": "Galerias da Vigília",
+    "region": 2,
+    "width": 1408,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/01_aqueduto.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            61.13,
+            95.557
+          ],
+          [
+            56.4,
+            95.557
+          ],
+          [
+            49.4,
+            95.557
+          ],
+          [
+            47.4,
+            95.557
+          ],
+          [
+            47.4,
+            99.514
+          ],
+          [
+            45.4,
+            99.514
+          ],
+          [
+            38.4,
+            99.514
+          ],
+          [
+            33.812,
+            99.514
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/03_cisterna.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1360.0,
+          230.0
+        ],
+        "route": [
+          [
+            122.07,
+            94.733
+          ],
+          [
+            126.8,
+            94.733
+          ],
+          [
+            133.8,
+            94.733
+          ],
+          [
+            135.8,
+            94.733
+          ],
+          [
+            135.8,
+            94.733
+          ],
+          [
+            137.8,
+            94.733
+          ],
+          [
+            144.8,
+            94.733
+          ],
+          [
+            149.544,
+            94.733
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_2_damage"
+      }
+    ],
+    "xy": [
+      91.6,
+      95.814
+    ],
+    "map_width": 70.4,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/03_cisterna.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/03_cisterna.tscn",
+    "title": "Cisterna dos Condenados",
+    "region": 2,
+    "width": 1536,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/02_galerias.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            149.544,
+            94.733
+          ],
+          [
+            144.8,
+            94.733
+          ],
+          [
+            137.8,
+            94.733
+          ],
+          [
+            135.8,
+            94.733
+          ],
+          [
+            135.8,
+            94.733
+          ],
+          [
+            133.8,
+            94.733
+          ],
+          [
+            126.8,
+            94.733
+          ],
+          [
+            122.07,
+            94.733
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/04_viaduto.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          262.0
+        ],
+        "route": [
+          [
+            216.856,
+            95.557
+          ],
+          [
+            221.6,
+            95.557
+          ],
+          [
+            228.6,
+            95.557
+          ],
+          [
+            230.6,
+            95.557
+          ],
+          [
+            230.6,
+            95.557
+          ],
+          [
+            232.6,
+            95.557
+          ],
+          [
+            239.6,
+            95.557
+          ],
+          [
+            244.344,
+            95.557
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/18_reservatorio.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          208.0,
+          230.0
+        ],
+        "route": [
+          [
+            157.023,
+            94.733
+          ],
+          [
+            157.023,
+            86.314
+          ],
+          [
+            157.023,
+            79.314
+          ],
+          [
+            157.023,
+            42.693
+          ],
+          [
+            239.6,
+            42.693
+          ],
+          [
+            246.6,
+            42.693
+          ],
+          [
+            251.388,
+            42.693
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      183.2,
+      95.814
+    ],
+    "map_width": 76.8,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/04_viaduto.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/04_viaduto.tscn",
+    "title": "Viaduto das Correntes",
+    "region": 2,
+    "width": 1536,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/03_cisterna.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            244.344,
+            95.557
+          ],
+          [
+            239.6,
+            95.557
+          ],
+          [
+            232.6,
+            95.557
+          ],
+          [
+            230.6,
+            95.557
+          ],
+          [
+            230.6,
+            95.557
+          ],
+          [
+            228.6,
+            95.557
+          ],
+          [
+            221.6,
+            95.557
+          ],
+          [
+            216.856,
+            95.557
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/05_baluarte.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          230.0
+        ],
+        "route": [
+          [
+            311.656,
+            94.733
+          ],
+          [
+            316.4,
+            94.733
+          ],
+          [
+            323.4,
+            94.733
+          ],
+          [
+            325.4,
+            94.733
+          ],
+          [
+            325.4,
+            94.193
+          ],
+          [
+            327.4,
+            94.193
+          ],
+          [
+            334.4,
+            94.193
+          ],
+          [
+            339.156,
+            94.193
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164.0,
+        "y": 262.0
+      },
+      {
+        "type": "upgrade",
+        "key": "eclipse_2_speed"
+      }
+    ],
+    "xy": [
+      278.0,
+      95.814
+    ],
+    "map_width": 76.8,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/05_baluarte.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/05_baluarte.tscn",
+    "title": "Baluarte dos Sentinelas",
+    "region": 2,
+    "width": 1664,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/04_viaduto.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            339.156,
+            94.193
+          ],
+          [
+            334.4,
+            94.193
+          ],
+          [
+            327.4,
+            94.193
+          ],
+          [
+            325.4,
+            94.193
+          ],
+          [
+            325.4,
+            94.733
+          ],
+          [
+            323.4,
+            94.733
+          ],
+          [
+            316.4,
+            94.733
+          ],
+          [
+            311.656,
+            94.733
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/06_desfiladeiro.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1504,
+          262
+        ],
+        "route": [
+          [
+            407.176923,
+            94.193
+          ],
+          [
+            407.176923,
+            103.95
+          ],
+          [
+            407.176923,
+            155.814
+          ],
+          [
+            425.6,
+            155.814
+          ],
+          [
+            425.6,
+            154.733
+          ],
+          [
+            435.6,
+            154.733
+          ],
+          [
+            440.356,
+            154.733
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/18_reservatorio.tscn",
+        "ability": "",
+        "switch": "atalho_eclipse_17",
+        "door_xy": [
+          1396,
+          262.0
+        ],
+        "route": [
+          [
+            402.60099999999994,
+            94.193
+          ],
+          [
+            402.60099999999994,
+            84.95
+          ],
+          [
+            402.60099999999994,
+            77.95
+          ],
+          [
+            402.60099999999994,
+            23.450000000000003
+          ],
+          [
+            257.85,
+            23.450000000000003
+          ],
+          [
+            257.85,
+            33.45
+          ],
+          [
+            257.85,
+            45.95
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/22_guardiao_morph.tscn",
+        "ability": "",
+        "switch": "morph_tunnel_seen",
+        "door_xy": [
+          1616,
+          262
+        ],
+        "route": [
+          [
+            412.844,
+            94.193
+          ],
+          [
+            417.6,
+            94.193
+          ],
+          [
+            435.6,
+            94.193
+          ],
+          [
+            435.6,
+            97.45
+          ],
+          [
+            453.2,
+            97.45
+          ],
+          [
+            458.825,
+            97.45
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      376.0,
+      94.45
+    ],
+    "map_width": 83.2,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/06_desfiladeiro.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/06_desfiladeiro.tscn",
+    "title": "Desfiladeiro do Ocaso",
+    "region": 2,
+    "width": 1664,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/05_baluarte.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            440.356,
+            154.733
+          ],
+          [
+            435.6,
+            154.733
+          ],
+          [
+            425.6,
+            154.733
+          ],
+          [
+            425.6,
+            155.814
+          ],
+          [
+            407.176923,
+            155.814
+          ],
+          [
+            407.176923,
+            103.95
+          ],
+          [
+            407.176923,
+            94.193
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/07_forja.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1616.0,
+          198.0
+        ],
+        "route": [
+          [
+            514.044,
+            153.91
+          ],
+          [
+            518.8,
+            153.91
+          ],
+          [
+            525.8,
+            153.91
+          ],
+          [
+            527.8,
+            153.91
+          ],
+          [
+            527.8,
+            152.82999999999998
+          ],
+          [
+            529.8,
+            152.82999999999998
+          ],
+          [
+            536.8,
+            152.82999999999998
+          ],
+          [
+            541.53,
+            152.82999999999998
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/19_arsenal.tscn",
+        "ability": "morph_roll",
+        "switch": "laser_eclipse_visto",
+        "door_xy": [
+          208.0,
+          230.0
+        ],
+        "route": [
+          [
+            447.875,
+            154.733
+          ],
+          [
+            447.875,
+            146.314
+          ],
+          [
+            447.875,
+            121.5
+          ],
+          [
+            508,
+            121.5
+          ],
+          [
+            508,
+            94.743
+          ],
+          [
+            520,
+            94.743
+          ],
+          [
+            525.042,
+            94.743
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      477.2,
+      155.814
+    ],
+    "map_width": 83.2,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/07_forja.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/07_forja.tscn",
+    "title": "Forja Carmesim",
+    "region": 2,
+    "width": 1408,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/06_desfiladeiro.tscn",
+        "ability": "morph_roll",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            541.53,
+            152.82999999999998
+          ],
+          [
+            536.8,
+            152.82999999999998
+          ],
+          [
+            529.8,
+            152.82999999999998
+          ],
+          [
+            527.8,
+            152.82999999999998
+          ],
+          [
+            527.8,
+            153.91
+          ],
+          [
+            525.8,
+            153.91
+          ],
+          [
+            518.8,
+            153.91
+          ],
+          [
+            514.044,
+            153.91
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/10_ferida.tscn",
+        "ability": "dash_upgrade",
+        "switch": "malgar_eclipse",
+        "door_xy": [
+          1360.0,
+          262.0
+        ],
+        "route": [
+          [
+            602.47,
+            152.82999999999998
+          ],
+          [
+            607.2,
+            152.82999999999998
+          ],
+          [
+            614.2,
+            152.82999999999998
+          ],
+          [
+            624.2,
+            152.82999999999998
+          ],
+          [
+            624.2,
+            152.82999999999998
+          ],
+          [
+            634.2,
+            152.82999999999998
+          ],
+          [
+            641.2,
+            152.82999999999998
+          ],
+          [
+            645.95,
+            152.82999999999998
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_2_healing"
+      }
+    ],
+    "xy": [
+      572.0,
+      153.087
+    ],
+    "map_width": 70.4,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/08_santuario.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/08_santuario.tscn",
+    "title": "Santuário da Forja",
+    "region": 2,
+    "width": 768,
+    "height": 352,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/09_malgar.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          720.0,
+          262.0
+        ],
+        "route": [
+          [
+            646.612,
+            98.42
+          ],
+          [
+            651.2,
+            98.42
+          ],
+          [
+            658.2,
+            98.42
+          ],
+          [
+            661.2,
+            98.42
+          ],
+          [
+            661.2,
+            98.42
+          ],
+          [
+            664.2,
+            98.42
+          ],
+          [
+            671.2,
+            98.42
+          ],
+          [
+            675.812,
+            98.42
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/19_arsenal.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48,
+          262
+        ],
+        "route": [
+          [
+            617.388,
+            98.42
+          ],
+          [
+            612.8,
+            98.42
+          ],
+          [
+            605.8,
+            98.42
+          ],
+          [
+            605.8,
+            75.5
+          ],
+          [
+            532.1666666666666,
+            75.5
+          ],
+          [
+            532.1666666666666,
+            85.5
+          ],
+          [
+            532.1666666666666,
+            98
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/passagem_cinzas.tscn",
+        "ability": "",
+        "switch": "cinzas",
+        "door_xy": [
+          550,
+          262
+        ],
+        "route": [
+          [
+            641,
+            98
+          ],
+          [
+            641,
+            85.5
+          ],
+          [
+            641,
+            43
+          ],
+          [
+            732.5,
+            43
+          ],
+          [
+            740,
+            43
+          ]
+        ],
+        "secret": "switch:cinzas"
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164.0,
+        "y": 262.0
+      }
+    ],
+    "xy": [
+      632,
+      95
+    ],
+    "map_width": 38.4,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/09_malgar.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/09_malgar.tscn",
+    "title": "Forja do Rei Demônio",
+    "region": 2,
+    "width": 832,
+    "height": 352,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/08_santuario.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            675.812,
+            98.42
+          ],
+          [
+            671.2,
+            98.42
+          ],
+          [
+            664.2,
+            98.42
+          ],
+          [
+            661.2,
+            98.42
+          ],
+          [
+            661.2,
+            98.42
+          ],
+          [
+            658.2,
+            98.42
+          ],
+          [
+            651.2,
+            98.42
+          ],
+          [
+            646.612,
+            98.42
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "boss",
+        "key": "malgar_eclipse"
+      },
+      {
+        "type": "ability",
+        "key": "dash_upgrade"
+      }
+    ],
+    "xy": [
+      692,
+      95
+    ],
+    "map_width": 41.6,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/10_ferida.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/10_ferida.tscn",
+    "title": "A Ferida do Reino",
+    "region": 2,
+    "width": 1600,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/07_forja.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            645.95,
+            152.82999999999998
+          ],
+          [
+            641.2,
+            152.82999999999998
+          ],
+          [
+            634.2,
+            152.82999999999998
+          ],
+          [
+            624.2,
+            152.82999999999998
+          ],
+          [
+            624.2,
+            152.82999999999998
+          ],
+          [
+            614.2,
+            152.82999999999998
+          ],
+          [
+            607.2,
+            152.82999999999998
+          ],
+          [
+            602.47,
+            152.82999999999998
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/11_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1552.0,
+          230.0
+        ],
+        "route": [
+          [
+            716.45,
+            152.006
+          ],
+          [
+            721.2,
+            152.006
+          ],
+          [
+            728.2,
+            152.006
+          ],
+          [
+            730.2,
+            152.006
+          ],
+          [
+            730.2,
+            151.466
+          ],
+          [
+            732.2,
+            151.466
+          ],
+          [
+            739.2,
+            151.466
+          ],
+          [
+            743.956,
+            151.466
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164.0,
+        "y": 262.0
+      },
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_damage"
+      }
+    ],
+    "xy": [
+      681.2,
+      153.087
+    ],
+    "map_width": 80.0,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/11_raizes.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/11_raizes.tscn",
+    "title": "Raízes da Corrupção",
+    "region": 2,
+    "width": 1664,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/10_ferida.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            743.956,
+            151.466
+          ],
+          [
+            739.2,
+            151.466
+          ],
+          [
+            732.2,
+            151.466
+          ],
+          [
+            730.2,
+            151.466
+          ],
+          [
+            730.2,
+            152.006
+          ],
+          [
+            728.2,
+            152.006
+          ],
+          [
+            721.2,
+            152.006
+          ],
+          [
+            716.45,
+            152.006
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/12_fossos.tscn",
+        "ability": "morph_roll",
+        "switch": "",
+        "door_xy": [
+          1616.0,
+          230.0
+        ],
+        "route": [
+          [
+            817.644,
+            150.642
+          ],
+          [
+            822.4,
+            150.642
+          ],
+          [
+            829.4,
+            150.642
+          ],
+          [
+            831.4,
+            150.642
+          ],
+          [
+            831.4,
+            150.642
+          ],
+          [
+            833.4,
+            150.642
+          ],
+          [
+            840.4,
+            150.642
+          ],
+          [
+            845.156,
+            150.642
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/20_ossuario.tscn",
+        "ability": "morph_roll",
+        "switch": "",
+        "door_xy": [
+          208.0,
+          262.0
+        ],
+        "route": [
+          [
+            751.475,
+            151.466
+          ],
+          [
+            751.475,
+            142.223
+          ],
+          [
+            751.475,
+            135.223
+          ],
+          [
+            751.475,
+            98.602
+          ],
+          [
+            843.6,
+            98.602
+          ],
+          [
+            850.6,
+            98.602
+          ],
+          [
+            855.388,
+            98.602
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      780.8,
+      151.723
+    ],
+    "map_width": 83.2,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/12_fossos.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/12_fossos.tscn",
+    "title": "Fossos de Sangue",
+    "region": 2,
+    "width": 1664,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/11_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          230.0
+        ],
+        "route": [
+          [
+            845.156,
+            150.642
+          ],
+          [
+            840.4,
+            150.642
+          ],
+          [
+            833.4,
+            150.642
+          ],
+          [
+            831.4,
+            150.642
+          ],
+          [
+            831.4,
+            150.642
+          ],
+          [
+            829.4,
+            150.642
+          ],
+          [
+            822.4,
+            150.642
+          ],
+          [
+            817.644,
+            150.642
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/13_abismo.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1616.0,
+          230.0
+        ],
+        "route": [
+          [
+            918.844,
+            150.642
+          ],
+          [
+            923.6,
+            150.642
+          ],
+          [
+            930.6,
+            150.642
+          ],
+          [
+            932.6,
+            150.642
+          ],
+          [
+            932.6,
+            150.102
+          ],
+          [
+            934.6,
+            150.102
+          ],
+          [
+            941.6,
+            150.102
+          ],
+          [
+            946.366,
+            150.102
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_speed"
+      }
+    ],
+    "xy": [
+      882.0,
+      151.723
+    ],
+    "map_width": 83.2,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/13_abismo.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/13_abismo.tscn",
+    "title": "Abismo da Vigília",
+    "region": 2,
+    "width": 1792,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/12_fossos.tscn",
+        "ability": "morph_roll",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            946.366,
+            150.102
+          ],
+          [
+            941.6,
+            150.102
+          ],
+          [
+            934.6,
+            150.102
+          ],
+          [
+            932.6,
+            150.102
+          ],
+          [
+            932.6,
+            150.642
+          ],
+          [
+            930.6,
+            150.642
+          ],
+          [
+            923.6,
+            150.642
+          ],
+          [
+            918.844,
+            150.642
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/14_necropole.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1744.0,
+          230.0
+        ],
+        "route": [
+          [
+            1026.434,
+            149.27800000000002
+          ],
+          [
+            1031.2,
+            149.27800000000002
+          ],
+          [
+            1038.2,
+            149.27800000000002
+          ],
+          [
+            1040.2,
+            149.27800000000002
+          ],
+          [
+            1040.2,
+            148.738
+          ],
+          [
+            1042.2,
+            148.738
+          ],
+          [
+            1049.2,
+            148.738
+          ],
+          [
+            1053.944,
+            148.738
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/20_ossuario.tscn",
+        "ability": "morph_roll",
+        "switch": "atalho_eclipse_19",
+        "door_xy": [
+          1453.0,
+          166.0
+        ],
+        "route": [
+          [
+            1012.691,
+            147.631
+          ],
+          [
+            1012.691,
+            140.85899999999998
+          ],
+          [
+            1012.691,
+            133.85899999999998
+          ],
+          [
+            1012.691,
+            79.35900000000001
+          ],
+          [
+            861.85,
+            79.35900000000001
+          ],
+          [
+            861.85,
+            89.35900000000001
+          ],
+          [
+            861.85,
+            101.85900000000001
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164.0,
+        "y": 262.0
+      }
+    ],
+    "xy": [
+      986.4000000000001,
+      150.35899999999998
+    ],
+    "map_width": 89.6,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/14_necropole.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/14_necropole.tscn",
+    "title": "Necrópole da Lua Rubra",
+    "region": 2,
+    "width": 1536,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/13_abismo.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            1053.944,
+            148.738
+          ],
+          [
+            1049.2,
+            148.738
+          ],
+          [
+            1042.2,
+            148.738
+          ],
+          [
+            1040.2,
+            148.738
+          ],
+          [
+            1040.2,
+            149.27800000000002
+          ],
+          [
+            1038.2,
+            149.27800000000002
+          ],
+          [
+            1031.2,
+            149.27800000000002
+          ],
+          [
+            1026.434,
+            149.27800000000002
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/15_coracao.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1488.0,
+          262.0
+        ],
+        "route": [
+          [
+            1121.256,
+            148.738
+          ],
+          [
+            1126.0,
+            148.738
+          ],
+          [
+            1133.0,
+            148.738
+          ],
+          [
+            1135.0,
+            148.738
+          ],
+          [
+            1135.0,
+            148.738
+          ],
+          [
+            1137.0,
+            148.738
+          ],
+          [
+            1144.0,
+            148.738
+          ],
+          [
+            1148.756,
+            148.738
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_healing"
+      }
+    ],
+    "xy": [
+      1087.6,
+      148.995
+    ],
+    "map_width": 76.8,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/15_coracao.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/15_coracao.tscn",
+    "title": "Coração do Eclipse",
+    "region": 2,
+    "width": 1664,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/14_necropole.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            1148.756,
+            148.738
+          ],
+          [
+            1144.0,
+            148.738
+          ],
+          [
+            1137.0,
+            148.738
+          ],
+          [
+            1135.0,
+            148.738
+          ],
+          [
+            1135.0,
+            148.738
+          ],
+          [
+            1133.0,
+            148.738
+          ],
+          [
+            1126.0,
+            148.738
+          ],
+          [
+            1121.256,
+            148.738
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/16_limiar.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1616.0,
+          230.0
+        ],
+        "route": [
+          [
+            1222.444,
+            147.914
+          ],
+          [
+            1227.2,
+            147.914
+          ],
+          [
+            1234.2,
+            147.914
+          ],
+          [
+            1236.2,
+            147.914
+          ],
+          [
+            1236.2,
+            151.051
+          ],
+          [
+            1238.2,
+            151.051
+          ],
+          [
+            1245.2,
+            151.051
+          ],
+          [
+            1249.788,
+            151.051
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_health"
+      }
+    ],
+    "xy": [
+      1185.6,
+      148.995
+    ],
+    "map_width": 83.2,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/16_limiar.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/16_limiar.tscn",
+    "title": "Limiar da Última Vigília",
+    "region": 2,
+    "width": 768,
+    "height": 352,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/15_coracao.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            1249.788,
+            151.051
+          ],
+          [
+            1245.2,
+            151.051
+          ],
+          [
+            1238.2,
+            151.051
+          ],
+          [
+            1236.2,
+            151.051
+          ],
+          [
+            1236.2,
+            147.914
+          ],
+          [
+            1234.2,
+            147.914
+          ],
+          [
+            1227.2,
+            147.914
+          ],
+          [
+            1222.444,
+            147.914
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/17_trono.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          383,
+          262
+        ],
+        "route": [
+          [
+            1264.4,
+            151.051
+          ],
+          [
+            1264.4,
+            157.131
+          ],
+          [
+            1264.4,
+            164.131
+          ],
+          [
+            1264.4,
+            172
+          ],
+          [
+            1264.4,
+            182.5
+          ],
+          [
+            1264.4,
+            186.5
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164.0,
+        "y": 262.0
+      }
+    ],
+    "xy": [
+      1264.4,
+      147.631
+    ],
+    "map_width": 38.4,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/17_trono.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/17_trono.tscn",
+    "title": "Salão do Trono",
+    "region": 2,
+    "width": 640,
+    "height": 360,
+    "edges": [],
+    "icons": [
+      {
+        "type": "boss",
+        "key": "ultima_vigilia"
+      }
+    ],
+    "xy": [
+      1264.4,
+      192.0
+    ],
+    "map_width": 32.0,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/18_reservatorio.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/18_reservatorio.tscn",
+    "title": "Reservatório Esquecido",
+    "region": 2,
+    "width": 1280,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/03_cisterna.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            251.388,
+            42.693
+          ],
+          [
+            246.6,
+            42.693
+          ],
+          [
+            239.6,
+            42.693
+          ],
+          [
+            157.023,
+            42.693
+          ],
+          [
+            157.023,
+            79.314
+          ],
+          [
+            157.023,
+            86.314
+          ],
+          [
+            157.023,
+            94.733
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/05_baluarte.tscn",
+        "ability": "",
+        "switch": "atalho_eclipse_17",
+        "door_xy": [
+          176,
+          262
+        ],
+        "route": [
+          [
+            257.85,
+            45.95
+          ],
+          [
+            257.85,
+            33.45
+          ],
+          [
+            257.85,
+            23.450000000000003
+          ],
+          [
+            402.60099999999994,
+            23.450000000000003
+          ],
+          [
+            402.60099999999994,
+            77.95
+          ],
+          [
+            402.60099999999994,
+            84.95
+          ],
+          [
+            402.60099999999994,
+            94.193
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_2_health"
+      }
+    ],
+    "xy": [
+      279.6,
+      42.95
+    ],
+    "map_width": 66,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/19_arsenal.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/19_arsenal.tscn",
+    "title": "Arsenal do Carrasco",
+    "region": 2,
+    "width": 1152,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/06_desfiladeiro.tscn",
+        "ability": "morph_roll",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            525.042,
+            94.743
+          ],
+          [
+            520,
+            94.743
+          ],
+          [
+            508,
+            94.743
+          ],
+          [
+            508,
+            121.5
+          ],
+          [
+            447.875,
+            121.5
+          ],
+          [
+            447.875,
+            146.314
+          ],
+          [
+            447.875,
+            154.733
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/08_santuario.tscn",
+        "ability": "",
+        "switch": "atalho_eclipse_18",
+        "door_xy": [
+          176,
+          262
+        ],
+        "route": [
+          [
+            532.1666666666666,
+            98
+          ],
+          [
+            532.1666666666666,
+            85.5
+          ],
+          [
+            532.1666666666666,
+            75.5
+          ],
+          [
+            605.8,
+            75.5
+          ],
+          [
+            605.8,
+            98.42
+          ],
+          [
+            612.8,
+            98.42
+          ],
+          [
+            617.388,
+            98.42
+          ]
+        ]
+      }
+    ],
+    "icons": [],
+    "xy": [
+      553,
+      95
+    ],
+    "map_width": 66,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/20_ossuario.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/20_ossuario.tscn",
+    "title": "Ossuário Profundo",
+    "region": 2,
+    "width": 1280,
+    "height": 544,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/11_raizes.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48.0,
+          262.0
+        ],
+        "route": [
+          [
+            855.388,
+            98.602
+          ],
+          [
+            850.6,
+            98.602
+          ],
+          [
+            843.6,
+            98.602
+          ],
+          [
+            751.475,
+            98.602
+          ],
+          [
+            751.475,
+            135.223
+          ],
+          [
+            751.475,
+            142.223
+          ],
+          [
+            751.475,
+            151.466
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/13_abismo.tscn",
+        "ability": "",
+        "switch": "atalho_eclipse_19",
+        "door_xy": [
+          176,
+          262
+        ],
+        "route": [
+          [
+            861.85,
+            101.85900000000001
+          ],
+          [
+            861.85,
+            89.35900000000001
+          ],
+          [
+            861.85,
+            79.35900000000001
+          ],
+          [
+            1012.691,
+            79.35900000000001
+          ],
+          [
+            1012.691,
+            133.85899999999998
+          ],
+          [
+            1012.691,
+            140.85899999999998
+          ],
+          [
+            1012.691,
+            147.631
+          ]
+        ]
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/passagem_cinzas.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          1016,
+          262
+        ],
+        "route": [
+          [
+            901,
+            101
+          ],
+          [
+            901,
+            89.36
+          ],
+          [
+            901,
+            43
+          ],
+          [
+            787.5,
+            43
+          ],
+          [
+            780,
+            43
+          ]
+        ],
+        "secret": "passage:cinzas"
+      }
+    ],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_flasks"
+      }
+    ],
+    "xy": [
+      883.6,
+      98.85900000000001
+    ],
+    "map_width": 66,
+    "map_height": 19
+  },
+  "res://levels/02_dominio_do_eclipse/22_guardiao_morph.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/22_guardiao_morph.tscn",
+    "title": "Câmara do Selo",
+    "region": 2,
+    "width": 768,
+    "height": 352,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/05_baluarte.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          48,
+          262
+        ],
+        "route": [
+          [
+            458.825,
+            97.45
+          ],
+          [
+            453.2,
+            97.45
+          ],
+          [
+            435.6,
+            97.45
+          ],
+          [
+            435.6,
+            94.193
+          ],
+          [
+            417.6,
+            94.193
+          ],
+          [
+            412.844,
+            94.193
+          ]
+        ]
+      }
+    ],
+    "icons": [
+      {
+        "type": "save",
+        "key": "",
+        "x": 164,
+        "y": 262
+      },
+      {
+        "type": "boss",
+        "key": "morph_eclipse"
+      },
+      {
+        "type": "ability",
+        "key": "morph_roll"
+      }
+    ],
+    "xy": [
+      477.2,
+      94.45
+    ],
+    "map_width": 48,
+    "map_height": 19
+  },
+  "res://levels/01_terras_abandonadas/passagem_ecos.tscn": {
+    "path": "res://levels/01_terras_abandonadas/passagem_ecos.tscn",
+    "title": "Galeria dos Ecos",
+    "region": 1,
+    "width": 512,
+    "height": 320,
+    "edges": [
+      {
+        "to": "res://levels/01_terras_abandonadas/09_cripta.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          464,
+          230
+        ],
+        "route": [
+          [
+            342,
+            335
+          ],
+          [
+            348.5,
+            335
+          ],
+          [
+            362,
+            335
+          ],
+          [
+            362,
+            369
+          ],
+          [
+            682,
+            369
+          ],
+          [
+            682,
+            354.12
+          ],
+          [
+            682,
+            343
+          ]
+        ],
+        "secret": ""
+      },
+      {
+        "to": "res://levels/01_terras_abandonadas/save_bosque.tscn",
+        "ability": "",
+        "switch": "ecos",
+        "door_xy": [
+          48,
+          230
+        ],
+        "route": [
+          [
+            306,
+            335
+          ],
+          [
+            297.5,
+            335
+          ],
+          [
+            282,
+            335
+          ],
+          [
+            282,
+            90
+          ],
+          [
+            379,
+            90
+          ],
+          [
+            391,
+            90
+          ]
+        ],
+        "secret": ""
+      }
+    ],
+    "icons": [],
+    "xy": [
+      323,
+      335
+    ],
+    "map_width": 51,
+    "map_height": 20
+  },
+  "res://levels/02_dominio_do_eclipse/passagem_cinzas.tscn": {
+    "path": "res://levels/02_dominio_do_eclipse/passagem_cinzas.tscn",
+    "title": "Veia de Cinzas",
+    "region": 2,
+    "width": 768,
+    "height": 352,
+    "edges": [
+      {
+        "to": "res://levels/02_dominio_do_eclipse/20_ossuario.tscn",
+        "ability": "",
+        "switch": "",
+        "door_xy": [
+          720,
+          262
+        ],
+        "route": [
+          [
+            780,
+            43
+          ],
+          [
+            787.5,
+            43
+          ],
+          [
+            901,
+            43
+          ],
+          [
+            901,
+            89.36
+          ],
+          [
+            901,
+            101
+          ]
+        ],
+        "secret": ""
+      },
+      {
+        "to": "res://levels/02_dominio_do_eclipse/08_santuario.tscn",
+        "ability": "",
+        "switch": "cinzas",
+        "door_xy": [
+          48,
+          262
+        ],
+        "route": [
+          [
+            740,
+            43
+          ],
+          [
+            732.5,
+            43
+          ],
+          [
+            641,
+            43
+          ],
+          [
+            641,
+            85.5
+          ],
+          [
+            641,
+            98
+          ]
+        ],
+        "secret": ""
+      }
+    ],
+    "icons": [],
+    "xy": [
+      760,
+      43
+    ],
+    "map_width": 55,
+    "map_height": 20
+  }
+}

@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://cs38omed071b"]
+
+[ext_resource type="Script" path="res://tile_screen/title_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://tile_screen/approved_title_background.png" id="2"]
+[ext_resource type="Script" path="res://tile_screen/approved_title_button.gd" id="4"]
+[ext_resource type="Script" path="res://tile_screen/approved_title_embers.gd" id="5"]
+[ext_resource type="Script" path="res://tile_screen/title_live_effects.gd" id="8"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+first_level = "res://levels/00_tutorial/00_limiar.tscn"
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 2
+
+[node name="LiveEffects" type="Control" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("8")
+
+[node name="Embers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.545
+anchor_right = 0.5
+anchor_bottom = 0.545
+offset_left = -60.0
+offset_right = 60.0
+offset_bottom = 69.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="NewGame" type="Button" parent="Menu"]
+layout_mode = 2
+text = "NOVO JOGO"
+script = ExtResource("4")
+button_width = 120.0
+button_height = 19.0
+hover_scale = 1.025
+
+[node name="Continue" type="Button" parent="Menu"]
+layout_mode = 2
+text = "CONTINUAR"
+script = ExtResource("4")
+button_width = 120.0
+button_height = 19.0
+hover_scale = 1.025
+
+[node name="Exit" type="Button" parent="Menu"]
+layout_mode = 2
+text = "SAIR"
+script = ExtResource("4")
+button_width = 120.0
+button_height = 19.0
+hover_scale = 1.025
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[connection signal="mouse_entered" from="Menu/NewGame" to="." method="_on_new_game_mouse_entered"]
+[connection signal="mouse_entered" from="Menu/Continue" to="." method="_on_continue_mouse_entered"]
+[connection signal="mouse_entered" from="Menu/Exit" to="." method="_on_exit_mouse_entered"]

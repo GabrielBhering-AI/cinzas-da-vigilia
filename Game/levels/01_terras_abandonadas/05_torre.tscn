@@ -1,0 +1,373 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_room.gd" id="room"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/embers.gd" id="embers"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="PackedScene" path="res://general/save_point/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://general/enemies/slime/slime.tscn" id="slime"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="PackedScene" path="res://collectibles/abilities/ability_pickup.tscn" id="ability"]
+[ext_resource type="PackedScene" path="res://levels/props/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://levels/props/plant.tscn" id="plant"]
+[ext_resource type="Script" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="AudioStream" path="res://audio/music/forest_01.ogg" id="music"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/05_torre_bg.png" id="bg"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/05_torre_terrain.png" id="terrain"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/guardian_seal.gd" id="seal"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/guardian_label.gd" id="guardlabel"]
+
+[sub_resource type="RectangleShape2D" id="solid0"]
+size = Vector2(960, 64)
+
+[sub_resource type="RectangleShape2D" id="solid1"]
+size = Vector2(100, 18)
+
+[sub_resource type="RectangleShape2D" id="solid2"]
+size = Vector2(100, 18)
+
+[sub_resource type="RectangleShape2D" id="solid3"]
+size = Vector2(116, 18)
+
+[sub_resource type="RectangleShape2D" id="solid4"]
+size = Vector2(230, 20)
+
+[sub_resource type="RectangleShape2D" id="solid5"]
+size = Vector2(20, 416)
+
+[sub_resource type="RectangleShape2D" id="solid6"]
+size = Vector2(20, 416)
+
+[sub_resource type="RectangleShape2D" id="solid7"]
+size = Vector2(960, 20)
+
+[node name="TerrasAbandonadas" type="Node2D"]
+script = ExtResource("room")
+room_title = "Torre da Vigília"
+room_subtitle = "A última passagem das Terras Abandonadas"
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 960
+height = 416
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+z_index = -20
+texture_filter = 1
+
+[node name="Terrain" type="Sprite2D" parent="."]
+texture = ExtResource("terrain")
+centered = false
+z_index = -1
+texture_filter = 1
+
+[node name="Collision" type="Node2D" parent="."]
+
+[node name="Solid0" type="StaticBody2D" parent="Collision"]
+position = Vector2(480.0, 384.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid0"]
+shape = SubResource("solid0")
+
+[node name="Solid1" type="StaticBody2D" parent="Collision"]
+position = Vector2(235.0, 303.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid1"]
+shape = SubResource("solid1")
+
+[node name="Solid2" type="StaticBody2D" parent="Collision"]
+position = Vector2(375.0, 246.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid2"]
+shape = SubResource("solid2")
+
+[node name="Solid3" type="StaticBody2D" parent="Collision"]
+position = Vector2(528.0, 191.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid3"]
+shape = SubResource("solid3")
+
+[node name="Solid4" type="StaticBody2D" parent="Collision"]
+position = Vector2(820.0, 225.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid4"]
+shape = SubResource("solid4")
+
+[node name="Solid5" type="StaticBody2D" parent="Collision"]
+position = Vector2(-10.0, 208.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid5"]
+shape = SubResource("solid5")
+
+[node name="Solid6" type="StaticBody2D" parent="Collision"]
+position = Vector2(970.0, 208.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid6"]
+shape = SubResource("solid6")
+
+[node name="Solid7" type="StaticBody2D" parent="Collision"]
+position = Vector2(480.0, -10.0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid7"]
+shape = SubResource("solid7")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(60, 350)
+
+[node name="FromBridge" type="Marker2D" parent="."]
+position = Vector2(100, 350)
+
+[node name="FromCrypt" type="Marker2D" parent="."]
+position = Vector2(855, 350)
+
+[node name="Door0" type="Node2D" parent="."]
+position = Vector2(55, 352)
+script = ExtResource("door")
+destination = "res://levels/01_terras_abandonadas/04_ponte.tscn"
+arrival_marker = "FromTower"
+required_ability = ""
+destination_label = "Ponte Partida"
+blocked_label = ""
+boundary = false
+fade_direction = "left"
+
+[node name="Arch" type="Polygon2D" parent="Door0"]
+z_index = -1
+polygon = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+color = Color(0.20,0.25,0.25,1)
+
+[node name="Opening" type="Polygon2D" parent="Door0"]
+z_index = -1
+polygon = PackedVector2Array(-18,0,-18,-45,-10,-57,0,-62,10,-57,18,-45,18,0)
+color = Color(0.06,0.09,0.10,1)
+
+[node name="Lintel" type="Line2D" parent="Door0"]
+z_index = -1
+points = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+width = 2.0
+default_color = Color(0.44,0.49,0.43,1)
+
+[node name="Prompt" type="Label" parent="Door0"]
+offset_left = -90.0
+offset_top = -103
+offset_right = 90.0
+offset_bottom = -61
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "Ponte Partida"
+horizontal_alignment = 1
+
+[node name="Door1" type="Node2D" parent="."]
+position = Vector2(875, 215)
+script = ExtResource("door")
+destination = ""
+arrival_marker = ""
+required_ability = "double_jump"
+destination_label = "Profundezas da Ruína"
+blocked_label = "Requer Salto Duplo"
+boundary = true
+fade_direction = "right"
+
+[node name="Arch" type="Polygon2D" parent="Door1"]
+z_index = -1
+polygon = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+color = Color(0.20,0.25,0.25,1)
+
+[node name="Opening" type="Polygon2D" parent="Door1"]
+z_index = -1
+polygon = PackedVector2Array(-18,0,-18,-45,-10,-57,0,-62,10,-57,18,-45,18,0)
+color = Color(0.06,0.09,0.10,1)
+
+[node name="Lintel" type="Line2D" parent="Door1"]
+z_index = -1
+points = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+width = 2.0
+default_color = Color(0.44,0.49,0.43,1)
+
+[node name="Prompt" type="Label" parent="Door1"]
+offset_left = -90.0
+offset_top = -103
+offset_right = 90.0
+offset_bottom = -61
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "Profundezas da Ruína"
+horizontal_alignment = 1
+
+[node name="Door2" type="Node2D" parent="."]
+position = Vector2(910, 352)
+script = ExtResource("door")
+destination = "res://levels/01_terras_abandonadas/06_cripta.tscn"
+arrival_marker = "FromTower"
+required_ability = "double_jump"
+destination_label = "Atalho para a cripta"
+blocked_label = "Requer Salto Duplo"
+boundary = false
+fade_direction = "right"
+
+[node name="Arch" type="Polygon2D" parent="Door2"]
+z_index = -1
+polygon = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+color = Color(0.20,0.25,0.25,1)
+
+[node name="Opening" type="Polygon2D" parent="Door2"]
+z_index = -1
+polygon = PackedVector2Array(-18,0,-18,-45,-10,-57,0,-62,10,-57,18,-45,18,0)
+color = Color(0.06,0.09,0.10,1)
+
+[node name="Lintel" type="Line2D" parent="Door2"]
+z_index = -1
+points = PackedVector2Array(-25,0,-25,-47,-16,-63,0,-70,16,-63,25,-47,25,0)
+width = 2.0
+default_color = Color(0.44,0.49,0.43,1)
+
+[node name="Prompt" type="Label" parent="Door2"]
+offset_left = -90.0
+offset_top = -103
+offset_right = 90.0
+offset_bottom = -61
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "Atalho para a cripta"
+horizontal_alignment = 1
+
+[node name="SavePoint0" parent="." instance=ExtResource("save")]
+position = Vector2(145, 352)
+
+[node name="SavePoint1" parent="." instance=ExtResource("save")]
+position = Vector2(760, 215)
+
+[node name="Enemy0" parent="." instance=ExtResource("slime")]
+position = Vector2(400, 350)
+max_health = 3.2
+attack_damage = 1
+patrol_speed = 24.5
+chase_speed = 54.25
+
+[node name="Enemy1" parent="." instance=ExtResource("slime")]
+position = Vector2(640, 350)
+max_health = 3.8
+attack_damage = 2
+patrol_speed = 26.599999999999998
+chase_speed = 58.9
+
+[node name="Enemy2" parent="." instance=ExtResource("slime")]
+position = Vector2(790, 350)
+max_health = 3.2
+attack_damage = 1
+patrol_speed = 23.099999999999998
+chase_speed = 51.15
+
+
+
+[node name="Ability0" parent="." instance=ExtResource("ability")]
+position = Vector2(525, 155)
+ability_name = "double_jump"
+
+[node name="Plant0" parent="." instance=ExtResource("plant")]
+position = Vector2(110, 352)
+
+[node name="Torch0" parent="." instance=ExtResource("torch")]
+position = Vector2(145, 352)
+
+[node name="Plant1" parent="." instance=ExtResource("plant")]
+position = Vector2(295, 352)
+
+[node name="Plant2" parent="." instance=ExtResource("plant")]
+position = Vector2(480, 352)
+
+[node name="Torch2" parent="." instance=ExtResource("torch")]
+position = Vector2(515, 352)
+
+[node name="Plant3" parent="." instance=ExtResource("plant")]
+position = Vector2(665, 352)
+
+[node name="Plant4" parent="." instance=ExtResource("plant")]
+position = Vector2(850, 352)
+
+[node name="Torch4" parent="." instance=ExtResource("torch")]
+position = Vector2(885, 352)
+
+[node name="Hint0" type="Label" parent="."]
+offset_left = 155.0
+offset_top = 335
+offset_right = 395.0
+offset_bottom = 377
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+text = "Suba pela antiga escadaria"
+horizontal_alignment = 1
+
+[node name="Hint2" type="Label" parent="."]
+offset_left = 705.0
+offset_top = 165
+offset_right = 945.0
+offset_bottom = 207
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+text = "E — atravessar o portão"
+horizontal_alignment = 1
+
+[node name="AshParticles" type="Node2D" parent="."]
+script = ExtResource("embers")
+room_width = 960
+room_height = 416
+z_index = 4
+
+[node name="SceneMusic" type="Node" parent="."]
+script = ExtResource("music_script")
+music = ExtResource("music")
+
+[node name="RoomBanner" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Title" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 38
+offset_right = 440.0
+offset_bottom = 80
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "Torre da Vigília"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 60
+offset_right = 440.0
+offset_bottom = 102
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "A última passagem das Terras Abandonadas"
+horizontal_alignment = 1

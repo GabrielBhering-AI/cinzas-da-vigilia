@@ -1,0 +1,449 @@
+[gd_scene format=3 uid="uid://b4dh2ggbcgsrs"]
+
+[ext_resource type="Script" uid="uid://ufwqum5t3w38" path="res://general/bosses/malgar/malgar.gd" id="1_d4rfc"]
+[ext_resource type="Texture2D" uid="uid://rnvbbv5s4qot" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_1.png" id="1_frff2"]
+[ext_resource type="PackedScene" uid="uid://cqab7duvg0l7d" path="res://collectibles/abilities/ability_pickup.tscn" id="2_o6q0k"]
+[ext_resource type="Texture2D" uid="uid://burqa31id3vi4" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_2.png" id="2_p5sgp"]
+[ext_resource type="Texture2D" uid="uid://cj4fuqhc63t21" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_3.png" id="3_d4rfc"]
+[ext_resource type="FontFile" uid="uid://8t2iq4bi2iko" path="res://general/fonts/alagard.ttf" id="3_uykt7"]
+[ext_resource type="Texture2D" uid="uid://c0bt8fno84lul" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_4.png" id="4_17eig"]
+[ext_resource type="Texture2D" uid="uid://bayygp7m2m6i5" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_5.png" id="5_o6q0k"]
+[ext_resource type="Texture2D" uid="uid://dlvxpxmh28l5o" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_6.png" id="6_uykt7"]
+[ext_resource type="Texture2D" uid="uid://46r4fmqv1ntu" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_7.png" id="7_3llmk"]
+[ext_resource type="Texture2D" uid="uid://bldugqq18f1ya" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_8.png" id="8_sp8mj"]
+[ext_resource type="Texture2D" uid="uid://bk05s3j00n2dg" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_9.png" id="9_s6hkh"]
+[ext_resource type="Texture2D" uid="uid://m76tncoo60ad" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_10.png" id="10_451pq"]
+[ext_resource type="Texture2D" uid="uid://b8lkmmctqxlau" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_11.png" id="11_f174n"]
+[ext_resource type="Texture2D" uid="uid://bars6nl807ptf" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_12.png" id="12_05fv4"]
+[ext_resource type="Texture2D" uid="uid://du6ifs2nxgbns" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_13.png" id="13_vctr8"]
+[ext_resource type="Texture2D" uid="uid://dq27ee17swhbo" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_14.png" id="14_a064h"]
+[ext_resource type="Texture2D" uid="uid://bwh1stcnvrhbl" path="res://general/bosses/malgar/sprites/03_demon_cleave/demon_cleave_15.png" id="15_7r8vt"]
+[ext_resource type="Texture2D" uid="uid://dvpud4t3ee2gh" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_10.png" id="25_7l2cl"]
+[ext_resource type="Texture2D" uid="uid://cw5j7w5y5tior" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_11.png" id="26_q1lf6"]
+[ext_resource type="Texture2D" uid="uid://m5qtfj1foyb" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_12.png" id="27_8n2fy"]
+[ext_resource type="Texture2D" uid="uid://cq2qd4k2i5hsq" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_13.png" id="28_1h4h2"]
+[ext_resource type="Texture2D" uid="uid://crn0qs6nybhsg" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_14.png" id="29_dk08m"]
+[ext_resource type="Texture2D" uid="uid://0j7nq4ksymh0" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_15.png" id="30_2w5tt"]
+[ext_resource type="Texture2D" uid="uid://cpk1cco71o2b6" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_16.png" id="31_afxxw"]
+[ext_resource type="Texture2D" uid="uid://b5ejidbceviou" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_17.png" id="32_si3vc"]
+[ext_resource type="Texture2D" uid="uid://dgmp75phydv65" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_18.png" id="33_dqn6e"]
+[ext_resource type="Texture2D" uid="uid://wdnerjc50pt1" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_19.png" id="34_082dc"]
+[ext_resource type="Texture2D" uid="uid://b6wy0ocxqvfyb" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_20.png" id="35_12slp"]
+[ext_resource type="Texture2D" uid="uid://cpy2dl65nogr3" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_21.png" id="36_ibvpa"]
+[ext_resource type="Texture2D" uid="uid://cdmxkjge4myr8" path="res://general/bosses/malgar/sprites/05_demon_death/demon_death_22.png" id="37_lnqb6"]
+[ext_resource type="Texture2D" uid="uid://ds6vr4cea03o8" path="res://general/bosses/malgar/sprites/04_demon_take_hit/demon_take_hit_1.png" id="38_cn5lj"]
+[ext_resource type="Texture2D" uid="uid://bvan7ajs83yqn" path="res://general/bosses/malgar/sprites/04_demon_take_hit/demon_take_hit_2.png" id="39_xuw88"]
+[ext_resource type="Texture2D" uid="uid://dohlu7k6vys62" path="res://general/bosses/malgar/sprites/04_demon_take_hit/demon_take_hit_3.png" id="40_0woy8"]
+[ext_resource type="Texture2D" uid="uid://xj7t7lhy0oj7" path="res://general/bosses/malgar/sprites/04_demon_take_hit/demon_take_hit_4.png" id="41_jckxi"]
+[ext_resource type="Texture2D" uid="uid://dujrpetabw23j" path="res://general/bosses/malgar/sprites/04_demon_take_hit/demon_take_hit_5.png" id="42_5eae2"]
+[ext_resource type="Texture2D" uid="uid://cdktm21stjyqt" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_1.png" id="43_ds3dh"]
+[ext_resource type="Texture2D" uid="uid://dtwa81mlwelrg" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_2.png" id="44_jn8w4"]
+[ext_resource type="Texture2D" uid="uid://rkhuulk3naxq" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_3.png" id="45_s4odw"]
+[ext_resource type="Texture2D" uid="uid://ckb4vtsycjd5p" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_4.png" id="46_t84yt"]
+[ext_resource type="Texture2D" uid="uid://ce3btlncyhqnu" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_5.png" id="47_gtx4c"]
+[ext_resource type="Texture2D" uid="uid://lld084fsao6k" path="res://general/bosses/malgar/sprites/01_demon_idle/demon_idle_6.png" id="48_4ktq7"]
+[ext_resource type="Texture2D" uid="uid://elox70b6ukdp" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_1.png" id="49_j4con"]
+[ext_resource type="Texture2D" uid="uid://bx0w5bqm8jp2g" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_2.png" id="50_u8mre"]
+[ext_resource type="Texture2D" uid="uid://bgwinghyfb2we" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_3.png" id="51_mn4tf"]
+[ext_resource type="Texture2D" uid="uid://ne3ao0apxbu8" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_4.png" id="52_6mp8r"]
+[ext_resource type="Texture2D" uid="uid://32ob7vh3w5ov" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_5.png" id="53_k0luy"]
+[ext_resource type="Texture2D" uid="uid://c7c25rtjs1xcl" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_6.png" id="54_aljgq"]
+[ext_resource type="Texture2D" uid="uid://ccq7suddo025o" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_7.png" id="55_k116d"]
+[ext_resource type="Texture2D" uid="uid://byh2onsp5yeem" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_8.png" id="56_f21de"]
+[ext_resource type="Texture2D" uid="uid://csvngmluodjr7" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_9.png" id="57_1cngf"]
+[ext_resource type="Texture2D" uid="uid://b3snsq6imm70p" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame1.png" id="58_3llmk"]
+[ext_resource type="Texture2D" uid="uid://dka5y55wowr25" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_10.png" id="58_apxgm"]
+[ext_resource type="Texture2D" uid="uid://ri747biqprcw" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_11.png" id="59_pkrl7"]
+[ext_resource type="Texture2D" uid="uid://87h4iwyk88oa" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame2.png" id="59_sp8mj"]
+[ext_resource type="Texture2D" uid="uid://bmpvmb5n54gry" path="res://general/bosses/malgar/sprites/02_demon_walk/demon_walk_12.png" id="60_jf5qc"]
+[ext_resource type="Texture2D" uid="uid://ddujnsbbn4o32" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame3.png" id="60_s6hkh"]
+[ext_resource type="Texture2D" uid="uid://cj34wj5jdvp08" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame4.png" id="61_451pq"]
+[ext_resource type="Script" uid="uid://bqfqaaf1uvvpv" path="res://player/scripts/attack_area.gd" id="61_p5sgp"]
+[ext_resource type="Texture2D" uid="uid://hgyt1ctupx3r" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame5.png" id="62_f174n"]
+[ext_resource type="Texture2D" uid="uid://dw5cvhaclmgt8" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame6.png" id="63_05fv4"]
+[ext_resource type="Texture2D" uid="uid://dhsm3s7phjmfd" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame7.png" id="64_vctr8"]
+[ext_resource type="Texture2D" uid="uid://c2n4dh61wltjd" path="res://general/bosses/malgar/effects/tranformation/FireExplosion_VFX2_frame8.png" id="65_a064h"]
+[ext_resource type="Script" uid="uid://c605jshy5mogs" path="res://general/bosses/malgar/audio/boss_audio.gd" id="67_s6hkh"]
+[ext_resource type="Script" uid="uid://dpt7aseyb1tkm" path="res://general/bosses/malgar/boss_camera_shake.gd" id="67_sp8mj"]
+[ext_resource type="Script" uid="uid://hg1ntxgjo7d1" path="res://general/bosses/malgar/phase_two_effects.gd" id="68_s6hkh"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7r8vt"]
+load_path = "res://.godot/imported/demon_death_1.png-9f855503d646715028dd2aedfd2abd92.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vckd4"]
+load_path = "res://.godot/imported/demon_death_2.png-ce5afb7ed3d9e97e2335596d15af267d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_seg6w"]
+load_path = "res://.godot/imported/demon_death_3.png-f4dbab9bb33def47f058d1aabffad26b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1tt4j"]
+load_path = "res://.godot/imported/demon_death_4.png-ae723888ae96c9c2b618b0236b912248.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mmjsl"]
+load_path = "res://.godot/imported/demon_death_5.png-53edd766930043ae6834503a042630db.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nlqcw"]
+load_path = "res://.godot/imported/demon_death_6.png-f304029342813d758713e5cb6afdb8f8.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s3dtv"]
+load_path = "res://.godot/imported/demon_death_7.png-a0fb21552b2dbcecf761d69fdbf1950d.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u8xak"]
+load_path = "res://.godot/imported/demon_death_8.png-4579b71545aa58dfc0ff4f06a4c2a8f6.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8cokg"]
+load_path = "res://.godot/imported/demon_death_9.png-6a96415cd74451ec721a10efc607f59d.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dsvoc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_frff2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p5sgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d4rfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_17eig")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o6q0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uykt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3llmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_sp8mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s6hkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_451pq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_f174n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_05fv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vctr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_a064h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7r8vt")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_7r8vt")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_vckd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_seg6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1tt4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_mmjsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nlqcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_s3dtv")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_u8xak")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_8cokg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_7l2cl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_q1lf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_8n2fy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_1h4h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_dk08m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_2w5tt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_afxxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_si3vc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_dqn6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_082dc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_12slp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ibvpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_lnqb6")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_cn5lj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_xuw88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_0woy8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_jckxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_5eae2")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_ds3dh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_jn8w4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_s4odw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_t84yt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_gtx4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_4ktq7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_7r8vt")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_vckd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_seg6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_1tt4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_mmjsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_nlqcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_s3dtv")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_u8xak")
+}, {
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_8cokg")
+}],
+"loop": 0,
+"name": &"phase_transition",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_j4con")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_u8mre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_mn4tf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_6mp8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_k0luy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_aljgq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_k116d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_f21de")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_1cngf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_apxgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_pkrl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_jf5qc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2mbxh"]
+radius = 25.0
+height = 74.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ql4l"]
+size = Vector2(83.2, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ql4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("58_3llmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_sp8mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_s6hkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_451pq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_f174n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_05fv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_vctr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_a064h")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 10.0
+}]
+
+[node name="Malgar" type="CharacterBody2D" unique_id=271104472]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_d4rfc")
+ai_contact_only_moving = false
+combo_range = 85.0
+infernal_dash_test_mode = true
+infernal_dash_debug = true
+boss_name = "Malgar, o Carrasco Carmesim"
+presentation_kind = 1
+max_hp = 30.0
+reward_ability = "dash"
+reward_scene = ExtResource("2_o6q0k")
+ui_font = ExtResource("3_uykt7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1321911760]
+texture_filter = 1
+position = Vector2(0, -79)
+sprite_frames = SubResource("SpriteFrames_dsvoc")
+animation = &"phase_transition"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676509188]
+position = Vector2(0, -37)
+shape = SubResource("CapsuleShape2D_2mbxh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1618553410]
+
+[node name="RewardPoint" type="Marker2D" parent="." unique_id=1024003607]
+position = Vector2(0, -23)
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1239959635]
+collision_layer = 0
+collision_mask = 256
+script = ExtResource("61_p5sgp")
+metadata/_custom_type_script = "uid://bqfqaaf1uvvpv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1636931122]
+position = Vector2(-70, -40)
+shape = SubResource("RectangleShape2D_3ql4l")
+
+[node name="BossCameraShake" type="Node" parent="." unique_id=1304114378]
+script = ExtResource("67_sp8mj")
+intensity_multiplier = 1.5
+shake_frequency = 30.0
+slash_strength = 4.0
+slash_duration = 0.22
+wave_strength = 4.5
+wave_duration = 0.25
+explosion_strength = 9.0
+explosion_duration = 0.5
+first_slash_strength = 3.0
+first_slash_duration = 0.18
+second_slash_strength = 5.5
+second_slash_duration = 0.28
+death_strength = 11.0
+death_duration = 0.7
+
+[node name="PhaseTwoEffects" type="Node2D" parent="." unique_id=1703262898]
+script = ExtResource("68_s6hkh")
+transformation_strength = 13.0
+transformation_duration = 0.75
+
+[node name="TransformationExplosion" type="AnimatedSprite2D" parent="PhaseTwoEffects" unique_id=1687784627]
+visible = false
+z_index = 2
+texture_filter = 1
+position = Vector2(0, -37)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3ql4l")
+animation = &"explosion"
+
+[node name="BossAudio" type="Node" parent="." unique_id=2122057321]
+script = ExtResource("67_s6hkh")

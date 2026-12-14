@@ -1,0 +1,89 @@
+[
+  {
+    "case": "vigil bus -27.46",
+    "peak": -0.8613064885139465,
+    "clipped": 0,
+    "pre_pause_rms": -26.59969711303711,
+    "pause_rms": -30.288890838623047,
+    "eclipse_rms": -24.014890670776367,
+    "red_rms": -28.151653289794922
+  },
+  {
+    "case": "vigil bus -12.00",
+    "peak": -0.3355642557144165,
+    "clipped": 0,
+    "pre_pause_rms": -23.639270782470703,
+    "pause_rms": -27.82846450805664,
+    "eclipse_rms": -21.054615020751953,
+    "red_rms": -25.19122314453125
+  },
+  {
+    "case": "vigil bus 0.00",
+    "peak": -0.3355642557144165,
+    "clipped": 0,
+    "pre_pause_rms": -23.639270782470703,
+    "pause_rms": -27.82846450805664,
+    "eclipse_rms": -21.054615020751953,
+    "red_rms": -25.19122314453125
+  },
+  {
+    "case": "rapido bus -27.46",
+    "peak": -0.8906504511833191,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -38.77363967895508,
+      -41.95410919189453
+    ],
+    "intentional_silence_peak": -200.0
+  },
+  {
+    "case": "rapido bus 0.00",
+    "peak": -0.7646251320838928,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -34.38703155517578,
+      -37.79533386230469
+    ],
+    "intentional_silence_peak": -200.0
+  },
+  {
+    "case": "normal bus -27.46",
+    "peak": -1.1190333366394043,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -38.709861755371094,
+      -38.1918830871582
+    ],
+    "intentional_silence_peak": -200.0
+  },
+  {
+    "case": "normal bus 0.00",
+    "peak": -1.1440601348876953,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -34.45235824584961,
+      -34.30291748046875
+    ],
+    "intentional_silence_peak": -200.0
+  },
+  {
+    "case": "longo bus -27.46",
+    "peak": -1.1226977109909058,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -36.4091911315918,
+      -38.30213928222656
+    ],
+    "intentional_silence_peak": -200.0
+  },
+  {
+    "case": "longo bus 0.00",
+    "peak": -1.2709193229675293,
+    "clipped": 0,
+    "transition_100ms_rms_floors": [
+      -32.21431350708008,
+      -34.42198944091797
+    ],
+    "intentional_silence_peak": -200.0
+  }
+]

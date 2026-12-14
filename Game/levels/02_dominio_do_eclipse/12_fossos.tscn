@@ -1,0 +1,1170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/campaign_room.gd" id="room"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://general/save_point/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://tests/enemy_lab/animated_enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="PackedScene" path="res://collectibles/abilities/ability_pickup.tscn" id="ability"]
+[ext_resource type="Script" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="AudioStream" path="res://audio/music/dungeon_01.ogg" id="dungeon"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="font"]
+[ext_resource type="TileSet" path="res://levels/02_dominio_do_eclipse/aqueduct_tiles.tres" id="tile"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_lever.tscn" id="lever"]
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/aqueduct_spikes.gd" id="spikes_script"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_door.png" id="v74door"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_banner.png" id="banner"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_fern.png" id="fern"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_vine.png" id="vine"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_bridge.png" id="bridge"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/inferno_spike_native.png" id="spikes"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/barrel.png" id="barrel"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/crate.png" id="crate"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/bones.png" id="bones"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/wood_support.png" id="support"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/chain.png" id="chain"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/corrupt_veins.png" id="vein"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_inferno_184_184.png" id="arch_184"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_inferno_168_168.png" id="arch_168"]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/morph_gate.gd" id="roll_gate"]
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/moving_platform.gd" id="moving_platform"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/tunnel_organic.png" id="brick"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_0.png" id="forest_bg_0"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_mountains.png" id="forest_bg_1"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_1.png" id="forest_bg_2"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_2.png" id="forest_bg_3"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_3.png" id="forest_bg_4"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_4.png" id="forest_bg_5"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/09_mist.png" id="forest_bg_6"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_TetoRolamento0.png" id="vault_TetoRolamento0"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_TetoRolamento3.png" id="vault_TetoRolamento3"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_TetoRolamento1.png" id="vault_TetoRolamento1"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_CamaraSalto.png" id="vault_CamaraSalto"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_TetoRolamento2.png" id="vault_TetoRolamento2"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/12_fossos_DegrauEsfera.png" id="vault_DegrauEsfera"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/roll_coping.png" id="roll_coping"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_stone_168_168.png" id="roll_arch_frame"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/approved_15_06/wall0.png" id="r06_wall"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/approved_15_06/trim.png" id="r06_trim"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_veins_168_168.png" id="r06_arch"]
+
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/decoracoes/bandeira_blood.png" id="r06_banner"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/roll_vaults/espinho_esfera.png" id="r06_spike"]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/aqueduct_spikes.gd" id="r06_hazard"]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/roll_spike_timed.gd" id="r06_timed"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/approved_15_06/trim_vertical.png" id="r06_vertical"]
+
+[sub_resource type="RectangleShape2D" id="SpikeShape0_0"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape0_32"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape0_64"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape1_0"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape1_32"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape1_64"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape2_0"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape2_32"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="SpikeShape2_64"]
+size = Vector2(26, 21)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento0"]
+size = Vector2(192, 296)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento0"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento1"]
+size = Vector2(32, 392)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento1"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento2"]
+size = Vector2(16, 392)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento2"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento3"]
+size = Vector2(128, 360)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento3"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_LimiteTeto"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento1"]
+size = Vector2(32, 392)
+
+[sub_resource type="RectangleShape2D" id="Shape_CamaraSalto"]
+size = Vector2(144, 348)
+
+[sub_resource type="RectangleShape2D" id="Shape_TetoRolamento2"]
+size = Vector2(16, 392)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento1"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_FiltroRolamento2"]
+size = Vector2(6, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_DegrauEsfera"]
+size = Vector2(32, 24)
+
+[sub_resource type="CanvasItemMaterial" id="CV_Motes_CanvasItemMaterial_7jd6w"]
+blend_mode = 1
+light_mode = 1
+
+
+[sub_resource type="Gradient" id="CV_Motes_Gradient_08onm"]
+colors = PackedColorArray(0.43, 0.93, 0.86, 0.60, 0.35, 0.85, 0.80, 0)
+
+
+[sub_resource type="GradientTexture2D" id="CV_Motes_GradientTexture2D_dsvoc"]
+gradient = SubResource("CV_Motes_Gradient_08onm")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+
+[sub_resource type="Gradient" id="CV_Motes_Gradient_8sv46"]
+offsets = PackedFloat32Array(0, 0.3618421, 0.6513158, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+
+[sub_resource type="GradientTexture1D" id="CV_Motes_GradientTexture1D_72pnk"]
+gradient = SubResource("CV_Motes_Gradient_8sv46")
+
+
+[sub_resource type="ParticleProcessMaterial" id="CV_Motes_ParticleProcessMaterial_3ql4l"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(832.0, 272.0, 1)
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 24.0
+gravity = Vector3(0, -1.5, 0)
+scale_min = 0.2
+scale_max = 0.45
+color_ramp = SubResource("CV_Motes_GradientTexture1D_72pnk")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+turbulence_enabled = true
+turbulence_influence_max = 0.19000001
+
+
+[sub_resource type="RectangleShape2D" id="R06GateShape"]
+size = Vector2(4.0000, 56.0000)
+
+[sub_resource type="RectangleShape2D" id="R06SpikeShape"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="R06Roof0"]
+size = Vector2(192.0000, 270.0)
+
+[sub_resource type="RectangleShape2D" id="R06Roof1"]
+size = Vector2(320.0000, 366.0)
+
+[sub_resource type="RectangleShape2D" id="R06Roof2"]
+size = Vector2(224.0000, 334.0)
+
+[node name="EclipseRoom" type="Node2D"]
+script = ExtResource("room")
+room_title = "Fossos de Sangue"
+room_subtitle = "Domínio do Eclipse"
+texture_filter = 1
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 1664
+height = 544
+
+[node name="Parallax0" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0, 0)
+texture_filter = 1
+
+[node name="Art" type="Sprite2D" parent="Parallax0"]
+position = Vector2(-80, -100)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_0")
+centered = false
+texture_filter = 1
+
+[node name="Parallax1" type="Parallax2D" parent="."]
+z_index = -29
+scroll_scale = Vector2(0.08, 0.025)
+texture_filter = 1
+repeat_size = Vector2(2100, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax1"]
+position = Vector2(0, 32)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_1")
+centered = false
+texture_filter = 1
+
+[node name="Parallax2" type="Parallax2D" parent="."]
+z_index = -28
+scroll_scale = Vector2(0.15, 0.055)
+texture_filter = 1
+repeat_size = Vector2(3174, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax2"]
+position = Vector2(0, -70)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_2")
+centered = false
+texture_filter = 1
+
+[node name="Parallax3" type="Parallax2D" parent="."]
+z_index = -27
+scroll_scale = Vector2(0.3, 0.09)
+texture_filter = 1
+repeat_size = Vector2(3890, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax3"]
+position = Vector2(0, -235)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_3")
+centered = false
+texture_filter = 1
+
+[node name="Parallax4" type="Parallax2D" parent="."]
+z_index = -26
+scroll_scale = Vector2(0.45, 0.125)
+texture_filter = 1
+repeat_size = Vector2(4300, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax4"]
+position = Vector2(0, -345)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_4")
+centered = false
+texture_filter = 1
+
+[node name="Parallax5" type="Parallax2D" parent="."]
+z_index = -25
+scroll_scale = Vector2(0.6, 0.16)
+texture_filter = 1
+repeat_size = Vector2(4760, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax5"]
+position = Vector2(0, -460)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_5")
+centered = false
+texture_filter = 1
+
+[node name="Parallax6" type="Parallax2D" parent="."]
+z_index = -24
+scroll_scale = Vector2(0.55, 0.075)
+texture_filter = 1
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax6"]
+position = Vector2(0, -38)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_6")
+centered = false
+texture_filter = 1
+
+[node name="LevelTileMaps" type="Node2D" parent="."]
+
+
+[node name="TileMapLayer_Preenchimento" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAgAAgAAAAAAAAAAAAkAAgABAAAAAAAAAAoAAgABAAAAAAAAAAsAAgABAAAAAAAAAAwAAgABAAAAAAAAAA0AAgABAAAAAAAAAA4AAgABAAAAAAAAAA8AAgABAAAAAAAAABAAAgABAAAAAAAAABEAAgABAAAAAAABAAgAAgAGAAEAAAABAAkAAgAHAAEAAAABAAoAAgAHAAEAAAABAAsAAgAHAAEAAAABAAwAAgAHAAEAAAABAA0AAgAHAAEAAAABAA4AAgAHAAEAAAABAA8AAgAHAAEAAAABABAAAgAHAAEAAAABABEAAgAHAAEAAAACAAgAAgAIAAIAAAACAAkAAgAHAAEAAAACAAoAAgAHAAEAAAACAAsAAgAHAAEAAAACAAwAAgAHAAEAAAACAA0AAgAHAAEAAAACAA4AAgAHAAEAAAACAA8AAgAHAAEAAAACABAAAgAHAAEAAAACABEAAgAHAAEAAAADAAgAAgAJAAAAAAADAAkAAgAHAAEAAAADAAoAAgAHAAEAAAADAAsAAgAHAAEAAAADAAwAAgAHAAEAAAADAA0AAgAHAAEAAAADAA4AAgAHAAEAAAADAA8AAgAHAAEAAAADABAAAgAHAAEAAAADABEAAgAHAAEAAAAEAAgAAgAGAAEAAAAEAAkAAgAHAAEAAAAEAAoAAgAHAAEAAAAEAAsAAgAHAAEAAAAEAAwAAgAHAAEAAAAEAA0AAgAHAAEAAAAEAA4AAgAHAAEAAAAEAA8AAgAHAAEAAAAEABAAAgAHAAEAAAAEABEAAgAHAAEAAAAFAAgAAgAIAAIAAAAFAAkAAgAHAAEAAAAFAAoAAgAHAAEAAAAFAAsAAgAHAAEAAAAFAAwAAgAHAAEAAAAFAA0AAgAHAAEAAAAFAA4AAgAHAAEAAAAFAA8AAgAHAAEAAAAFABAAAgAHAAEAAAAFABEAAgAHAAEAAAAGAAgAAgAJAAAAAAAGAAkAAgAHAAEAAAAGAAoAAgAHAAEAAAAGAAsAAgAHAAEAAAAGAAwAAgAHAAEAAAAGAA0AAgAHAAEAAAAGAA4AAgAHAAEAAAAGAA8AAgAHAAEAAAAGABAAAgAHAAEAAAAGABEAAgAHAAEAAAAHAAgAAgAGAAEAAAAHAAkAAgAHAAEAAAAHAAoAAgAHAAEAAAAHAAsAAgAHAAEAAAAHAAwAAgAHAAEAAAAHAA0AAgAHAAEAAAAHAA4AAgAHAAEAAAAHAA8AAgAHAAEAAAAHABAAAgAHAAEAAAAHABEAAgAHAAEAAAAIAAgAAgAIAAIAAAAIAAkAAgAHAAEAAAAIAAoAAgAHAAEAAAAIAAsAAgAHAAEAAAAIAAwAAgAHAAEAAAAIAA0AAgAHAAEAAAAIAA4AAgAHAAEAAAAIAA8AAgAHAAEAAAAIABAAAgAHAAEAAAAIABEAAgAHAAEAAAAJAAgAAgAJAAAAAAAJAAkAAgAHAAEAAAAJAAoAAgAHAAEAAAAJAAsAAgAHAAEAAAAJAAwAAgAHAAEAAAAJAA0AAgAHAAEAAAAJAA4AAgAHAAEAAAAJAA8AAgAHAAEAAAAJABAAAgAHAAEAAAAJABEAAgAHAAEAAAAKAAgAAgAGAAEAAAAKAAkAAgAHAAEAAAAKAAoAAgAHAAEAAAAKAAsAAgAHAAEAAAAKAAwAAgAHAAEAAAAKAA0AAgAHAAEAAAAKAA4AAgAHAAEAAAAKAA8AAgAHAAEAAAAKABAAAgAHAAEAAAAKABEAAgAHAAEAAAALAAgAAgAIAAIAAAALAAkAAgAHAAEAAAALAAoAAgAHAAEAAAALAAsAAgAHAAEAAAALAAwAAgAHAAEAAAALAA0AAgAHAAEAAAALAA4AAgAHAAEAAAALAA8AAgAHAAEAAAALABAAAgAHAAEAAAALABEAAgAHAAEAAAAMAAgAAgAJAAAAAAAMAAkAAgAHAAEAAAAMAAoAAgAHAAEAAAAMAAsAAgAHAAEAAAAMAAwAAgAHAAEAAAAMAA0AAgAHAAEAAAAMAA4AAgAHAAEAAAAMAA8AAgAHAAEAAAAMABAAAgAHAAEAAAAMABEAAgAHAAEAAAANAAgAAgAGAAEAAAANAAkAAgAHAAEAAAANAAoAAgAHAAEAAAANAAsAAgAHAAEAAAANAAwAAgAHAAEAAAANAA0AAgAHAAEAAAANAA4AAgAHAAEAAAANAA8AAgAHAAEAAAANABAAAgAHAAEAAAANABEAAgAHAAEAAAAOAAgAAgAIAAIAAAAOAAkAAgAHAAEAAAAOAAoAAgAHAAEAAAAOAAsAAgAHAAEAAAAOAAwAAgAHAAEAAAAOAA0AAgAHAAEAAAAOAA4AAgAHAAEAAAAOAA8AAgAHAAEAAAAOABAAAgAHAAEAAAAOABEAAgAHAAEAAAAPAAgAAgAJAAAAAAAPAAkAAgAHAAEAAAAPAAoAAgAHAAEAAAAPAAsAAgAHAAEAAAAPAAwAAgAHAAEAAAAPAA0AAgAHAAEAAAAPAA4AAgAHAAEAAAAPAA8AAgAHAAEAAAAPABAAAgAHAAEAAAAPABEAAgAHAAEAAAAQAAgAAgAPAAIAAAAQAAkAAgAMAAIAAAAQAAoAAgAHAAEAAAAQAAsAAgAHAAEAAAAQAAwAAgAHAAEAAAAQAA0AAgAHAAEAAAAQAA4AAgAHAAEAAAAQAA8AAgAHAAEAAAAQABAAAgAHAAEAAAAQABEAAgAHAAEAAAARAAoAAgAIAAIAAAARAAsAAgAHAAEAAAARAAwAAgAHAAEAAAARAA0AAgAHAAEAAAARAA4AAgAHAAEAAAARAA8AAgAHAAEAAAARABAAAgAHAAEAAAARABEAAgAHAAEAAAASAAoAAgAJAAAAAAASAAsAAgAHAAEAAAASAAwAAgAHAAEAAAASAA0AAgAHAAEAAAASAA4AAgAHAAEAAAASAA8AAgAHAAEAAAASABAAAgAHAAEAAAASABEAAgAHAAEAAAATAAoAAgAGAAEAAAATAAsAAgAHAAEAAAATAAwAAgAHAAEAAAATAA0AAgAHAAEAAAATAA4AAgAHAAEAAAATAA8AAgAHAAEAAAATABAAAgAHAAEAAAATABEAAgAHAAEAAAAUAAoAAgADAAMAAAAUAAsAAgAHAAEAAAAUAAwAAgAHAAEAAAAUAA0AAgAHAAEAAAAUAA4AAgAHAAEAAAAUAA8AAgAHAAEAAAAUABAAAgAHAAEAAAAUABEAAgAHAAEAAAAVAAsAAgAJAAAAAAAVAAwAAgAHAAEAAAAVAA0AAgAHAAEAAAAVAA4AAgAHAAEAAAAVAA8AAgAHAAEAAAAVABAAAgAHAAEAAAAVABEAAgAHAAEAAAAWAAsAAgAGAAEAAAAWAAwAAgAHAAEAAAAWAA0AAgAHAAEAAAAWAA4AAgAHAAEAAAAWAA8AAgAHAAEAAAAWABAAAgAHAAEAAAAWABEAAgAHAAEAAAAXAAsAAgAIAAIAAAAXAAwAAgAHAAEAAAAXAA0AAgAHAAEAAAAXAA4AAgAHAAEAAAAXAA8AAgAHAAEAAAAXABAAAgAHAAEAAAAXABEAAgAHAAEAAAAYAAsAAgAJAAAAAAAYAAwAAgAHAAEAAAAYAA0AAgAHAAEAAAAYAA4AAgAHAAEAAAAYAA8AAgAHAAEAAAAYABAAAgAHAAEAAAAYABEAAgAHAAEAAAAZAAsAAgAGAAEAAAAZAAwAAgAHAAEAAAAZAA0AAgAHAAEAAAAZAA4AAgAHAAEAAAAZAA8AAgAHAAEAAAAZABAAAgAHAAEAAAAZABEAAgAHAAEAAAAaAAsAAgAIAAIAAAAaAAwAAgAHAAEAAAAaAA0AAgAHAAEAAAAaAA4AAgAHAAEAAAAaAA8AAgAHAAEAAAAaABAAAgAHAAEAAAAaABEAAgAHAAEAAAAbAAsAAgAJAAAAAAAbAAwAAgAHAAEAAAAbAA0AAgAHAAEAAAAbAA4AAgAHAAEAAAAbAA8AAgAHAAEAAAAbABAAAgAHAAEAAAAbABEAAgAHAAEAAAAcAAsAAgAGAAEAAAAcAAwAAgAHAAEAAAAcAA0AAgAHAAEAAAAcAA4AAgAHAAEAAAAcAA8AAgAHAAEAAAAcABAAAgAHAAEAAAAcABEAAgAHAAEAAAAdAAsAAgAIAAIAAAAdAAwAAgAHAAEAAAAdAA0AAgAHAAEAAAAdAA4AAgAHAAEAAAAdAA8AAgAHAAEAAAAdABAAAgAHAAEAAAAdABEAAgAHAAEAAAAeAAsAAgAJAAAAAAAeAAwAAgAHAAEAAAAeAA0AAgAHAAEAAAAeAA4AAgAHAAEAAAAeAA8AAgAHAAEAAAAeABAAAgAHAAEAAAAeABEAAgAHAAEAAAAfAAsAAgAGAAEAAAAfAAwAAgAHAAEAAAAfAA0AAgAHAAEAAAAfAA4AAgAHAAEAAAAfAA8AAgAHAAEAAAAfABAAAgAHAAEAAAAfABEAAgAHAAEAAAAgAAsAAgAIAAIAAAAgAAwAAgAHAAEAAAAgAA0AAgAHAAEAAAAgAA4AAgAHAAEAAAAgAA8AAgAHAAEAAAAgABAAAgAHAAEAAAAgABEAAgAHAAEAAAAhAAoAAgAHAAMAAAAhAAsAAgAHAAEAAAAhAAwAAgAHAAEAAAAhAA0AAgAHAAEAAAAhAA4AAgAHAAEAAAAhAA8AAgAHAAEAAAAhABAAAgAHAAEAAAAhABEAAgAHAAEAAAAiAAoAAgAGAAEAAAAiAAsAAgAHAAEAAAAiAAwAAgAHAAEAAAAiAA0AAgAHAAEAAAAiAA4AAgAHAAEAAAAiAA8AAgAHAAEAAAAiABAAAgAHAAEAAAAiABEAAgAHAAEAAAAjAAoAAgAIAAIAAAAjAAsAAgAHAAEAAAAjAAwAAgAHAAEAAAAjAA0AAgAHAAEAAAAjAA4AAgAHAAEAAAAjAA8AAgAHAAEAAAAjABAAAgAHAAEAAAAjABEAAgAHAAEAAAAkAAoAAgAJAAAAAAAkAAsAAgAHAAEAAAAkAAwAAgAHAAEAAAAkAA0AAgAHAAEAAAAkAA4AAgAHAAEAAAAkAA8AAgAHAAEAAAAkABAAAgAHAAEAAAAkABEAAgAHAAEAAAAlAAoAAgAGAAEAAAAlAAsAAgAHAAEAAAAlAAwAAgAHAAEAAAAlAA0AAgAHAAEAAAAlAA4AAgAHAAEAAAAlAA8AAgAHAAEAAAAlABAAAgAHAAEAAAAlABEAAgAHAAEAAAAmAAoAAgAIAAIAAAAmAAsAAgAHAAEAAAAmAAwAAgAHAAEAAAAmAA0AAgAHAAEAAAAmAA4AAgAHAAEAAAAmAA8AAgAHAAEAAAAmABAAAgAHAAEAAAAmABEAAgAHAAEAAAAnAAoAAgAJAAAAAAAnAAsAAgAHAAEAAAAnAAwAAgAHAAEAAAAnAA0AAgAHAAEAAAAnAA4AAgAHAAEAAAAnAA8AAgAHAAEAAAAnABAAAgAHAAEAAAAnABEAAgAHAAEAAAAoAAoAAgAGAAEAAAAoAAsAAgAHAAEAAAAoAAwAAgAHAAEAAAAoAA0AAgAHAAEAAAAoAA4AAgAHAAEAAAAoAA8AAgAHAAEAAAAoABAAAgAHAAEAAAAoABEAAgAHAAEAAAApAAoAAgAIAAIAAAApAAsAAgAHAAEAAAApAAwAAgAHAAEAAAApAA0AAgAHAAEAAAApAA4AAgAHAAEAAAApAA8AAgAHAAEAAAApABAAAgAHAAEAAAApABEAAgAHAAEAAAAqAAkAAgAHAAMAAAAqAAoAAgAHAAEAAAAqAAsAAgAHAAEAAAAqAAwAAgAHAAEAAAAqAA0AAgAHAAEAAAAqAA4AAgAHAAEAAAAqAA8AAgAHAAEAAAAqABAAAgAHAAEAAAAqABEAAgAHAAEAAAArAAgAAgAAAAMAAAArAAkAAgAHAAEAAAArAAoAAgAHAAEAAAArAAsAAgAHAAEAAAArAAwAAgAHAAEAAAArAA0AAgAHAAEAAAArAA4AAgAHAAEAAAArAA8AAgAHAAEAAAArABAAAgAHAAEAAAArABEAAgAHAAEAAAAsAAgAAgAIAAIAAAAsAAkAAgAHAAEAAAAsAAoAAgAHAAEAAAAsAAsAAgAHAAEAAAAsAAwAAgAHAAEAAAAsAA0AAgAHAAEAAAAsAA4AAgAHAAEAAAAsAA8AAgAHAAEAAAAsABAAAgAHAAEAAAAsABEAAgAHAAEAAAAtAAgAAgAJAAAAAAAtAAkAAgAHAAEAAAAtAAoAAgAHAAEAAAAtAAsAAgAHAAEAAAAtAAwAAgAHAAEAAAAtAA0AAgAHAAEAAAAtAA4AAgAHAAEAAAAtAA8AAgAHAAEAAAAtABAAAgAHAAEAAAAtABEAAgAHAAEAAAAuAAgAAgAGAAEAAAAuAAkAAgAHAAEAAAAuAAoAAgAHAAEAAAAuAAsAAgAHAAEAAAAuAAwAAgAHAAEAAAAuAA0AAgAHAAEAAAAuAA4AAgAHAAEAAAAuAA8AAgAHAAEAAAAuABAAAgAHAAEAAAAuABEAAgAHAAEAAAAvAAgAAgAIAAIAAAAvAAkAAgAHAAEAAAAvAAoAAgAHAAEAAAAvAAsAAgAHAAEAAAAvAAwAAgAHAAEAAAAvAA0AAgAHAAEAAAAvAA4AAgAHAAEAAAAvAA8AAgAHAAEAAAAvABAAAgAHAAEAAAAvABEAAgAHAAEAAAAwAAgAAgAJAAAAAAAwAAkAAgAHAAEAAAAwAAoAAgAHAAEAAAAwAAsAAgAHAAEAAAAwAAwAAgAHAAEAAAAwAA0AAgAHAAEAAAAwAA4AAgAHAAEAAAAwAA8AAgAHAAEAAAAwABAAAgAHAAEAAAAwABEAAgAHAAEAAAAxAAgAAgAGAAEAAAAxAAkAAgAHAAEAAAAxAAoAAgAHAAEAAAAxAAsAAgAHAAEAAAAxAAwAAgAHAAEAAAAxAA0AAgAHAAEAAAAxAA4AAgAHAAEAAAAxAA8AAgAHAAEAAAAxABAAAgAHAAEAAAAxABEAAgAHAAEAAAAyAAgAAgAIAAIAAAAyAAkAAgAHAAEAAAAyAAoAAgAHAAEAAAAyAAsAAgAHAAEAAAAyAAwAAgAHAAEAAAAyAA0AAgAHAAEAAAAyAA4AAgAHAAEAAAAyAA8AAgAHAAEAAAAyABAAAgAHAAEAAAAyABEAAgAHAAEAAAAzAAgAAgAMAAAAAAAzAAkAAgAPAAEAAAAzAAoAAgAPAAEAAAAzAAsAAgAPAAEAAAAzAAwAAgAPAAEAAAAzAA0AAgAPAAEAAAAzAA4AAgAPAAEAAAAzAA8AAgAPAAEAAAAzABAAAgAPAAEAAAAzABEAAgAPAAEAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Piso" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAcAAgADAAIAAAABAAcAAgAEAAIAAAACAAcAAgAFAAIAAAADAAcAAgAGAAIAAAAEAAcAAgAEAAIAAAAFAAcAAgAFAAIAAAAGAAcAAgAGAAIAAAAHAAcAAgAEAAIAAAAIAAcAAgAFAAIAAAAJAAcAAgAGAAIAAAAKAAcAAgAEAAIAAAALAAcAAgAFAAIAAAAMAAcAAgAGAAIAAAANAAcAAgAEAAIAAAAOAAcAAgAFAAIAAAAPAAcAAgAGAAIAAAAQAAcAAgAHAAIAAAARAAkAAgAFAAIAAAASAAkAAgAGAAIAAAATAAkAAgAEAAIAAAAUAAkAAgAHAAIAAAAVAAoAAgAGAAIAAAAWAAoAAgAEAAIAAAAXAAoAAgAFAAIAAAAYAAoAAgAGAAIAAAAZAAoAAgAEAAIAAAAaAAoAAgAFAAIAAAAbAAoAAgAGAAIAAAAcAAoAAgAEAAIAAAAdAAoAAgAFAAIAAAAeAAoAAgAGAAIAAAAfAAoAAgAEAAIAAAAgAAoAAgAFAAIAAAAhAAkAAgADAAIAAAAiAAkAAgAEAAIAAAAjAAkAAgAFAAIAAAAkAAkAAgAGAAIAAAAlAAkAAgAEAAIAAAAmAAkAAgAFAAIAAAAnAAkAAgAGAAIAAAAoAAkAAgAEAAIAAAApAAkAAgAFAAIAAAAqAAgAAgADAAIAAAArAAcAAgADAAIAAAAsAAcAAgAFAAIAAAAtAAcAAgAGAAIAAAAuAAcAAgAEAAIAAAAvAAcAAgAFAAIAAAAwAAcAAgAGAAIAAAAxAAcAAgAEAAIAAAAyAAcAAgAFAAIAAAAzAAcAAgAHAAIAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Detalhes" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAA=")
+collision_enabled = false
+
+[node name="TileMapLayer_LimitesInvisiveis" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = false
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAD///7/AAAAAAkAAAD/////AAAAAAkAAAD//wAAAAAAAAkAAAD//wEAAAAAAAkAAAD//wIAAAAAAAkAAAD//wMAAAAAAAkAAAD//wQAAAAAAAkAAAD//wUAAAAAAAkAAAD//wYAAAAAAAkAAAD//wcAAAAAAAkAAAD//wgAAAAAAAkAAAD//wkAAAAAAAkAAAD//woAAAAAAAkAAAD//wsAAAAAAAkAAAD//wwAAAAAAAkAAAD//w0AAAAAAAkAAAD//w4AAAAAAAkAAAD//w8AAAAAAAkAAAD//xAAAAAAAAkAAAD//xEAAAAAAAkAAAD//xIAAAAAAAkAAAA0AP7/AAAAAAkAAAA0AP//AAAAAAkAAAA0AAAAAAAAAAkAAAA0AAEAAAAAAAkAAAA0AAIAAAAAAAkAAAA0AAMAAAAAAAkAAAA0AAQAAAAAAAkAAAA0AAUAAAAAAAkAAAA0AAYAAAAAAAkAAAA0AAcAAAAAAAkAAAA0AAgAAAAAAAkAAAA0AAkAAAAAAAkAAAA0AAoAAAAAAAkAAAA0AAsAAAAAAAkAAAA0AAwAAAAAAAkAAAA0AA0AAAAAAAkAAAA0AA4AAAAAAAkAAAA0AA8AAAAAAAkAAAA0ABAAAAAAAAkAAAA0ABEAAAAAAAkAAAA0ABIAAAAAAAkAAAA=")
+collision_enabled = true
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(104, 229)
+
+
+[node name="From_Left" type="Marker2D" parent="."]
+position = Vector2(104, 229)
+
+[node name="From_Right" type="Marker2D" parent="."]
+position = Vector2(1560, 229)
+
+[node name="DoorLeft" type="Node2D" parent="."]
+position = Vector2(48, 230)
+script = ExtResource("door")
+destination = "res://levels/02_dominio_do_eclipse/11_raizes.tscn"
+arrival_marker = "From_Right"
+destination_label = "Raízes da Corrupção"
+fade_direction = "left"
+required_switch = ""
+required_ability = ""
+z_index = -1
+
+[node name="DoorArt" type="Sprite2D" parent="DoorLeft"]
+position = Vector2(-48, -96)
+scale = Vector2(1, 1)
+texture = ExtResource("v74door")
+centered = false
+z_index = 0
+texture_filter = 1
+
+[node name="Prompt" type="Label" parent="DoorLeft"]
+z_index = 20
+offset_left = -95.0
+offset_top = -94.0
+offset_right = 95.0
+offset_bottom = -46.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.94, 0.88, 0.70, 1)
+
+[node name="DoorRight" type="Node2D" parent="."]
+position = Vector2(1616, 230)
+script = ExtResource("door")
+destination = "res://levels/02_dominio_do_eclipse/13_abismo.tscn"
+arrival_marker = "From_Left"
+destination_label = "Abismo da Vigília"
+fade_direction = "right"
+required_switch = ""
+required_ability = ""
+z_index = -1
+
+[node name="DoorArt" type="Sprite2D" parent="DoorRight"]
+position = Vector2(-48, -96)
+scale = Vector2(1, 1)
+texture = ExtResource("v74door")
+centered = false
+z_index = 0
+texture_filter = 1
+
+[node name="Prompt" type="Label" parent="DoorRight"]
+z_index = 20
+offset_left = -95.0
+offset_top = -94.0
+offset_right = 95.0
+offset_bottom = -46.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.94, 0.88, 0.70, 1)
+
+[node name="Upgrade0" parent="." instance=ExtResource("upgrade")]
+position = Vector2(1456, 205)
+stat_kind = "speed"
+pickup_id = "eclipse_3_speed"
+campaign_region = 3
+
+[node name="SceneMusic" type="Node" parent="."]
+script = ExtResource("music_script")
+music = ExtResource("dungeon")
+
+[node name="RoomBanner" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Title" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 440.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 65.0
+offset_right = 440.0
+offset_bottom = 87.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+horizontal_alignment = 1
+
+[node name="ArcadaNova3" type="Sprite2D" parent="."]
+position = Vector2(1380, 62)
+texture = ExtResource("arch_168")
+centered = false
+z_index = -4
+texture_filter = 1
+
+
+[node name="DetalheNovo0" type="Sprite2D" parent="."]
+position = Vector2(288, 212)
+texture = ExtResource("fern")
+centered = false
+z_index = -1
+texture_filter = 1
+
+
+[node name="DetalheNovo3" type="Sprite2D" parent="."]
+position = Vector2(624, 276)
+texture = ExtResource("fern")
+centered = false
+z_index = -1
+texture_filter = 1
+
+
+[node name="DetalheNovo7" type="Sprite2D" parent="."]
+position = Vector2(1072, 276)
+texture = ExtResource("fern")
+centered = false
+z_index = -1
+texture_filter = 1
+
+
+[node name="DetalheNovo10" type="Sprite2D" parent="."]
+position = Vector2(1408, 212)
+texture = ExtResource("fern")
+centered = false
+z_index = -1
+texture_filter = 1
+
+
+[node name="DetalheNovo11" type="Sprite2D" parent="."]
+position = Vector2(1520, 212)
+texture = ExtResource("fern")
+centered = false
+z_index = -1
+texture_filter = 1
+
+
+[node name="LimiteTeto" type="StaticBody2D" parent="."]
+position = Vector2(832, -112)
+collision_layer = 1
+collision_mask = 0
+
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteTeto"]
+shape = SubResource("Shape_LimiteTeto")
+
+
+[node name="ForestParticlesCarmesim" type="GPUParticles2D" parent="."]
+z_index = 3
+material = SubResource("CV_Motes_CanvasItemMaterial_7jd6w")
+position = Vector2(832.0, 272.0)
+amount = 129
+texture = SubResource("CV_Motes_GradientTexture2D_dsvoc")
+lifetime = 9.0
+preprocess = 7.0
+randomness = 0.83
+visibility_rect = Rect2(-932.0, -372.0, 1864, 744)
+process_material = SubResource("CV_Motes_ParticleProcessMaterial_3ql4l")
+
+[node name="DesafiosMorph06" type="Node2D" parent="."]
+
+[node name="Tunel0" type="StaticBody2D" parent="DesafiosMorph06" groups=["MorphTunnel"]]
+position = Vector2(320.0000, -96.0000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Tunel0"]
+position = Vector2(96.0000, 135.0000)
+shape = SubResource("R06Roof0")
+
+[node name="Alvenaria" type="TextureRect" parent="DesafiosMorph06/Tunel0"]
+offset_left = 0.0000
+offset_top = 0.0000
+offset_right = 192.0000
+offset_bottom = 270.0
+texture = ExtResource("r06_wall")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -8
+texture_filter = 1
+
+[node name="Cornija" type="TextureRect" parent="DesafiosMorph06/Tunel0"]
+offset_left = 0.0000
+offset_top = 257.0
+offset_right = 192.0000
+offset_bottom = 270.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -3
+texture_filter = 1
+
+
+
+[node name="CantariaEsquerda" type="TextureRect" parent="DesafiosMorph06/Tunel0"]
+offset_left = 0
+offset_top = 0.0
+offset_right = 7
+offset_bottom = 257.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="CantariaDireita" type="TextureRect" parent="DesafiosMorph06/Tunel0"]
+offset_left = 185.0
+offset_top = 0.0
+offset_right = 192.0
+offset_bottom = 257.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="Arcada0" type="Sprite2D" parent="DesafiosMorph06/Tunel0"]
+position = Vector2(15.7000, 72.2000)
+texture = ExtResource("r06_arch")
+centered = false
+scale = Vector2(1.1000, 1.1000)
+z_index = -5
+texture_filter = 1
+
+[node name="Estandarte0" type="Sprite2D" parent="DesafiosMorph06/Tunel0"]
+position = Vector2(75.0041, 148.1200)
+texture = ExtResource("r06_banner")
+centered = false
+scale = Vector2(0.4199, 0.4199)
+z_index = -4
+texture_filter = 1
+
+[node name="Pavimento0" type="TextureRect" parent="DesafiosMorph06"]
+offset_left = 320.0000
+offset_top = 225.0
+offset_right = 512.0000
+offset_bottom = 240.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = 2
+texture_filter = 1
+
+[node name="Filtro0_0" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(322.0000, 202.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro0_0"]
+shape = SubResource("R06GateShape")
+
+[node name="Filtro0_1" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(510.0000, 202.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro0_1"]
+shape = SubResource("R06GateShape")
+
+[node name="Espinho0_0" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(370.0000, 230.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_hazard")
+damage = 4.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho0_0"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho0_0"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho0_1" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(422.0000, 174.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.3
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho0_1"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho0_1"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho0_2" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(466.0000, 230.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_hazard")
+damage = 4.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho0_2"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho0_2"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Tunel1" type="StaticBody2D" parent="DesafiosMorph06" groups=["MorphTunnel"]]
+position = Vector2(704.0000, -96.0000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Tunel1"]
+position = Vector2(160.0000, 183.0000)
+shape = SubResource("R06Roof1")
+
+[node name="Alvenaria" type="TextureRect" parent="DesafiosMorph06/Tunel1"]
+offset_left = 0.0000
+offset_top = 0.0000
+offset_right = 320.0000
+offset_bottom = 366.0
+texture = ExtResource("r06_wall")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -8
+texture_filter = 1
+
+[node name="Cornija" type="TextureRect" parent="DesafiosMorph06/Tunel1"]
+offset_left = 0.0000
+offset_top = 353.0
+offset_right = 320.0000
+offset_bottom = 366.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -3
+texture_filter = 1
+
+
+
+[node name="CantariaEsquerda" type="TextureRect" parent="DesafiosMorph06/Tunel1"]
+offset_left = 0
+offset_top = 0.0
+offset_right = 7
+offset_bottom = 353.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="CantariaDireita" type="TextureRect" parent="DesafiosMorph06/Tunel1"]
+offset_left = 313.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 353.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="Arcada0" type="Sprite2D" parent="DesafiosMorph06/Tunel1"]
+position = Vector2(12.0000, 196.5068)
+texture = ExtResource("r06_arch")
+centered = false
+scale = Vector2(0.9315, 0.9315)
+z_index = -5
+texture_filter = 1
+
+[node name="Estandarte0" type="Sprite2D" parent="DesafiosMorph06/Tunel1"]
+position = Vector2(62.4702, 261.1041)
+texture = ExtResource("r06_banner")
+centered = false
+scale = Vector2(0.3506, 0.3506)
+z_index = -4
+texture_filter = 1
+
+
+[node name="Arcada1" type="Sprite2D" parent="DesafiosMorph06/Tunel1"]
+position = Vector2(172.0000, 196.5068)
+texture = ExtResource("r06_arch")
+centered = false
+scale = Vector2(0.9315, 0.9315)
+z_index = -5
+texture_filter = 1
+
+[node name="Estandarte1" type="Sprite2D" parent="DesafiosMorph06/Tunel1"]
+position = Vector2(222.4702, 261.1041)
+texture = ExtResource("r06_banner")
+centered = false
+scale = Vector2(0.3506, 0.3506)
+z_index = -4
+texture_filter = 1
+
+[node name="Pavimento1" type="TextureRect" parent="DesafiosMorph06"]
+offset_left = 704.0000
+offset_top = 321.0
+offset_right = 1024.0000
+offset_bottom = 336.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = 2
+texture_filter = 1
+
+[node name="Filtro1_0" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(706.0000, 298.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro1_0"]
+shape = SubResource("R06GateShape")
+
+[node name="Filtro1_1" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(1022.0000, 298.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro1_1"]
+shape = SubResource("R06GateShape")
+
+[node name="Espinho1_0" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(756.0000, 326.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0
+ceiling = false
+retract_distance = 16.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_0"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_0"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_1" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(756.0000, 270.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.5
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_1"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_1"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_2" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(834.0000, 326.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.33
+ceiling = false
+retract_distance = 16.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_2"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_2"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_3" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(834.0000, 270.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.83
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_3"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_3"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_4" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(912.0000, 326.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.66
+ceiling = false
+retract_distance = 16.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_4"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_4"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_5" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(912.0000, 270.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.16
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_5"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_5"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho1_6" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(974.0000, 326.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_hazard")
+damage = 4.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho1_6"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho1_6"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Tunel2" type="StaticBody2D" parent="DesafiosMorph06" groups=["MorphTunnel"]]
+position = Vector2(1088.0000, -96.0000)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Tunel2"]
+position = Vector2(112.0000, 167.0000)
+shape = SubResource("R06Roof2")
+
+[node name="Alvenaria" type="TextureRect" parent="DesafiosMorph06/Tunel2"]
+offset_left = 0.0000
+offset_top = 0.0000
+offset_right = 224.0000
+offset_bottom = 334.0
+texture = ExtResource("r06_wall")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -8
+texture_filter = 1
+
+[node name="Cornija" type="TextureRect" parent="DesafiosMorph06/Tunel2"]
+offset_left = 0.0000
+offset_top = 321.0
+offset_right = 224.0000
+offset_bottom = 334.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -3
+texture_filter = 1
+
+
+
+[node name="CantariaEsquerda" type="TextureRect" parent="DesafiosMorph06/Tunel2"]
+offset_left = 0
+offset_top = 0.0
+offset_right = 7
+offset_bottom = 321.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="CantariaDireita" type="TextureRect" parent="DesafiosMorph06/Tunel2"]
+offset_left = 217.0
+offset_top = 0.0
+offset_right = 224.0
+offset_bottom = 321.0
+texture = ExtResource("r06_vertical")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = -6
+texture_filter = 1
+
+
+[node name="Arcada0" type="Sprite2D" parent="DesafiosMorph06/Tunel2"]
+position = Vector2(31.7000, 136.2000)
+texture = ExtResource("r06_arch")
+centered = false
+scale = Vector2(1.1000, 1.1000)
+z_index = -5
+texture_filter = 1
+
+[node name="Estandarte0" type="Sprite2D" parent="DesafiosMorph06/Tunel2"]
+position = Vector2(91.0041, 212.1200)
+texture = ExtResource("r06_banner")
+centered = false
+scale = Vector2(0.4199, 0.4199)
+z_index = -4
+texture_filter = 1
+
+[node name="Pavimento2" type="TextureRect" parent="DesafiosMorph06"]
+offset_left = 1088.0000
+offset_top = 289.0
+offset_right = 1312.0000
+offset_bottom = 304.0
+texture = ExtResource("r06_trim")
+expand_mode = 1
+stretch_mode = 1
+mouse_filter = 2
+z_index = 2
+texture_filter = 1
+
+[node name="Filtro2_0" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(1090.0000, 266.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro2_0"]
+shape = SubResource("R06GateShape")
+
+[node name="Filtro2_1" type="StaticBody2D" parent="DesafiosMorph06"]
+position = Vector2(1310.0000, 266.0000)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("roll_gate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Filtro2_1"]
+shape = SubResource("R06GateShape")
+
+[node name="Espinho2_0" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(1138.0000, 238.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.15
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho2_0"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho2_0"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho2_1" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(1188.0000, 294.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_hazard")
+damage = 4.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho2_1"]
+position = Vector2(-10.0000, -15.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.2500, 1.2500)
+z_index = 3
+texture_filter = 1
+flip_v = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho2_1"]
+position = Vector2(0.0000, -6.0000)
+shape = SubResource("R06SpikeShape")
+
+[node name="Espinho2_2" type="Area2D" parent="DesafiosMorph06"]
+position = Vector2(1258.0000, 238.0000)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("r06_timed")
+damage = 4.0
+period = 2.4
+phase_offset = 0.65
+ceiling = true
+retract_distance = 40.0
+
+[node name="Art" type="Sprite2D" parent="DesafiosMorph06/Espinho2_2"]
+position = Vector2(-10.0000, 0.0000)
+texture = ExtResource("r06_spike")
+centered = false
+scale = Vector2(1.25, 3.333333)
+z_index = 3
+texture_filter = 1
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DesafiosMorph06/Espinho2_2"]
+position = Vector2(0.0000, 20.0000)
+shape = SubResource("R06SpikeShape")
+

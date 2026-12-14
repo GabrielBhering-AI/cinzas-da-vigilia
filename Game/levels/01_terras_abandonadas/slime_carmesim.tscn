@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://general/enemies/slime/slime.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/slime_carmesim.png" id="art"]
+
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/regional_slime.gd" id="ai"]
+
+[node name="SlimeCarmesim" instance=ExtResource("base")]
+script = ExtResource("ai")
+attack_range = 63.0
+target_height_tolerance = 32.0
+attack_cooldown = 1.2
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("art")

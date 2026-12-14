@@ -1,0 +1,1039 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/enemy_lab/lab_room.gd" id="room"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/embers.gd" id="embers"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="PackedScene" path="res://general/save_point/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://tests/enemy_lab/animated_enemy.tscn" id="slime"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="PackedScene" path="res://collectibles/abilities/ability_pickup.tscn" id="ability"]
+[ext_resource type="PackedScene" path="res://levels/props/plant.tscn" id="plant"]
+[ext_resource type="Script" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="AudioStream" path="res://audio/music/forest_01.ogg" id="music"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/guardian_seal.gd" id="seal"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/guardian_label.gd" id="guardlabel"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/region_spikes.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/region_breakable.tscn" id="breakable"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_lever.tscn" id="lever"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_gate.tscn" id="gate"]
+
+
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/05_santuario/bg0.png" id="v66bg0"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/05_santuario/bg1.png" id="v66bg1"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/05_santuario/bg2.png" id="v66bg2"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/arch.png" id="v66_arch"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/chapel.png" id="v66_chapel"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/column.png" id="v66_column"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/lantern.png" id="v66_lantern"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/ledge_carved.png" id="v66_ledge_carved"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/ledge_cracked.png" id="v66_ledge_cracked"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/ledge_ivy.png" id="v66_ledge_ivy"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/portal.png" id="v66_portal"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/rubble_plain.png" id="v66_rubble_plain"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/wall_fill.png" id="v66_wall_fill"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/light_radial.png" id="v66light"]
+
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v67/wall_face.png" id="v67_wall_face"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/ledge_cracked.png" id="v67_ledge_cracked"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v66/chapel.png" id="v67_chapel"]
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v67/post_lantern.png" id="v67_post_lantern"]
+
+[sub_resource type="RectangleShape2D" id="v67_ExtensionGround"]
+size = Vector2(320, 92)
+
+[sub_resource type="RectangleShape2D" id="v67_ExtensionLedge"]
+size = Vector2(98, 18)
+
+[sub_resource type="CanvasItemMaterial" id="v66_unshaded"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="solid0"]
+size = Vector2(1280.0, 92.0)
+
+[sub_resource type="RectangleShape2D" id="solid1"]
+size = Vector2(120.0, 18.0)
+
+[sub_resource type="RectangleShape2D" id="solid2"]
+size = Vector2(120.0, 18.0)
+
+[sub_resource type="RectangleShape2D" id="sealshape"]
+size = Vector2(22, 292)
+
+[sub_resource type="RectangleShape2D" id="solid3"]
+size = Vector2(24, 384)
+
+[sub_resource type="RectangleShape2D" id="solid4"]
+size = Vector2(24, 384)
+
+[sub_resource type="RectangleShape2D" id="solid5"]
+size = Vector2(1624, 24)
+
+[node name="TerrasAbandonadas" type="Node2D"]
+script = ExtResource("room")
+room_title = "Nightborne Dash"
+room_subtitle = "Laboratório de inimigos"
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 1600
+height = 384
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.86, 0.95, 1)
+
+[node name="Collision" type="Node2D" parent="."]
+
+[node name="Solid0" type="StaticBody2D" parent="Collision"]
+position = Vector2(960, 338)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid0"]
+shape = SubResource("solid0")
+
+[node name="Solid1" type="StaticBody2D" parent="Collision"]
+position = Vector2(580, 248)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid1"]
+shape = SubResource("solid1")
+
+[node name="Solid2" type="StaticBody2D" parent="Collision"]
+position = Vector2(1320, 248)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid2"]
+shape = SubResource("solid2")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(800, 292)
+
+[node name="FromBosque" type="Marker2D" parent="."]
+position = Vector2(120, 291)
+
+[node name="AshParticles" type="Node2D" parent="."]
+script = ExtResource("embers")
+room_width = 1600
+room_height = 384
+z_index = 4
+
+[node name="SceneMusic" type="Node" parent="."]
+script = ExtResource("music_script")
+music = ExtResource("music")
+
+[node name="RoomBanner" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Title" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 44.0
+offset_right = 440.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "Santuário Velado"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 64.0
+offset_right = 440.0
+offset_bottom = 83.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.05, 0.06, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 8
+text = "Provação da investida"
+horizontal_alignment = 1
+
+[node name="Solid3" type="StaticBody2D" parent="Collision"]
+position = Vector2(-12, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid3"]
+shape = SubResource("solid3")
+
+[node name="Solid4" type="StaticBody2D" parent="Collision"]
+position = Vector2(1612, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid4"]
+shape = SubResource("solid4")
+
+[node name="Solid5" type="StaticBody2D" parent="Collision"]
+position = Vector2(800, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Solid5"]
+shape = SubResource("solid5")
+
+
+
+[node name="Scenery66" type="Node2D" parent="."]
+[node name="Background66" type="Node2D" parent="."]
+z_index = -30
+
+[node name="Layer0" type="Sprite2D" parent="Background66"]
+texture = ExtResource("v66bg0")
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+material = SubResource("v66_unshaded")
+metadata/factor = 0.1
+
+[node name="Layer1" type="Sprite2D" parent="Background66"]
+texture = ExtResource("v66bg1")
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+material = SubResource("v66_unshaded")
+metadata/factor = 0.31
+
+[node name="Layer2" type="Sprite2D" parent="Background66"]
+texture = ExtResource("v66bg2")
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+material = SubResource("v66_unshaded")
+metadata/factor = 0.62
+
+[node name="Piece000" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_column")
+centered = false
+position = Vector2(374.1258, 145.0005)
+scale = Vector2(0.5265, 0.5265)
+z_index = -6
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.72, 0.86, 1)
+
+[node name="Piece001" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_lantern")
+centered = false
+position = Vector2(459.9071, 214.52)
+scale = Vector2(0.15774, 0.15774)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece002" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_chapel")
+centered = false
+position = Vector2(550.8941, 72.9988)
+scale = Vector2(0.76471, 0.76471)
+z_index = -6
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.72, 0.86, 1)
+
+[node name="Piece003" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_portal")
+centered = false
+position = Vector2(911.3474, 89.9998)
+scale = Vector2(0.71579, 0.71579)
+z_index = -6
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.72, 0.86, 1)
+
+[node name="Piece004" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_lantern")
+centered = false
+position = Vector2(1055.2963, 185.92)
+scale = Vector2(0.15774, 0.15774)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece005" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_chapel")
+centered = false
+position = Vector2(1222.0277, 58.9997)
+scale = Vector2(0.81315, 0.81315)
+z_index = -6
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.72, 0.86, 1)
+
+[node name="Piece006" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_column")
+centered = false
+position = Vector2(1452.2883, 120.9993)
+scale = Vector2(0.61131, 0.61131)
+z_index = -6
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.72, 0.86, 1)
+
+[node name="Piece007" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_lantern")
+centered = false
+position = Vector2(1552.8258, 202.04)
+scale = Vector2(0.15774, 0.15774)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece008" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_arch")
+centered = false
+position = Vector2(319.5, 290)
+scale = Vector2(0.3818, 0.3818)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.79, 1)
+
+[node name="Piece009" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_carved")
+centered = false
+position = Vector2(319.5, 289.0196)
+scale = Vector2(0.37255, 0.37255)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece010" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(426.0667, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece011" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(426.0667, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece012" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(426.1667, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece013" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(532.7333, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece014" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(532.7333, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece015" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(532.8333, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece016" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(639.4, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece017" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(639.4, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece018" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_ivy")
+centered = false
+position = Vector2(639.5, 279.0057)
+scale = Vector2(0.37126, 0.37126)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece019" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_arch")
+centered = false
+position = Vector2(746.1667, 290)
+scale = Vector2(0.3818, 0.3818)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.79, 1)
+
+[node name="Piece020" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_carved")
+centered = false
+position = Vector2(746.1667, 289.0196)
+scale = Vector2(0.37255, 0.37255)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece021" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_arch")
+centered = false
+position = Vector2(852.8333, 290)
+scale = Vector2(0.3818, 0.3818)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.62, 0.66, 0.79, 1)
+
+[node name="Piece022" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(852.8333, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece023" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(959.4, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece024" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(959.4, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece025" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(959.5, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece026" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1066.0667, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece027" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1066.0667, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece028" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_ivy")
+centered = false
+position = Vector2(1066.1667, 279.0057)
+scale = Vector2(0.37126, 0.37126)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece029" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1172.7333, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece030" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1172.7333, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece031" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_carved")
+centered = false
+position = Vector2(1172.8333, 289.0196)
+scale = Vector2(0.37255, 0.37255)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece032" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_arch")
+centered = false
+position = Vector2(1279.5, 290)
+scale = Vector2(0.3818, 0.3818)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.62, 0.66, 0.79, 1)
+
+[node name="Piece033" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(1279.5, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece034" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_arch")
+centered = false
+position = Vector2(1386.1667, 290)
+scale = Vector2(0.3818, 0.3818)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.79, 1)
+
+[node name="Piece035" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(1386.1667, 285.9977)
+scale = Vector2(0.37515, 0.37515)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece036" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1492.7333, 297)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece037" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1492.7333, 363.17)
+scale = Vector2(0.41809, 0.41809)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.68, 0.71, 0.83, 1)
+
+[node name="Piece038" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_ivy")
+centered = false
+position = Vector2(1492.8333, 279.0057)
+scale = Vector2(0.37126, 0.37126)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece040" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(520, 232.3101)
+scale = Vector2(0.41812, 0.41812)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece042" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_ledge_cracked")
+centered = false
+position = Vector2(1260, 232.3101)
+scale = Vector2(0.41812, 0.41812)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Piece043" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(395.4709, 265)
+scale = Vector2(0.13107, 0.13107)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece044" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(589.1505, 277)
+scale = Vector2(0.07282, 0.07282)
+z_index = -2
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece045" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(766.9175, 267)
+scale = Vector2(0.12136, 0.12136)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece046" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(1135.4709, 265)
+scale = Vector2(0.13107, 0.13107)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece047" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(1319.0243, 263)
+scale = Vector2(0.14078, 0.14078)
+z_index = -2
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece048" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_rubble_plain")
+centered = false
+position = Vector2(1509.0874, 270)
+scale = Vector2(0.1068, 0.1068)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.85, 0.86, 0.94, 1)
+
+[node name="Piece049" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_portal")
+centered = false
+position = Vector2(28.3947, 207)
+scale = Vector2(0.29825, 0.29825)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.98, 0.98, 1, 1)
+
+[node name="Piece050" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_column")
+centered = false
+position = Vector2(1326.7986, 211)
+scale = Vector2(0.28622, 0.28622)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.93, 0.94, 1, 1)
+
+[node name="Piece051" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v66_lantern")
+centered = false
+position = Vector2(1370.7707, 249.88)
+scale = Vector2(0.15774, 0.15774)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="Lighting66" type="Node2D" parent="."]
+
+[node name="Lamp0" type="PointLight2D" parent="Lighting66"]
+position = Vector2(479.2521, 247.0866)
+texture = ExtResource("v66light")
+texture_scale = 0.53
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.58
+metadata/base_energy = 0.58
+
+[node name="Lamp1" type="PointLight2D" parent="Lighting66"]
+position = Vector2(665.6, 241.17)
+texture = ExtResource("v66light")
+texture_scale = 0.58
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.45
+metadata/base_energy = 0.45
+
+[node name="Lamp2" type="PointLight2D" parent="Lighting66"]
+position = Vector2(1074.6413, 218.4866)
+texture = ExtResource("v66light")
+texture_scale = 0.53
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.58
+metadata/base_energy = 0.58
+
+[node name="Lamp3" type="PointLight2D" parent="Lighting66"]
+position = Vector2(956.12, 222.64)
+texture = ExtResource("v66light")
+texture_scale = 0.45
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.38
+metadata/base_energy = 0.38
+
+[node name="Lamp4" type="PointLight2D" parent="Lighting66"]
+position = Vector2(1066.28, 222.64)
+texture = ExtResource("v66light")
+texture_scale = 0.45
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.38
+metadata/base_energy = 0.38
+
+[node name="Lamp5" type="PointLight2D" parent="Lighting66"]
+position = Vector2(1344, 237.95)
+texture = ExtResource("v66light")
+texture_scale = 0.58
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.45
+metadata/base_energy = 0.45
+
+[node name="Lamp6" type="PointLight2D" parent="Lighting66"]
+position = Vector2(1572.1708, 234.6066)
+texture = ExtResource("v66light")
+texture_scale = 0.53
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.58
+metadata/base_energy = 0.58
+
+[node name="Lamp7" type="PointLight2D" parent="Lighting66"]
+position = Vector2(44.2047, 260.55)
+texture = ExtResource("v66light")
+texture_scale = 0.42
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.38
+metadata/base_energy = 0.38
+
+[node name="Lamp8" type="PointLight2D" parent="Lighting66"]
+position = Vector2(95.7953, 260.55)
+texture = ExtResource("v66light")
+texture_scale = 0.42
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.38
+metadata/base_energy = 0.38
+
+[node name="Lamp9" type="PointLight2D" parent="Lighting66"]
+position = Vector2(1390.1157, 282.4466)
+texture = ExtResource("v66light")
+texture_scale = 0.53
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.58
+metadata/base_energy = 0.58
+
+
+[node name="ExtensionGround" type="StaticBody2D" parent="Collision"]
+position = Vector2(160, 338)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/ExtensionGround"]
+shape = SubResource("v67_ExtensionGround")
+
+[node name="ExtensionLedge" type="StaticBody2D" parent="Collision"]
+position = Vector2(169, 252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/ExtensionLedge"]
+shape = SubResource("v67_ExtensionLedge")
+
+[node name="ExtensionEnemy0" parent="." instance=ExtResource("slime")]
+position = Vector2(246, 291)
+kind = "sentinel"
+max_health = 4.7
+attack_damage = 1.8
+patrol_speed = 26
+chase_speed = 53
+
+
+[node name="NewPiece000" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(563.3, 242)
+scale = Vector2(0.1667, 0.1667)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece001" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(563.3, 266.6667)
+scale = Vector2(0.1667, 0.1667)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece002" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1303.3, 242)
+scale = Vector2(0.1667, 0.1667)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece003" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(1303.3, 266.6667)
+scale = Vector2(0.1667, 0.1667)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece004" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(-0.5, 296)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece005" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(-0.5, 345.2326)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece006" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_ledge_cracked")
+centered = false
+position = Vector2(-0.5, 287.4843)
+scale = Vector2(0.2822, 0.2822)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 0.98, 0.99, 1)
+
+[node name="NewPiece007" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(79.5, 296)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece008" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(79.5, 345.2326)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece009" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_ledge_cracked")
+centered = false
+position = Vector2(79.5, 287.4843)
+scale = Vector2(0.2822, 0.2822)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 0.98, 0.99, 1)
+
+[node name="NewPiece010" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(159.5, 296)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece011" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(159.5, 345.2326)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece012" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_ledge_cracked")
+centered = false
+position = Vector2(159.5, 287.4843)
+scale = Vector2(0.2822, 0.2822)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 0.98, 0.99, 1)
+
+[node name="NewPiece013" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(239.5, 296)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece014" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(239.5, 345.2326)
+scale = Vector2(0.314, 0.314)
+z_index = -4
+texture_filter = 2
+flip_h = true
+self_modulate = Color(0.81, 0.84, 0.95, 1)
+
+[node name="NewPiece015" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_ledge_cracked")
+centered = false
+position = Vector2(239.5, 287.4843)
+scale = Vector2(0.2822, 0.2822)
+z_index = -1
+texture_filter = 2
+flip_h = true
+self_modulate = Color(1, 0.98, 0.99, 1)
+
+[node name="NewPiece016" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_chapel")
+centered = false
+position = Vector2(131.955, 134)
+scale = Vector2(0.5536, 0.5536)
+z_index = -6
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.70, 0.74, 0.88, 1)
+
+[node name="NewPiece017" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_post_lantern")
+centered = false
+position = Vector2(245.9211, 214)
+scale = Vector2(0.3421, 0.3421)
+z_index = -2
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 1, 1, 1)
+
+[node name="NewPiece018" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_ledge_cracked")
+centered = false
+position = Vector2(120, 237.5366)
+scale = Vector2(0.3415, 0.3415)
+z_index = -1
+texture_filter = 2
+flip_h = false
+self_modulate = Color(1, 0.98, 0.99, 1)
+
+[node name="NewPiece019" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(154.3, 246)
+scale = Vector2(0.1443, 0.1443)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece020" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(154.3, 267.0946)
+scale = Vector2(0.1443, 0.1443)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="NewPiece021" type="Sprite2D" parent="Scenery66"]
+texture = ExtResource("v67_wall_face")
+centered = false
+position = Vector2(154.3, 288.1891)
+scale = Vector2(0.1443, 0.1443)
+z_index = -5
+texture_filter = 2
+flip_h = false
+self_modulate = Color(0.62, 0.66, 0.83, 1)
+
+[node name="ExtensionLamp123" type="PointLight2D" parent="Lighting66"]
+position = Vector2(290.120, 247.539)
+texture = ExtResource("v66light")
+texture_scale = 0.45
+color = Color(1, 0.53, 0.28, 1)
+energy = 0.58
+metadata/base_energy = 0.58
+[node name="LabEnemy0" parent="." instance=ExtResource("slime")]
+position = Vector2(990, 291)
+kind = "nightborne"
+max_health = 15
+attack_damage = 2
+patrol_speed = 30
+chase_speed = 83
+

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_spikes.gd" id="s"]
+[sub_resource type="RectangleShape2D" id="r"]
+size = Vector2(28, 15)
+[node name="GothicSpikes" type="Area2D"]
+script = ExtResource("s")
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("r")

@@ -1,0 +1,174 @@
+{
+  "audio": {
+    "loops": [
+      {
+        "source": "stage1.wav",
+        "loop_begin_samples": 645040,
+        "loop_begin": 14.626757369614513,
+        "loop_end_samples": 2337280,
+        "duration": 52.99954648526077,
+        "gain_db": -1.322184219956398,
+        "rms_db": -17.80950927734375,
+        "peak_db": -1.4999998807907104,
+        "seam_step": 0.005818262696266174,
+        "p999_step": 0.05616465210914612,
+        "period_est": 0.5986394557823127,
+        "score": 0.014590220525860786,
+        "bars_error": 0.02499999999999858
+      },
+      {
+        "source": "stage2.wav",
+        "loop_begin_samples": 583440,
+        "loop_begin": 13.229931972789116,
+        "loop_end_samples": 2573120,
+        "duration": 58.34739229024943,
+        "gain_db": -1.4997349236509763,
+        "rms_db": -17.847658157348633,
+        "peak_db": -1.4999998807907104,
+        "seam_step": 0.001694757491350174,
+        "p999_step": 0.08730562776327133,
+        "period_est": 0.5387755102040814,
+        "score": 0.016307678073644638,
+        "bars_error": 0.06481481481481666
+      },
+      {
+        "source": "stage3.wav",
+        "loop_begin_samples": 546480,
+        "loop_begin": 12.391836734693877,
+        "loop_end_samples": 2370720,
+        "duration": 53.7578231292517,
+        "gain_db": -1.5,
+        "rms_db": -17.626893997192383,
+        "peak_db": -1.4999998807907104,
+        "seam_step": 0.0042367614805698395,
+        "p999_step": 0.06683811545372009,
+        "period_est": 0.5188208616780043,
+        "score": 0.009330585598945618,
+        "bars_error": 0.0673076923076934
+      }
+    ],
+    "ritual": {
+      "source": "apocalyptic ... (3).wav",
+      "start": 4,
+      "duration": 9.8
+    },
+    "combat": {
+      "source": "Version D",
+      "offset": 6.8645124716553285,
+      "red_source_time": 46.41451247165533,
+      "red_relative": 39.55,
+      "duration": 42.1
+    },
+    "ending": {
+      "duration": 45.0,
+      "peak": -1.4999998807907104
+    },
+    "blasts": [
+      {
+        "name": "lich_ritual_first_blast.wav",
+        "rms_before": -18.019609451293945,
+        "peak_before": -4.499847412109375,
+        "rms_after": -13.751192644617545,
+        "peak_after": -3.217809989451012,
+        "duration": 2.25
+      },
+      {
+        "name": "lich_ritual_blast.wav",
+        "rms_before": -18.490753173828125,
+        "peak_before": -2.999988079071045,
+        "rms_after": -13.870932672482637,
+        "peak_after": -2.8018819451887578,
+        "duration": 2.7
+      }
+    ]
+  },
+  "simulacoes_offline": [
+    {
+      "case": "ritual music bus -27.46 dB",
+      "music_peak": -11.632696151733398,
+      "fx_peak": -2.175759792327881,
+      "mix_peak": -0.8613064885139465,
+      "samples_clipped": 0,
+      "white_peak": -2.5903921127319336,
+      "red_peak": -2.091057538986206
+    },
+    {
+      "case": "ritual music bus -12.00 dB",
+      "music_peak": -8.672268867492676,
+      "fx_peak": -2.175759792327881,
+      "mix_peak": -0.3355642557144165,
+      "samples_clipped": 0,
+      "white_peak": -2.0006110668182373,
+      "red_peak": -1.8219983577728271
+    },
+    {
+      "case": "ritual music bus 0.00 dB",
+      "music_peak": -8.672268867492676,
+      "fx_peak": -2.175759792327881,
+      "mix_peak": -0.3355642557144165,
+      "samples_clipped": 0,
+      "white_peak": -2.0006110668182373,
+      "red_peak": -1.8219983577728271
+    },
+    {
+      "case": "phase rapido, music bus -27.46",
+      "mix_peak": -0.8719549179077148,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 0
+    },
+    {
+      "case": "phase rapido, music bus 0.00",
+      "mix_peak": -0.8503530025482178,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 0
+    },
+    {
+      "case": "phase normal, music bus -27.46",
+      "mix_peak": -0.8719549179077148,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 0
+    },
+    {
+      "case": "phase normal, music bus 0.00",
+      "mix_peak": -0.8503530025482178,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 0
+    },
+    {
+      "case": "phase longo, music bus -27.46",
+      "mix_peak": -0.8719549179077148,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 6
+    },
+    {
+      "case": "phase longo, music bus 0.00",
+      "mix_peak": -0.8503530025482178,
+      "samples_clipped": 0,
+      "false_victory_tail_peak": -200.0,
+      "loops": 6
+    },
+    {
+      "case": "loop stage1",
+      "seam_step": 0.005828857421875,
+      "p999_step": 0.056182861328125,
+      "repeats_120s": 2
+    },
+    {
+      "case": "loop stage2",
+      "seam_step": 0.001708984375,
+      "p999_step": 0.087310791015625,
+      "repeats_120s": 2
+    },
+    {
+      "case": "loop stage3",
+      "seam_step": 0.004241943359375,
+      "p999_step": 0.06683349609375,
+      "repeats_120s": 2
+    }
+  ]
+}

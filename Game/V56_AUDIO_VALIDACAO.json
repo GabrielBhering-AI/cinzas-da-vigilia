@@ -1,0 +1,175 @@
+{
+  "false_victory_seconds": 5.5,
+  "intentional_silence_seconds": 4.15,
+  "voice": {
+    "original_rms_dbfs": -19.07952395239075,
+    "processed_rms_dbfs": -12.696200972942908,
+    "original_peak_dbfs": -2.0085295795586617,
+    "processed_peak_dbfs": -3.8770300898874814,
+    "playback_gain_old_db": -3,
+    "playback_gain_new_db": -1,
+    "duration_seconds": 2.1
+  },
+  "eclipse": {
+    "unchanged_samples_before_4_7s": true,
+    "old_seconds": 7.8,
+    "new_seconds": 9.8,
+    "old_rms_dbfs": -12.914633589538788,
+    "new_peak_dbfs": -0.9648306916848325,
+    "overlap_seconds": 4.6
+  },
+  "mixes": [
+    {
+      "version": "V55",
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -11.474677096810195,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -25.65004685211631,
+      "incoming_rms_1_to_2s_after_elegy": -37.69283550257437
+    },
+    {
+      "version": "V56",
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -11.123633448343373,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -30.91749964890145,
+      "incoming_rms_1_to_2s_after_elegy": -38.694784571452644
+    },
+    {
+      "version": "V55",
+      "music_bus_db": -15,
+      "peak_dbfs": -8.6036880176655,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -22.689618852116308,
+      "incoming_rms_1_to_2s_after_elegy": -36.23240750257437
+    },
+    {
+      "version": "V56",
+      "music_bus_db": -15,
+      "peak_dbfs": -8.235691181717346,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -27.957071648901447,
+      "incoming_rms_1_to_2s_after_elegy": -37.23435657145265
+    },
+    {
+      "version": "V55",
+      "music_bus_db": 0,
+      "peak_dbfs": -8.6036880176655,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -22.689618852116308,
+      "incoming_rms_1_to_2s_after_elegy": -36.23240750257437
+    },
+    {
+      "version": "V56",
+      "music_bus_db": 0,
+      "peak_dbfs": -8.235691181717346,
+      "clipped_samples": 0,
+      "outgoing_rms_1_to_2s_after_elegy": -27.957071648901447,
+      "incoming_rms_1_to_2s_after_elegy": -37.23435657145265
+    }
+  ],
+  "voice_mix_tests": [
+    {
+      "phase2_offset": 0,
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -2.1814618422329417,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 0,
+      "music_bus_db": -15,
+      "peak_dbfs": -2.0169974207938326,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 0,
+      "music_bus_db": 0,
+      "peak_dbfs": -2.0169974207938326,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 9,
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -2.1589506842407884,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 9,
+      "music_bus_db": -15,
+      "peak_dbfs": -1.981363159978561,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 9,
+      "music_bus_db": 0,
+      "peak_dbfs": -1.981363159978561,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 20,
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -2.440211274381482,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 20,
+      "music_bus_db": -15,
+      "peak_dbfs": -2.238392211429376,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 20,
+      "music_bus_db": 0,
+      "peak_dbfs": -2.238392211429376,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 32,
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -1.833993794285649,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 32,
+      "music_bus_db": -15,
+      "peak_dbfs": -1.4357142331235768,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 32,
+      "music_bus_db": 0,
+      "peak_dbfs": -1.4357142331235768,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 42,
+      "music_bus_db": -27.460428,
+      "peak_dbfs": -2.4129234264455492,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 42,
+      "music_bus_db": -15,
+      "peak_dbfs": -2.3865788887397645,
+      "clipped_samples": 0
+    },
+    {
+      "phase2_offset": 42,
+      "music_bus_db": 0,
+      "peak_dbfs": -2.3865788887397645,
+      "clipped_samples": 0
+    }
+  ],
+  "end_sfx_mix": [
+    {
+      "version": "V55",
+      "peak_dbfs": -2.0854639018894874,
+      "clipped_samples": 0
+    },
+    {
+      "version": "V56",
+      "peak_dbfs": -2.0854639018894874,
+      "clipped_samples": 0
+    }
+  ]
+}

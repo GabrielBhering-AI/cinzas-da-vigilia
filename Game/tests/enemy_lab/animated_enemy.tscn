@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://general/enemies/slime/slime.tscn" id="base"]
+[ext_resource type="Script" path="res://tests/enemy_lab/animated_enemy.gd" id="ai"]
+
+[node name="AnimatedEnemy" instance=ExtResource("base")]
+script = ExtResource("ai")

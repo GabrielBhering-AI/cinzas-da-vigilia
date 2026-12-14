@@ -1,0 +1,121 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/progression/progression_lab.gd" id="1"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="3"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="4"]
+[ext_resource type="PackedScene" path="res://levels/props/test_dummy/test_dummy.tscn" id="5"]
+[ext_resource type="Script" path="res://tests/progression/essence_dummy.gd" id="6"]
+[sub_resource type="RectangleShape2D" id="floor"]
+size = Vector2(1720, 40)
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(20, 300)
+
+[node name="ProgressionLab" type="Node2D"]
+script = ExtResource("1")
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("4")
+width = 1720
+height = 320
+[node name="Backdrop" type="Polygon2D" parent="."]
+color = Color(0.075, 0.06, 0.08, 1)
+polygon = PackedVector2Array(0,0,1720,0,1720,320,0,320)
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(860, 280)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("floor")
+[node name="Visual" type="Polygon2D" parent="Floor"]
+color = Color(0.27, 0.19, 0.2, 1)
+polygon = PackedVector2Array(-860,-20,860,-20,860,20,-860,20)
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-10, 150)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("wall")
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(1730, 150)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("wall")
+[node name="PlayerSpawn" parent="." instance=ExtResource("2")]
+position = Vector2(60, 260)
+[node name="Info" type="CanvasLayer" parent="."]
+layer = 15
+[node name="Stats" type="Label" parent="Info"]
+offset_left = 275.0
+offset_top = 8.0
+offset_right = 475.0
+theme_override_colors/font_color = Color(0.94,0.87,0.75,1)
+theme_override_font_sizes/font_size = 9
+mouse_filter = 2
+
+[node name="Upgrade01" parent="." instance=ExtResource("3")]
+position = Vector2(160, 233)
+stat_kind = "health"
+pickup_id = "lab_01"
+
+[node name="Upgrade02" parent="." instance=ExtResource("3")]
+position = Vector2(265, 233)
+stat_kind = "damage"
+pickup_id = "lab_02"
+
+[node name="Upgrade03" parent="." instance=ExtResource("3")]
+position = Vector2(370, 233)
+stat_kind = "speed"
+pickup_id = "lab_03"
+
+[node name="Upgrade04" parent="." instance=ExtResource("3")]
+position = Vector2(475, 233)
+stat_kind = "healing"
+pickup_id = "lab_04"
+
+[node name="Upgrade05" parent="." instance=ExtResource("3")]
+position = Vector2(580, 233)
+stat_kind = "flasks"
+pickup_id = "lab_05"
+
+[node name="Upgrade06" parent="." instance=ExtResource("3")]
+position = Vector2(685, 233)
+stat_kind = "health"
+pickup_id = "lab_06"
+
+[node name="Upgrade07" parent="." instance=ExtResource("3")]
+position = Vector2(790, 233)
+stat_kind = "damage"
+pickup_id = "lab_07"
+
+[node name="Upgrade08" parent="." instance=ExtResource("3")]
+position = Vector2(895, 233)
+stat_kind = "speed"
+pickup_id = "lab_08"
+
+[node name="Upgrade09" parent="." instance=ExtResource("3")]
+position = Vector2(1000, 233)
+stat_kind = "healing"
+pickup_id = "lab_09"
+
+[node name="Upgrade10" parent="." instance=ExtResource("3")]
+position = Vector2(1105, 233)
+stat_kind = "flasks"
+pickup_id = "lab_10"
+
+[node name="Upgrade11" parent="." instance=ExtResource("3")]
+position = Vector2(1210, 233)
+stat_kind = "health"
+pickup_id = "lab_11"
+
+[node name="Upgrade12" parent="." instance=ExtResource("3")]
+position = Vector2(1315, 233)
+stat_kind = "damage"
+pickup_id = "lab_12"
+
+[node name="Upgrade13" parent="." instance=ExtResource("3")]
+position = Vector2(1420, 233)
+stat_kind = "speed"
+pickup_id = "lab_13"
+
+[node name="Upgrade14" parent="." instance=ExtResource("3")]
+position = Vector2(1525, 233)
+stat_kind = "healing"
+pickup_id = "lab_14"
+
+[node name="EssenceDummy" parent="." instance=ExtResource("5")]
+position = Vector2(1630, 260)
+script = ExtResource("6")
