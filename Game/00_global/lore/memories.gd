@@ -101,16 +101,46 @@ func found_count() -> int:
 		if found(id): total += 1
 	return total
 
-const ENDING = [
-	"Ao perder a chama, Nethram, aquele que desafiou a morte, finalmente encontrou seu fim.",
-	"O corpo do rei se desfez em cinzas. Com ele, desfez-se a maldição que prendia o reino havia séculos.",
-	"Nas profundezas, o rumor das armaduras cessou. Os mortos podiam, enfim, repousar.",
-	"O último cavaleiro jamais recuperou seu nome.",
-	"Mas, no silêncio do salão, recordou as palavras que pronunciara de joelhos.",
-	"“Juro proteger todos aqueles que vivem sob a luz da chama.”",
-	"Entre as cinzas de Nethram, a chama ainda ardia. Em sua luz, o cavaleiro reconheceu o lugar onde seus irmãos haviam caído.",
-	"Por toda a vida, eles haviam guardado a chama. Agora era a vez de a chama velar por eles."
+const ENDINGS = [
+  [
+    "Ao perder a chama, Nethram, aquele que desafiou a morte, finalmente encontrou seu fim.",
+    "O corpo do rei se desfez em cinzas. Com ele, desfez-se a maldição que prendia o reino havia séculos.",
+    "Nas profundezas, o rumor das armaduras cessou. Os mortos podiam, enfim, repousar.",
+    "O último cavaleiro jamais recuperou seu nome, tampouco as lembranças de quem um dia fora.",
+    "Não compreendia por que aquela chama lhe parecia tão familiar.",
+    "Ainda assim, algo dentro dele o impedia de abandoná-la.",
+    "Entre as cinzas de Nethram, a chama ainda ardia.",
+    "E, mesmo sem recordar aqueles que um dia a protegeram, o cavaleiro decidiu honrar seu sacrifício."
+  ],
+  [
+    "Ao perder a chama, Nethram, aquele que desafiou a morte, finalmente encontrou seu fim.",
+    "O corpo do rei se desfez em cinzas. Com ele, desfez-se a maldição que prendia o reino havia séculos.",
+    "Nas profundezas, o rumor das armaduras cessou. Os mortos podiam, enfim, repousar.",
+    "O último cavaleiro jamais recuperou seu nome.",
+    "Ao longo de sua jornada, reencontrou fragmentos de uma vida que julgava perdida.",
+    "Algumas lembranças retornaram. Outras permaneceram sepultadas entre as cinzas.",
+    "Entre as cinzas de Nethram, a chama ainda ardia. Sua luz despertava ecos de tempos esquecidos.",
+    "Embora seu passado permanecesse incompleto, o cavaleiro decidiu honrar aqueles que um dia haviam guardado a chama."
+  ],
+  [
+    "Ao perder a chama, Nethram, aquele que desafiou a morte, finalmente encontrou seu fim.",
+    "O corpo do rei se desfez em cinzas. Com ele, desfez-se a maldição que prendia o reino havia séculos.",
+    "Nas profundezas, o rumor das armaduras cessou. Os mortos podiam, enfim, repousar.",
+    "O último cavaleiro jamais recuperou seu nome.",
+    "Mas, no silêncio do salão, recordou seus irmãos, sua queda e as palavras que pronunciara de joelhos.",
+    "Juro proteger todos aqueles que vivem sob a luz da chama.",
+    "Entre as cinzas de Nethram, a chama ainda ardia. Em sua luz, o cavaleiro reconheceu o lugar onde seus irmãos haviam caído.",
+    "Por toda a vida, eles haviam guardado a chama. Agora era a vez de a chama velar por eles."
+  ]
 ]
+func variant_id() -> int:
+	var count := remembrance_count()
+	return 2 if count==6 else int(count>0)
+
+func page_length() -> float:
+	if not ending_active: return 5.5
+	return clampf(1.65+str(narration[page]).length()*0.054,5.5,8.5)
+
 var ending_active := false
 var ash_time := 0.0
 var heat := 0.0
@@ -120,7 +150,7 @@ func play_intro(ending: bool = false) -> void:
 	ending_active = ending
 	ash_time = 0.0
 	heat = 0.0
-	narration = ENDING if ending else INTRO
+	narration = ENDINGS[variant_id()] if ending else INTRO
 	clear_remembrance()
 	clear_discovery()
 	mode = "intro_in" if ending else "intro"
@@ -193,7 +223,7 @@ func _process(delta: float) -> void:
 	_update_remembrance(delta)
 	if ending_active and mode.begins_with("intro"):
 		ash_time += delta
-		var target_heat := clampf((float(page)-4.0+elapsed/5.5)/3.75,0,1)
+		var target_heat := clampf((float(page)-4.0+minf(1,elapsed/page_length()))/3.75,0,1)
 		heat = move_toward(heat,target_heat,delta*0.36)
 		panel.queue_redraw()
 	if mode == "" and toast_time > 0.0:
@@ -213,7 +243,7 @@ func _process(delta: float) -> void:
 		else:
 			skip_hint_time = maxf(0.0, skip_hint_time - delta)
 			skip_progress = 0.0
-		if elapsed >= 5.5 and not closing:
+		if elapsed >= page_length() and not closing:
 			advance_intro()
 		panel.queue_redraw()
 	elif mode != "":

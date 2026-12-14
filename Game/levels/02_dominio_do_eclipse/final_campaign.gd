@@ -1,5 +1,17 @@
 extends "res://general/bosses/final_boss/final_boss_controller.gd"
 func _ready() -> void:
+	if SaveManager.persistent_data.get("guardian:ultima_vigilia",false):
+		crawller.process_mode = Node.PROCESS_MODE_DISABLED
+		crawller.hide()
+		crawller.queue_free()
+		set_process(false)
+		SceneManager.new_scene_ready.connect(_arrive)
+		call_deferred("restore_arena_camera")
+		var echo := Node2D.new()
+		echo.set_script(preload("res://levels/return_to_dawn.gd"))
+		echo.position = Vector2(320,304)
+		add_child(echo)
+		return
 	super._ready()
 	SceneManager.new_scene_ready.connect(_arrive)
 	final_boss_defeated.connect(_record_victory)
@@ -23,3 +35,9 @@ func _record_victory() -> void:
 	if not saved: SaveManager.record_victory()
 	await Memories.play_intro(true)
 	await SceneManager.transition_scene("res://levels/epilogue.tscn","",Vector2.ZERO,"up")
+
+func _physics_process(_delta:float) -> void:
+	if is_processing() or SceneManager.is_transitioning or SaveManager.is_loading or Memories.mode!="": return
+	var hero := get_tree().get_first_node_in_group("Player") as Player
+	if is_instance_valid(hero) and hero.global_position.x<48:
+		SceneManager.transition_scene(SaveManager.LAST_ALTAR,"From_Throne",Vector2.ZERO,"left")

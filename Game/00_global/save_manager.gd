@@ -1,6 +1,6 @@
 extends Node
 
-const SLOTS: Array[String] = ["save_01", "save_02", "save_03"]
+const SLOTS: Array[String] = ["save_01", "save_02", "save_03","save_04"]
 const DEFAULT_LEVEL: String = "res://levels/00_tutorial/00_limiar.tscn"
 const LEGACY_REGION_ENTRY: String = "res://levels/01_terras_abandonadas/01_vila.tscn"
 
@@ -17,7 +17,7 @@ var since_write := 0.0
 
 func _process(delta: float) -> void:
 	if is_loading or SceneManager.is_transitioning or get_tree().paused or Memories.mode != "": return
-	if save_data.is_empty() or persistent_data.get("guardian:ultima_vigilia",false): return
+	if save_data.is_empty(): return
 	if not WorldMap.rooms.has(SceneManager.get_current_scene_path()): return
 	var hero := get_tree().get_first_node_in_group("Player") as Player
 	if hero == null or hero.hp <= 0 or hero.progression_test_mode: return
@@ -41,6 +41,13 @@ const LAST_ALTAR := "res://levels/02_dominio_do_eclipse/16_limiar.tscn"
 
 func select_slot(index: int) -> void:
 	if is_loading or SceneManager.is_transitioning: return
+	save_data = {}
+	persistent_data = {}
+	discovered_areas = []
+	journey_seconds = 0
+	partial_time = false
+	since_write = 0
+	WorldMap.known.clear()
 	current_slot = posmod(index, SLOTS.size())
 	has_active_checkpoint = false
 
@@ -95,6 +102,7 @@ func start_new_game(scene_path: String, retained: Dictionary = {}) -> bool:
 		scene_path, "", Vector2.ZERO, "up", Callable(self, "setup_player")
 	)
 	is_loading = false
+	if success: has_active_checkpoint = write_save_data()
 	return success
 
 
@@ -187,6 +195,8 @@ func write_save_data() -> bool:
 	save_data["partial_time"] = partial_time
 	var path := get_file_name()
 	var temp := path + ".tmp"
+	if _read_file(path).is_empty() and _read_file(path+".bak").is_empty() and not _read_file(temp).is_empty():
+		if DirAccess.rename_absolute(temp,path+".bak")!=OK:return false
 	var backup := path + ".bak"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null: return false
@@ -204,9 +214,7 @@ func write_save_data() -> bool:
 	return DirAccess.rename_absolute(temp,path) == OK
 
 func read_save_data() -> Dictionary:
-	var data := _read_file(get_file_name())
-	if data.is_empty(): data = _read_file(get_file_name() + ".bak")
-	return data
+	return inspect_slot(current_slot).data
 
 func _read_file(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path): return {}
@@ -218,6 +226,14 @@ func _read_file(path: String) -> Dictionary:
 	if err != OK or not (parser.data is Dictionary): return {}
 	var data: Dictionary = parser.data
 	if not (data.get("persistent_data",{}) is Dictionary) or not (data.get("discovered_areas",[]) is Array): return {}
+	if not data.get("upgrade_levels",{}) is Dictionary: return {}
+	for key in ["x","y","max_hp","hp","heal_charges","max_heal_charges","essence_hits","map_version","journey_seconds"]:
+		var value = data.get(key,0)
+		if typeof(value) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(value): return {}
+	for level in data.get("upgrade_levels",{}).values():
+		if typeof(level) not in [TYPE_INT,TYPE_FLOAT]: return {}
+	for key in ["partial_time","dash","dash_upgrade","morph_roll","double_jump","double_jump_upgrade"]:
+		if not data.get(key,false) is bool: return {}
 	var scene_path: String = SceneManager.resolve_scene_path(str(data.get("scene_path", "")))
 	if scene_path.is_empty():
 		scene_path = SceneManager.resolve_scene_path(str(data.get("scene_uid", "")))
@@ -326,7 +342,7 @@ func apply_saved_abilities(player: Player) -> void:
 
 
 func get_file_name() -> String:
-	return "user://" + ("narrative_lab_" if narrative_lab_mode else "") + SLOTS[current_slot] + ".sav"
+	return slot_path(current_slot)
 
 
 # Saves da V59: converte vida e capacidade antiga para os novos niveis.
@@ -380,3 +396,46 @@ func _merge_retry_progress(retained: Dictionary) -> void:
 	save_data["hp"] = 10.0 + 5.0 * clampi(int(levels.get("health", 0)), 0, 3)
 	save_data["heal_charges"] = 1 + clampi(int(levels.get("flasks", 0)), 0, 2)
 	save_data["essence_hits"] = 0
+
+var seen_title := false
+var laboratory := false
+var opening := 2
+var layout_id := 4
+var light_id := 2
+
+func slot_path(i:int) -> String:
+	var prefix := "lab81_" if laboratory else ("narrative_lab_" if narrative_lab_mode else "")
+	return "user://" + prefix + SLOTS[i] + ".sav"
+
+func inspect_slot(i:int) -> Dictionary:
+	var path := slot_path(i)
+	var exists := false
+	for suffix in ["",".bak",".tmp"]:
+		if not FileAccess.file_exists(path+suffix): continue
+		exists = true
+		var data := _read_file(path+suffix)
+		if data.is_empty(): continue
+		var visited := {}
+		for key in data.get("discovered_areas",[])+[data.scene_path]:
+			var room := str(key)
+			if room.begins_with("uid://"): room = SceneManager.resolve_scene_path(room)
+			if WorldMap.rooms.has(room): visited[room] = true
+		var flags:Dictionary = data.get("persistent_data",{})
+		var count := 0
+		for j in range(6):
+			if flags.get(Memories.remembrance_key(j),false): count += 1
+		return {"data":data,"bad":false,"recovered":suffix!="","percent":roundi(100.0*visited.size()/maxi(1,WorldMap.rooms.size())),"count":count,"won":flags.get("guardian:ultima_vigilia",false)}
+	return {"data":{},"bad":exists,"won":false}
+
+func erase_slot(i:int) -> bool:
+	if i<0 or i>=SLOTS.size() or is_loading or SceneManager.is_transitioning or has_active_checkpoint: return false
+	for suffix in [".tmp",".bak",""]:
+		var path:String = slot_path(i)+suffix
+		if FileAccess.file_exists(path) and DirAccess.remove_absolute(path)!=OK: return false
+	if current_slot == i: select_slot(i)
+	return true
+
+func duration(data:Dictionary) -> String:
+	if not data.has("journey_seconds"): return "Sem registro"
+	var t := int(data.journey_seconds)
+	return ("Parcial " if data.get("partial_time",false) else "") + "%02d:%02d:%02d" % [t/3600,t/60%60,t%60]

@@ -89,6 +89,7 @@ func play_music(stream: AudioStream) -> void:
 		return
 
 	music_player.stop()
+	music_player.volume_db = 0.0
 	music_player.stream = stream
 	music_player.play()
 
@@ -190,6 +191,7 @@ func get_bus_volume(bus_name: StringName) -> float:
 # ==================================
 
 func save_volume_settings() -> void:
+	if SaveManager.laboratory: return
 	var config: ConfigFile = ConfigFile.new()
 
 	for bus_name in BUS_NAMES:

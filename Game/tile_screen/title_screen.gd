@@ -1,391 +1,137 @@
-
 extends Control
+@export_file("*.tscn") var first_level:String
+@onready var menu_panel = $Menu
+@onready var new_game_button = $Menu/NewGame
+var title_transitioning := false
+var menu_intro_started := false
+var t := 0.0
+var skip_speed := 0.0
+var short := false
+var layer := preload("res://tile_screen/journeys.gd").new()
+var reveal := ShaderMaterial.new()
+var buttons:Array
 
-@export_file("*.tscn") var first_level: String
+func _ready():
+	SaveManager.has_active_checkpoint=false
+	short=SaveManager.seen_title
+	SaveManager.seen_title=true
+	reveal.shader=preload("res://tile_screen/opening.gdshader")
+	reveal.set_shader_parameter("style",5 if short else SaveManager.opening)
+	$Background.material=reveal
+	$Background/LiveEffects.modulate.a=0
+	$Embers.modulate.a=0
+	menu_panel.hide()
+	buttons=menu_panel.get_children()
+	for i in range(buttons.size()):
+		var b=buttons[i]
+		b.disabled=true
+		b.modulate.a=0
+		b.pressed.connect(_choose.bind(i))
+		b.mouse_entered.connect(_hover.bind(b))
+		b.focus_entered.connect(_sound)
+	add_child(layer)
+	layer.hide()
+	layer.exit_panel.connect(_back)
+	layer.launch.connect(_launch)
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	AudioManager.play_music(AudioManager.music_menu)
+	AudioManager.music_player.volume_db=-32 if short else -60
 
-@export_group("Animacao do Menu")
+func _sound():
+	if menu_intro_started: AudioManager.play_ui(AudioManager.ui_hover)
+func _hover(b):
+	if menu_intro_started and not b.disabled: b.grab_focus()
 
-@export var logo_intro_animation: StringName = &""
-
-@export_range(0.0, 8.0, 0.05)
-var menu_intro_delay: float = 0.35
-
-@onready var title_animation_player: AnimationPlayer = (
-	$AnimationPlayer
-)
-
-@onready var new_game_button: Button = $Menu/NewGame
-@onready var continue_button: Button = $Menu/Continue
-@onready var exit_button: Button = $Menu/Exit
-
-@onready var menu_panel: Control = $Menu
-
-var menu_intro_started: bool = false
-var title_transitioning: bool = false
-
-var menu_tween: Tween
-var slot_button := Button.new()
-var confirm_until := 0
-
-func _cancel_confirmation() -> void:
-	confirm_until = 0
-	new_game_button.text = "NOVO JOGO"
-
-func _process(_delta: float) -> void:
-	if confirm_until > 0 and Time.get_ticks_msec() > confirm_until:
-		_cancel_confirmation()
-	slot_button.visible = menu_panel.visible
-	slot_button.modulate.a = menu_panel.modulate.a
-
-func _input(event: InputEvent) -> void:
-	if title_transitioning or not menu_intro_started: return
-	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
-		_cycle_slot(-1 if event.is_action_pressed("ui_left") else 1)
+func _input(e):
+	if e is InputEventJoypadButton and e.pressed:
+		var pad={JOY_BUTTON_A:"ui_accept",JOY_BUTTON_B:"ui_cancel",JOY_BUTTON_DPAD_UP:"ui_up",JOY_BUTTON_DPAD_DOWN:"ui_down"}
+		if not pad.has(e.button_index) or title_transitioning or layer.visible:return
+		get_viewport().set_input_as_handled()
+		if not menu_intro_started:
+			if e.button_index in [JOY_BUTTON_A,JOY_BUTTON_B] and skip_speed==0:skip_speed=(1.-t)/.22
+			return
+		var selected:=maxi(0,buttons.find(get_viewport().gui_get_focus_owner()))
+		match e.button_index:
+			JOY_BUTTON_A:_choose(selected)
+			JOY_BUTTON_DPAD_UP:buttons[posmod(selected-1,4)].grab_focus()
+			JOY_BUTTON_DPAD_DOWN:buttons[posmod(selected+1,4)].grab_focus()
+		return
+	if menu_intro_started and not title_transitioning and not layer.visible and e.is_action_pressed("action"):
+		var target=get_viewport().gui_get_focus_owner()
+		if target in buttons:
+			get_viewport().set_input_as_handled()
+			_choose(buttons.find(target))
+		return
+	if menu_intro_started or title_transitioning: return
+	if e.is_action_pressed("ui_accept") or e.is_action_pressed("action") or e.is_action_pressed("ui_cancel") or (e is InputEventMouseButton and e.button_index==1 and e.pressed):
+		if skip_speed==0: skip_speed=(1.0-t)/.22
 		get_viewport().set_input_as_handled()
 
-func _cycle_slot(step: int = 1) -> void:
-	if title_transitioning: return
-	_cancel_confirmation()
-	SaveManager.select_slot(SaveManager.current_slot + step)
-	update_continue_button()
-	_play_menu_click()
+func _process(delta):
+	if menu_intro_started or title_transitioning:return
+	var duration:=.78 if short else (3.15 if SaveManager.opening==5 else 5.85)
+	t=minf(1,t+delta*(skip_speed if skip_speed>0 else 1.0/duration))
+	reveal.set_shader_parameter("progress",t)
+	$Background/LiveEffects.modulate.a=smoothstep(.49,.78,t)
+	$Embers.modulate.a=smoothstep(.14,.52,t)
+	AudioManager.music_player.volume_db=linear_to_db(maxf(.001,smoothstep(0,.85,t)))
+	if t>.73:
+		menu_panel.show()
+		for i in range(4):buttons[i].modulate.a=smoothstep(.73+i*.045,.865+i*.045,t)
+	if t>=1:
+		$Background.material=null
+		for b in buttons:b.disabled=false
+		new_game_button.grab_focus()
+		menu_intro_started=true
 
-
-var menu_original_position: Vector2
-
-
-func _ready() -> void:
-
-	menu_original_position = menu_panel.position
-	$Background.modulate.a = 0.0
-	create_tween().tween_property($Background, "modulate:a", 1.0, 0.8)
+var last:=0
+func _choose(i):
+	if title_transitioning or not menu_intro_started or layer.visible:return
+	last=i
+	title_transitioning=true
+	AudioManager.play_ui(AudioManager.ui_confirm)
+	for b in buttons:b.disabled=true
+	await create_tween().tween_property(menu_panel,"modulate:a",0.,.18).finished
 	menu_panel.hide()
-
-	# Acoes dos botoes
-	new_game_button.pressed.connect(
-		_on_new_game_pressed
-	)
-
-	continue_button.pressed.connect(
-		_on_continue_pressed
-	)
-
-	exit_button.pressed.connect(
-		_on_exit_pressed
-	)
-
-	# Sons de clique
-	new_game_button.button_down.connect(
-		_play_menu_click
-	)
-
-	continue_button.button_down.connect(
-		_play_menu_click
-	)
-
-	exit_button.button_down.connect(
-		_play_menu_click
-	)
-
-	SaveManager.has_active_checkpoint = false
-	slot_button.name = "SaveSlot"
-	slot_button.position = Vector2(116,230)
-	slot_button.size = Vector2(248,23)
-	slot_button.add_theme_font_override("font", preload("res://general/fonts/alagard.ttf"))
-	slot_button.add_theme_font_size_override("font_size",12)
-	slot_button.add_theme_color_override("font_color",Color("f3d49c"))
-	slot_button.pressed.connect(_cycle_slot)
-	add_child(slot_button)
-	new_game_button.focus_exited.connect(_cancel_confirmation)
-	# Verifica se o save realmente e valido
-	update_continue_button()
-
-	# Musica do menu
-	AudioManager.play_music(
-		AudioManager.music_menu
-	)
-
-	# Menu inicialmente invisivel
-	menu_panel.modulate.a = 0.0
-
-	# Aguarda a animacao da logo
-	if logo_intro_animation != &"" \
-	and title_animation_player.has_animation(
-		logo_intro_animation
-	):
-
-		title_animation_player.animation_finished.connect(
-			_on_logo_intro_finished
-		)
-
-	else:
-
-		await get_tree().create_timer(
-			menu_intro_delay
-		).timeout
-
-		if is_inside_tree() and not title_transitioning:
-
-			_animate_menu_intro()
-
-
-# =====================================
-# CONTINUE BUTTON
-# =====================================
-
-func update_continue_button() -> void:
-
-	var data: Dictionary = SaveManager.read_save_data()
-	continue_button.disabled = data.is_empty()
-	var status := "Vazio" if data.is_empty() else "Em jornada"
-	if bool(data.get("persistent_data",{}).get("guardian:ultima_vigilia",false)):
-		status = "Vigília concluída"
-	slot_button.text = "<    Jornada %d    •    %s    >" % [SaveManager.current_slot+1,status]
-
-
-# =====================================
-# NEW GAME
-# =====================================
-
-func _on_new_game_pressed() -> void:
-
-	if title_transitioning:
+	if i==3:
+		AudioManager.stop_music()
+		await get_tree().create_timer(.12).timeout
+		get_tree().quit()
 		return
+	layer.open(i)
+	title_transitioning=false
 
-	if SaveManager.has_valid_save() and confirm_until == 0:
-		confirm_until = Time.get_ticks_msec()+4500
-		new_game_button.text = "SUBSTITUIR?"
-		return
-	if not SceneManager.is_valid_scene(first_level):
-
-		push_warning(
-			"Selecione uma primeira fase valida no Inspector!"
-		)
-
-		return
-
-	title_transitioning = true
-
-	await _animate_menu_exit()
-
-	await Memories.play_intro()
-
-	# O SaveManager permanece na arvore
-	# mesmo depois da TitleScreen desaparecer
-	var success: bool = await (
-		SaveManager.start_new_game(first_level)
-	)
-
-	# Se a transicao falhar, restaura o menu
-	if not success and is_inside_tree():
-
-		Memories.dismiss_intro()
-		restore_menu()
-
-
-# =====================================
-# CONTINUE
-# =====================================
-
-func _on_continue_pressed() -> void:
-
-	if title_transitioning:
-		return
-
-	# Impede iniciar uma transicao invalida
-	if not SaveManager.has_valid_save():
-
-		update_continue_button()
-
-		push_warning(
-			"Nao existe um salvamento valido."
-		)
-
-		return
-
-	title_transitioning = true
-
-	await _animate_menu_exit()
-
-	var success: bool = await SaveManager.load_game()
-
-	if not success and is_inside_tree():
-
-		restore_menu()
-
-
-# =====================================
-# EXIT
-# =====================================
-
-func _on_exit_pressed() -> void:
-
-	if title_transitioning:
-		return
-
-	title_transitioning = true
-
-	await _animate_menu_exit()
-
-	# Allow the mixer to finish processing audio before closing from the title.
-	AudioManager.stop_music()
-	for child in AudioManager.get_children():
-		if child is AudioStreamPlayer or child is AudioStreamPlayer2D:
-			child.stop()
-	await get_tree().create_timer(0.12).timeout
-	get_tree().quit()
-
-
-# =====================================
-# MENU HOVER
-# =====================================
-
-func _on_new_game_mouse_entered() -> void:
-
-	_on_menu_button_hovered()
-
-
-func _on_continue_mouse_entered() -> void:
-
-	_on_menu_button_hovered()
-
-
-func _on_exit_mouse_entered() -> void:
-
-	_on_menu_button_hovered()
-
-
-func _on_menu_button_hovered() -> void:
-
-	AudioManager.play_ui(
-		AudioManager.ui_hover
-	)
-
-
-# =====================================
-# MENU INTRO
-# =====================================
-
-func _animate_menu_intro() -> void:
-
-	if title_transitioning or menu_intro_started:
-		return
-
-	menu_intro_started = true
-
+func _back():
+	title_transitioning=true
+	await create_tween().tween_property(layer,"modulate:a",0.,.18).finished
+	layer.hide()
 	menu_panel.show()
-	menu_original_position = menu_panel.position
-	new_game_button.grab_focus()
+	for b in buttons:b.disabled=false
+	buttons[last].grab_focus()
+	await create_tween().tween_property(menu_panel,"modulate:a",1.,.19).finished
+	title_transitioning=false
 
-	menu_panel.position = (
-		menu_original_position + Vector2(0, 10)
-	)
-
-	if menu_tween and menu_tween.is_running():
-
-		menu_tween.kill()
-
-	menu_tween = create_tween()
-
-	menu_tween.set_parallel(true)
-
-	menu_tween.set_trans(Tween.TRANS_SINE)
-	menu_tween.set_ease(Tween.EASE_OUT)
-
-	menu_tween.tween_property(
-		menu_panel,
-		"modulate:a",
-		1.0,
-		0.45
-	)
-
-	menu_tween.tween_property(
-		menu_panel,
-		"position",
-		menu_original_position,
-		0.45
-	)
-
-
-# =====================================
-# MENU EXIT
-# =====================================
-
-func _animate_menu_exit() -> void:
-
-	if menu_tween and menu_tween.is_running():
-
-		menu_tween.kill()
-
-	menu_tween = create_tween()
-
-	menu_tween.set_parallel(true)
-
-	menu_tween.set_trans(Tween.TRANS_SINE)
-	menu_tween.set_ease(Tween.EASE_IN)
-
-	menu_tween.tween_property(
-		menu_panel,
-		"modulate:a",
-		0.0,
-		0.22
-	)
-
-	menu_tween.tween_property(
-		menu_panel,
-		"position",
-		menu_panel.position + Vector2(0, -8),
-		0.22
-	)
-
-	await menu_tween.finished
-
-
-# =====================================
-# RESTORE MENU
-# =====================================
-
-func restore_menu() -> void:
-
-	title_transitioning = false
-
-	menu_panel.position = menu_original_position
-
-	menu_panel.modulate.a = 1.0
-
-	update_continue_button()
-
-	new_game_button.grab_focus()
-
-
-# =====================================
-# AUDIO
-# =====================================
-
-func _play_menu_click() -> void:
-
-	AudioManager.play_ui(
-		AudioManager.ui_confirm
-	)
-
-
-# =====================================
-# LOGO INTRO
-# =====================================
-
-func _on_logo_intro_finished(
-	anim_name: StringName
-) -> void:
-
-	if anim_name != logo_intro_animation:
+func _launch(i,empty):
+	if title_transitioning or SceneManager.is_transitioning:return
+	var live:=SaveManager.inspect_slot(i)
+	if live.bad or live.data.is_empty()!=empty:
+		layer.refresh()
+		layer.locked=false
+		layer.notice="Confira a jornada."
 		return
+	SaveManager.select_slot(i)
+	title_transitioning=true
+	await create_tween().tween_property(layer,"modulate:a",0.,.2).finished
+	layer.hide()
+	var ok:=false
+	if empty:
+		await Memories.play_intro()
+		ok=await SaveManager.start_new_game(first_level)
+	else:
+		ok=await SaveManager.load_game()
+	if not ok and is_inside_tree():
+		Memories.dismiss_intro()
+		title_transitioning=false
+		layer.open(0)
+		layer.notice="Não foi possível abrir a jornada."
 
-	if title_animation_player.animation_finished.is_connected(
-		_on_logo_intro_finished
-	):
-
-		title_animation_player.animation_finished.disconnect(
-			_on_logo_intro_finished
-		)
-
-	_animate_menu_intro()

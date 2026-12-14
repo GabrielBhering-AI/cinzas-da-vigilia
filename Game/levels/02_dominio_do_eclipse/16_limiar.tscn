@@ -510,3 +510,6 @@ prepositioned = true
 [node name="Dawn" type="Node2D" parent="."]
 position = Vector2(164,262)
 script = ExtResource("echo76")
+
+[node name="From_Throne" type="Marker2D" parent="."]
+position = Vector2(330,261)

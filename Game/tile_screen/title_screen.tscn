@@ -49,29 +49,37 @@ script = ExtResource("5")
 [node name="Menu" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.5
-anchor_top = 0.545
+anchor_top = 0.53
 anchor_right = 0.5
-anchor_bottom = 0.545
+anchor_bottom = 0.53
 offset_left = -60.0
 offset_right = 60.0
 offset_bottom = 69.0
 mouse_filter = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 1
 
 [node name="NewGame" type="Button" parent="Menu"]
 layout_mode = 2
-text = "NOVO JOGO"
+text = "JOGAR"
 script = ExtResource("4")
 button_width = 120.0
-button_height = 19.0
+button_height = 18.0
 hover_scale = 1.025
 
 [node name="Continue" type="Button" parent="Menu"]
 layout_mode = 2
-text = "CONTINUAR"
+text = "CONFIGURAÇÕES"
 script = ExtResource("4")
 button_width = 120.0
-button_height = 19.0
+button_height = 18.0
+hover_scale = 1.025
+
+[node name="Credits" type="Button" parent="Menu"]
+layout_mode = 2
+text = "CRÉDITOS"
+script = ExtResource("4")
+button_width = 120.0
+button_height = 18.0
 hover_scale = 1.025
 
 [node name="Exit" type="Button" parent="Menu"]
@@ -79,11 +87,8 @@ layout_mode = 2
 text = "SAIR"
 script = ExtResource("4")
 button_width = 120.0
-button_height = 19.0
+button_height = 18.0
 hover_scale = 1.025
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
-[connection signal="mouse_entered" from="Menu/NewGame" to="." method="_on_new_game_mouse_entered"]
-[connection signal="mouse_entered" from="Menu/Continue" to="." method="_on_continue_mouse_entered"]
-[connection signal="mouse_entered" from="Menu/Exit" to="." method="_on_exit_mouse_entered"]

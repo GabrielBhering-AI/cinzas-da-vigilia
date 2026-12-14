@@ -26,7 +26,13 @@ const FLAMES := [
 	preload("res://levels/aurora_2.png"), preload("res://levels/aurora_3.png")
 ]
 const GRAVES := [132,348,80,400,28,452]
-const CREDITS_START := 19.0
+var CREDITS_START := 28.0
+var ids := []
+var strength := 0.0
+var ending := 0
+var played := 0
+const WORDS = [["Não me recordo de vocês...", "Mas que esta chama jamais esqueça seu sacrifício."], ["Ainda existem lembranças que não consegui recuperar.", "Mas aqueles de quem me recordo jamais serão esquecidos novamente."], ["Perdoem-me pela demora, meus irmãos.", "Nosso juramento foi cumprido.", "Agora, vocês podem descansar."]]
+const LAST = ["O PASSADO PERMANECE EM CINZAS.","NEM TODAS AS CINZAS FORAM ESQUECIDAS.","A VIGÍLIA TERMINOU."]
 const SCROLL_SPEED := 21.0
 const CREDITS := [
 	["CINZAS DA VIGÍLIA",21],
@@ -55,7 +61,13 @@ func _ready() -> void:
 	Messages.input_hint_changed.emit("")
 	Memories.clear_remembrance()
 	AudioManager.play_music(preload("res://audio/music/forest_01.ogg"))
-	memories = Memories.remembrance_count()
+	ending = Memories.variant_id()
+	for i in range(6):
+		if Memories.remembrance_found(i): ids.append(i)
+	memories = ids.size()
+	strength = memories/6.0
+	CREDITS_START = [17.0,22.0,28.0][ending]
+	AudioManager.music_player.volume_db = -28
 	complete = memories == Memories.REMEMBRANCES.size()
 	saved = bool(SaveManager.read_save_data().get("persistent_data",{}).get("guardian:ultima_vigilia",false))
 	for key in ["ecos","cinzas"]:
@@ -109,9 +121,23 @@ func _process(delta: float) -> void:
 	if SceneManager.is_transitioning or leaving: return
 	clock += delta
 	queue_redraw()
-	var dawn := smoothstep(1.0,11.5,elapsed)
+	var dawn := daylight()
+	var gain := lerpf(-11,-4,strength)
+	if complete:
+		gain += 3*smoothstep(3,12,elapsed)-18*smoothstep(12.5,13.2,elapsed)*(1-smoothstep(13.7,15.0,elapsed))
+	AudioManager.music_player.volume_db = lerpf(-28,gain,smoothstep(0,2.5,clock))
+	if played < ids.size() and elapsed>=6.95+1.12*played:
+		played+=1
+		var bell := AudioStreamPlayer.new()
+		bell.stream = Memories.DISCOVERY_SOUND
+		bell.volume_db = -12 if complete and played==6 else -18
+		bell.bus = &"SFX"
+		bell.pitch_scale = 0.84+0.056*played
+		add_child(bell)
+		bell.finished.connect(bell.queue_free)
+		bell.play()
 	hall_light.set_shader_parameter("dawn",dawn)
-	hall_light.set_shader_parameter("heat",(0.86+0.05*sin(clock*5.4))*(1.0-smoothstep(7,12.5,elapsed)))
+	hall_light.set_shader_parameter("heat",(0.23+strength*0.63+0.05*sin(clock*5.4))*(1.0-strength*smoothstep(7,12.5,elapsed)))
 	if Memories.mode != "": return
 	if elapsed < 0:
 		var direction := Input.get_axis("left","right")
@@ -158,23 +184,25 @@ func _fire(kind: int, at: Vector2, offset: float, scale_factor: float, opacity: 
 
 func _tribute() -> void:
 	# The outer tongues leave first. The last two embers come from the core.
-	for i in range(6):
+	for k in range(ids.size()):
+		var i:int = ids[k]
 		var target := Vector2(GRAVES[i],180)
-		var rise := smoothstep(0.6+0.45*i,2.6+0.45*i,elapsed)
+		var rise := smoothstep(0.6+0.45*k,2.6+0.45*k,elapsed)
 		var pixels := floorf(53*rise)
 		if pixels>0:
 			draw_texture_rect_region(STONE,Rect2(target.x-21,228-pixels,42,pixels),Rect2(0,0,42,pixels))
 	for side in [-1,1]:
 		for j in range(2,0,-1):
 			var shrink := smoothstep(4.6+(2-j)*2.1,7.0+(2-j)*2.1,elapsed)
-			_fire(j,Vector2(240+side*13*j,224),side*j+3,1.0-shrink*0.78,1.0-shrink)
+			_fire(j,Vector2(240+side*13*j,224),side*j+3,(.42+.58*strength)*(1.0-shrink*0.78),strength*(1.0-shrink))
 	var last := smoothstep(8.9,12.1,elapsed)
-	_fire(0,Vector2(240,224),3,1.0-last,1.0-last)
-	for i in range(6):
-		var start := 4.3+i*1.12
+	_fire(0,Vector2(240,224),3,(.46+.54*strength)*(1.0-last*strength),1.0-last*strength)
+	for k in range(ids.size()):
+		var i:int = ids[k]
+		var start := 4.3+k*1.12
 		if elapsed<start: continue
 		var flight := smoothstep(start,start+2.65,elapsed)
-		var launch := Vector2(240,154+6*i)
+		var launch := Vector2(240,194-40*strength+5*k)
 		var target := Vector2(GRAVES[i],180)
 		var pos := launch.lerp(target,flight)
 		pos.y -= (63+6*i)*sin(PI*flight)
@@ -207,36 +235,69 @@ func _credits() -> void:
 func _draw() -> void:
 	draw_texture_rect(HALL,Rect2(0,0,480,228),false)
 	draw_texture_rect(FLOOR_ART,Rect2(0,228,480,42),false)
-	var dawn := smoothstep(1,11.5,elapsed)
+	var dawn := daylight()
 	for i in range(14):
 		var x0 := i*39.0+10+sin(clock*0.4+i)*6
 		var ray := PackedVector2Array([Vector2(x0,0),Vector2(x0+8,0),Vector2(x0-15,228),Vector2(x0-80,228)])
 		draw_colored_polygon(ray,Color(1.0,0.74,0.34,dawn*(0.04+i%3*0.044)))
-	for i in range(68):
+	for i in range(10+10*memories):
 		var phase := fposmod(clock*(0.04+(i%11)*0.005)+i*0.618,1.0)
 		var pos := Vector2(fposmod(i*173+sin(clock+i)*12+10,480),229-phase*230)
 		draw_rect(Rect2(pos,Vector2(1,1+i%2)),Color(1,0.76,0.28,0.64*sin(phase*PI)))
 	_tribute()
+	if complete: special()
 	var frame := 12+int(clock*10)%8 if walking else 0
-	if elapsed>=2.6 and elapsed<17.8:
+	if elapsed>=2.6 and elapsed<CREDITS_START:
 		frame = 20+clampi(int((elapsed-2.6)*7),0,3)
 	_knight(x,frame,facing,Color.WHITE)
 	if finished:
 		_summary()
 	elif elapsed >= CREDITS_START:
+		draw_rect(Rect2(0,0,480,270),NIGHT)
 		_credits()
 	elif elapsed<0:
 		_caption("EPÍLOGO",24,11,GOLD)
 		_caption("A primeira manhã",48,20,IVORY)
 		_caption("[E]  Honrar os caídos" if x>=SHRINE-79 else "A / D    •    Aproxime-se da chama",255,13,GOLD)
 	else:
-		var line := "Lembro o juramento de cada um de vocês." if complete else "Vocês guardaram esta chama até o fim."
-		if elapsed>=5: line = "Que a luz que vocês protegeram vele por vocês."
-		if elapsed>=13: line = "Em memória dos que deram a vida pela chama."
-		var begin := 13.0 if elapsed>=13 else (5.0 if elapsed>=5 else 0.0)
-		var end := 18.9 if elapsed>=13 else (13.0 if elapsed>=5 else 5.0)
-		var alpha := smoothstep(begin,begin+0.65,elapsed)*(1.0-smoothstep(end-0.65,end,elapsed))
-		_caption(line,34,15,Color(IVORY,alpha))
+		var dark := smoothstep(CREDITS_START-6,CREDITS_START-4,elapsed)
+		draw_rect(Rect2(0,0,480,270),Color(NIGHT,dark))
+		if dark>=1:
+			var t := CREDITS_START-elapsed
+			_caption(LAST[ending],141,19 if complete else 15,Color(GOLD,smoothstep(0,.8,t)*smoothstep(0,.8,4-t)))
+		else:
+			var starts:Array = [[0,4],[0,6],[0,8.8,16.7]][ending]
+			var ends:Array = [[4,9],[5.7,13.5],[5,12.55,20.8]][ending]
+			for k in range(starts.size()):
+				var alpha := smoothstep(0,.62,elapsed-starts[k])*smoothstep(0,.62,ends[k]-elapsed)
+				if alpha>0: _caption(WORDS[ending][k],34,13 if ending==1 else 15,Color(IVORY,alpha))
+
+func daylight() -> float:
+	return (0.09+.65*strength)*smoothstep(1,12,elapsed)+(.26*smoothstep(13.6,16.4,elapsed) if complete else 0.0)
+
+func special() -> void:
+	var t := (elapsed-13.65)/2.95
+	if t<=0 or t>=1: return
+	var a := sin(PI*t)
+	var style := SaveManager.light_id
+	for at in GRAVES:
+		draw_texture_rect(halo,Rect2(at-43,121,86,110),false,Color(1,.79,.31,.42*sin(PI*sqrt(t))))
+	match style:
+		1:
+			draw_texture_rect(halo,Rect2(-50,15,580,305),false,Color(1,.76,.35,.35*a))
+		2:
+			for side in [-1,1]:
+				draw_texture_rect(halo,Rect2(240+side*t*266-93,189,186,78),false,Color(1,.8,.33,.56*a))
+		3:
+			for j in range(112):
+				var u := j/111.0
+				draw_circle(Vector2(28+424*u,175+sin(u*PI*5)*9+sin(j+clock*4)*2),1,Color(GOLD,a*(.5+.49*sin(j+t*8))))
+		4:
+			for j in range(84):
+				draw_rect(Rect2(GRAVES[j%6]+sin(j+clock)*11,170-t*(70+j*67%125),1,2),Color(GOLD,a))
+		5:
+			draw_rect(Rect2(0,0,480,270),Color(.99,.79,.43,a*.10))
+
 
 func _count_flags(keys: Array) -> int:
 	var count := 0
@@ -247,12 +308,12 @@ func _count_flags(keys: Array) -> int:
 func _summary() -> void:
 	draw_rect(Rect2(0,0,480,270),Color("100c14ef"))
 	draw_rect(Rect2(8,7,464,256),Color("966949"),false,1)
-	_caption("A VIGÍLIA TERMINOU",31,20,GOLD)
+	_caption("SUA JORNADA",31,20,GOLD)
 	var seconds := int(SaveManager.journey_seconds)
 	var duration := "%02d:%02d:%02d" % [seconds/3600,(seconds/60)%60,seconds%60]
-	var timing := "Tempo até a vitória   " + duration
+	var timing := "Tempo de jornada   " + duration
 	if SaveManager.partial_time:
-		timing = "Tempo parcial desde a V80   " + duration if seconds>0 else "Tempo indisponível nesta jornada antiga"
+		timing = "Tempo de jornada (parcial)   " + duration if seconds>0 else "Tempo indisponível nesta jornada antiga"
 	_caption(timing,53,13,IVORY)
 	var data: Dictionary = SaveManager.save_data
 	var skills := 0
@@ -266,11 +327,11 @@ func _summary() -> void:
 	var rooms: int = WorldMap.known.size()
 	var total: int = WorldMap.rooms.size()
 	var rows := [
-		["Salas exploradas",rooms,total], ["Habilidades",skills,4],
-		["Melhorias",upgrades,14], ["Guardiões",guardians,4],
+		["Chefes derrotados",guardians+2*int(SaveManager.persistent_data.get("guardian:ultima_vigilia",false)),6], ["Habilidades",skills,4],
+		["Melhorias",upgrades,14], ["Salas exploradas",rooms,total],
 		["Atalhos do Eclipse",gates,3], ["Atalhos secretos",shortcuts,2],
-		["Passagens reveladas",seals,2], ["Vestígios",Memories.found_count(),14],
-		["Lembranças",memories,6], ["Trono conquistado",int(SaveManager.persistent_data.get("guardian:ultima_vigilia",false)),1]
+		["Passagens secretas",seals,2], ["Vestígios",Memories.found_count(),14],
+		["Lembranças",memories,6], ["Exploração do reino",roundi(100.0*rooms/maxi(1,total)),100]
 	]
 	draw_line(Vector2(25,64),Vector2(455,64),Color("674536"))
 	draw_line(Vector2(240,73),Vector2(240,196),Color("674536"))
@@ -279,7 +340,7 @@ func _summary() -> void:
 		var pos := Vector2(29+228*(i%2),88+25*(i/2))
 		var done: bool = row[1]>=row[2]
 		draw_string(FONT,pos,row[0],HORIZONTAL_ALIGNMENT_LEFT,145,13,IVORY)
-		draw_string(FONT,pos+Vector2(143,0),"%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
+		draw_string(FONT,pos+Vector2(143,0),("%d%%" % row[1]) if i==9 else "%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
 	draw_line(Vector2(25,200),Vector2(455,200),Color("674536"))
-	var footer := "Exploração do mundo   %d%%" % roundi(100.0*rooms/maxi(1,total))
+	var footer := "JURAMENTO CUMPRIDO" if complete else "O reino foi libertado"
 	_caption(footer if saved else "Falha ao gravar a vitória",219,12,GOLD)

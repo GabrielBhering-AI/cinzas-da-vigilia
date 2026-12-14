@@ -1,0 +1,254 @@
+extends Control
+signal exit_panel
+signal launch(index,empty)
+const FONT=preload("res://general/fonts/alagard.ttf")
+const FIRE=preload("res://levels/aurora_3.png")
+const GOLD=Color("f7cf88")
+const ASH=Color("c8b39f")
+const PALE=Color("fff1d7")
+const EDGE=Color("795439")
+const INK=Color("140f10f5")
+const BUSES=["Master","Music","SFX","UI","Ambience"]
+const NAMES=["Geral","Música","Efeitos","Interface","Ambiente"]
+var mode:=0
+var sel:=0
+var focus:=0
+var clock:=0.
+var rows:=[]
+var notice:=""
+var amount:=[]
+var locked:=false
+
+func open(which):
+	mode=which
+	sel=SaveManager.current_slot
+	focus=sel if mode==0 else 0
+	notice=""
+	clock=0
+	refresh()
+	show()
+	locked=true
+	modulate.a=0
+	await create_tween().tween_property(self,"modulate:a",1.,.26).finished
+	locked=false
+
+func refresh():
+	rows.clear()
+	amount.clear()
+	for i in range(SaveManager.SLOTS.size()):
+		rows.append(SaveManager.inspect_slot(i))
+		amount.append(0.)
+
+func _process(dt):
+	if not visible:return
+	clock+=dt
+	for i in range(rows.size()):
+		amount[i]=move_toward(amount[i],float(i==sel and focus<4),dt*6)
+	queue_redraw()
+
+func slot(i:int)->Rect2:
+	match SaveManager.layout_id:
+		6:return Rect2(22+i%2*221,39+i/2*92,215,86)
+		8:return Rect2(144,36+47*i,327,43)
+		_:return Rect2(46,36+47*i,388,43)
+func box(i:int)->Rect2:
+	match mode:
+		0:
+			if i<4:return slot(i)
+			return Rect2(44 if i==4 else 298,236,138,25)
+		1:return Rect2(115,61+i*28,250,22)
+		2:return Rect2(165,234,150,26)
+		_:return Rect2(116+i*131,155,117,26)
+
+func active()->Array:
+	match mode:
+		0:return [0,1,2,3,4,5] if not rows[sel].data.is_empty() or rows[sel].bad else [0,1,2,3,4]
+		1:return [0,1,2,3,4,5]
+		2:return [0]
+		_:return [0,1]
+
+func point(i):
+	if i==focus:return
+	focus=i
+	if mode==0 and i<4:
+		sel=i
+		notice=""
+	AudioManager.play_ui(AudioManager.ui_hover)
+
+func cancel():
+	if mode==3:
+		mode=0
+		focus=sel
+	else:
+		locked=true
+		exit_panel.emit()
+
+func accept():
+	AudioManager.play_ui(AudioManager.ui_confirm)
+	if mode==3:
+		if focus==1:
+			notice="Jornada excluída." if SaveManager.erase_slot(sel) else "Não foi possível excluir."
+			refresh()
+		cancel()
+	elif mode==0 and focus==5:
+		mode=3
+		focus=0
+	elif mode==0 and focus<4:
+		if rows[sel].bad:
+			notice="Sem cópia válida."
+			return
+		locked=true
+		launch.emit(sel,rows[sel].data.is_empty())
+	elif mode!=1 or focus==5:cancel()
+
+func _input(e):
+	if not visible or locked or e.is_echo():return
+	if e is InputEventJoypadButton and e.pressed:
+		var pad={JOY_BUTTON_A:"ui_accept",JOY_BUTTON_B:"ui_cancel",JOY_BUTTON_DPAD_UP:"ui_up",JOY_BUTTON_DPAD_DOWN:"ui_down",JOY_BUTTON_DPAD_LEFT:"ui_left",JOY_BUTTON_DPAD_RIGHT:"ui_right"}
+		if not pad.has(e.button_index):return
+		var mapped:=InputEventAction.new()
+		mapped.action=pad[e.button_index]
+		mapped.pressed=true
+		e=mapped
+	var choices:=active()
+	if e is InputEventMouseMotion or e is InputEventMouseButton:
+		for i in choices:
+			if not box(i).has_point(e.position):continue
+			point(i)
+			if e is InputEventMouseButton and e.pressed and e.button_index==1:
+				get_viewport().set_input_as_handled()
+				if mode==1 and i<5:
+					AudioManager.set_bus_volume(BUSES[i],clampf((e.position.x-215)/146,0,1))
+				else:accept()
+			return
+		return
+	var dx:=int(e.is_action_pressed("ui_right"))-int(e.is_action_pressed("ui_left"))
+	var dy:=int(e.is_action_pressed("ui_down"))-int(e.is_action_pressed("ui_up"))
+	if e.is_action_pressed("ui_cancel"):cancel()
+	elif e.is_action_pressed("ui_accept") or e.is_action_pressed("action"):accept()
+	elif dx!=0 and mode==1 and focus<5:
+		var bus=BUSES[focus]
+		AudioManager.set_bus_volume(bus,clampf(AudioManager.get_bus_volume(bus)+dx*.05,0,1))
+	elif dx or dy:
+		if mode==0 and SaveManager.layout_id==6 and focus<4 and dy and focus+dy*2 in range(4):point(focus+dy*2)
+		else:point(choices[posmod(choices.find(focus)+dx+dy,choices.size())])
+	elif mode==0 and e is InputEventKey and e.pressed and e.keycode==KEY_DELETE and 5 in choices:
+		focus=5
+		accept()
+	else:return
+	get_viewport().set_input_as_handled()
+
+func label(value,x,y,w,px,color,align=HORIZONTAL_ALIGNMENT_CENTER):
+	while px>9 and FONT.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w:px-=1
+	if FONT.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w:
+		while value.length()>0 and FONT.get_string_size(value+"…",HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w:value=value.left(-1)
+		value+="…"
+	draw_string(FONT,Vector2(x,y),value,align,w,px,color)
+func diamond(p,r,c):
+	draw_colored_polygon(PackedVector2Array([p+Vector2.UP*r,p+Vector2.RIGHT*r,p+Vector2.DOWN*r,p+Vector2.LEFT*r]),c)
+func rule(x,y,w):
+	draw_line(Vector2(x,y),Vector2(x+w,y),EDGE)
+	diamond(Vector2(x+w/2,y),3,GOLD)
+func action(i,text):
+	var r:=box(i)
+	if focus==i:
+		draw_rect(r,Color("39211b"))
+		draw_rect(r,EDGE,false,1)
+	label(text,r.position.x,r.position.y+17,r.size.x,13,GOLD if focus==i else ASH)
+
+func _draw():
+	var style:=SaveManager.layout_id
+	draw_rect(Rect2(0,0,480,270),Color(.035,.022,.033,.47 if style==8 and mode==0 else .81))
+	if mode==3:
+		draw_rect(Rect2(63,68,354,135),INK)
+		draw_rect(Rect2(63,68,354,135),EDGE,false,1)
+		label("EXCLUIR JORNADA %02d?"%(sel+1),0,99,480,18,GOLD)
+		label("Todo o progresso desta jornada será perdido.",0,121,480,13,PALE)
+		label("Esta ação não poderá ser desfeita.",0,138,480,12,ASH)
+		action(0,"Cancelar")
+		action(1,"Excluir")
+		return
+	if mode==1:
+		draw_rect(Rect2(89,20,302,230),INK)
+		label("Configurações",0,49,480,21,GOLD)
+		for i in range(5):
+			var y:=int(box(i).position.y)
+			label(NAMES[i],118,y+16,90,13,GOLD if focus==i else ASH,HORIZONTAL_ALIGNMENT_LEFT)
+			draw_rect(Rect2(215,y+10,146,2),EDGE)
+			diamond(Vector2(215+146*AudioManager.get_bus_volume(BUSES[i]),y+11),5,GOLD if focus==i else ASH)
+		action(5,"Voltar")
+		return
+	if mode==2:
+		draw_rect(Rect2(72,0,336,270),INK)
+		var y:=26
+		for line in preload("res://levels/epilogue.gd").CREDITS:
+			label("Arte de personagem" if line[0]=="Arte de Nethram" else line[0],80,y,320,16 if line[1]>=19 else 12,GOLD if line[1]==12 else PALE)
+			y+=20 if line[1]>=19 else 16
+		action(0,"Voltar")
+		return
+	var center:=307 if style==8 else 240
+	rule(center-154,20,64)
+	rule(center+90,20,64)
+	label("Suas Jornadas",center-90,27,180,21,GOLD)
+	for i in range(rows.size()):card(i,style)
+	action(4,"Voltar")
+	if 5 in active():action(5,"Excluir jornada")
+	var msg=notice
+	if msg=="":
+		msg="Sem recuperação" if rows[sel].bad else ("Iniciar" if rows[sel].data.is_empty() else "Continuar")
+	label(msg,160,253,160,11,GOLD)
+
+func card(i,style):
+	var r:=slot(i)
+	var item=rows[i]
+	var data:Dictionary=item.data
+	var empty:=data.is_empty()
+	var hot:float=amount[i]
+	var edge:Color=(Color("795439") if item.won else Color("503633")).lerp(GOLD,hot)
+	if style==3:edge=Color("736e70").lerp(PALE,hot)
+	draw_rect(r,Color("110d12d9" if style==8 else "150f12ef").lerp(Color("37201bf9"),hot))
+	if style!=1:
+		draw_rect(r,edge,false,1)
+	else:draw_line(r.position+Vector2.DOWN*42,r.end,edge)
+	if style==3 or style==5:
+		draw_rect(r.grow(-3),Color(edge,.4),false,1)
+		for corner in [r.position,r.end,Vector2(r.end.x,r.position.y),Vector2(r.position.x,r.end.y)]:
+			diamond(corner,4 if style==5 else 2,edge)
+	var x:=r.position.x
+	var y:=r.position.y
+	var pos:=Vector2(x+23,y+22)
+	if style==2:
+		draw_rect(Rect2(pos.x-7,pos.y-6,14,16),edge,false,2)
+		draw_arc(pos-Vector2(0,6),6,PI,TAU,12,edge,2)
+		draw_rect(Rect2(pos.x-10,pos.y+10,20,2),edge)
+		diamond(pos,4,GOLD if not empty else EDGE)
+	elif style!=1:
+		var cell:=FIRE.get_width()/8
+		var frame:=0 if empty else int(clock*14+i*9)%64
+		draw_texture_rect_region(FIRE,Rect2(pos-Vector2(19,22),Vector2(38,38)),Rect2(frame%8*cell,frame/8*cell,cell,cell),Color(.39,.35,.39,.75) if empty else (GOLD if item.won else Color.WHITE))
+	var l:=x+(13 if style==1 else 43)
+	var end:=r.end.x-12
+	var grid:bool=style==6
+	var ink:=GOLD if item.won or hot>.5 else PALE
+	label("Jornada %02d"%(i+1),l,y+17,86,14,ink,HORIZONTAL_ALIGNMENT_LEFT)
+	if empty:
+		label("Arquivo ilegível" if item.bad else "Jornada vazia",l,y+34,127,11,ASH,HORIZONTAL_ALIGNMENT_LEFT)
+		label("Sem cópia válida" if item.bad else "Iniciar uma nova jornada",l,y+(66 if grid else 26),end-l,12,ASH,HORIZONTAL_ALIGNMENT_RIGHT)
+		return
+	var room:Dictionary=WorldMap.rooms.get(data.scene_path,{})
+	var region:="Domínio do Eclipse" if room.get("region",1)==2 else "Terras Abandonadas"
+	var a:=x+10 if grid else l+99
+	var dy:=33 if grid else 0
+	var mid:=end-a-(69 if grid else 81)
+	label(region,a,y+17+dy,mid,12,PALE,HORIZONTAL_ALIGNMENT_LEFT)
+	label(room.get("title","Limiar"),a,y+33+dy,mid+(34 if grid else (-51 if style==7 else 0)),11,ASH,HORIZONTAL_ALIGNMENT_LEFT)
+	label("JORNADA CONCLUÍDA" if item.won else ("Recuperada" if item.recovered else "Em jornada"),l,y+33,96,10,ink if item.won else ASH,HORIZONTAL_ALIGNMENT_LEFT)
+	label(SaveManager.duration(data),end-(68 if grid else 81),y+17+dy,68 if grid else 81,12,PALE,HORIZONTAL_ALIGNMENT_RIGHT)
+	label(("%d/6   ·   "%item.count if style in [4,7] else "")+str(item.percent)+"%",end-75,y+33+dy,75,11,GOLD,HORIZONTAL_ALIGNMENT_RIGHT)
+	if style==7 and not grid:
+		label("Lembranças",end-128,y+33,53,10,ASH,HORIZONTAL_ALIGNMENT_RIGHT)
+	if style==7 or style==5:
+		draw_rect(Rect2(a,y+37,end-a,1),EDGE)
+		draw_rect(Rect2(a,y+37,(end-a)*item.percent/100.,1),GOLD)
+
+

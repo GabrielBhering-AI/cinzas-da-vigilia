@@ -16,6 +16,9 @@ void fragment(){
 		float sun=max(0.,1.-distance(p,vec2(240.,90.))/173.);
 		float fire=max(0.,1.-distance(p,vec2(240.,184.))/108.);
 		COLOR.rgb=base*(.66+.27*dawn)+amber+vec3(1.,.67,.22)*sun*dawn*.62+vec3(1.,.66,.12)*fire*heat;
+		float peace=smoothstep(.74,1.,dawn);
+		COLOR.rgb=mix(COLOR.rgb,vec3(COLOR.r*.96,COLOR.g+.14*ruby,COLOR.b+.055*ruby),peace);
+		COLOR.rgb*=.70+.30*clamp(dawn+heat,0.,1.);
 	} else if (textureSize(TEXTURE,0).x >= 768 && textureSize(TEXTURE,0).x == textureSize(TEXTURE,0).y) {
 		COLOR.rgb += vec3(.17,.11,.045)*heat;
 	}
