@@ -350,7 +350,7 @@ theme_override_fonts/font = ExtResource("font")
 theme_override_colors/font_color = Color(0.94, 0.88, 0.70, 1)
 
 [node name="From_Shortcut17" type="Marker2D" parent="."]
-position = Vector2(1322, 325)
+position = Vector2(1396, 261)
 
 [node name="Enemy0" parent="." instance=ExtResource("enemy")]
 position = Vector2(478, 165)
@@ -591,7 +591,7 @@ fade_direction = "right"
 required_switch = "morph_tunnel_seen"
 required_ability = ""
 z_index = -1
-blocked_label = "Investigue a passagem estreita no Desfiladeiro."
+blocked_label = "Acione a alavanca no Desfiladeiro."
 
 [node name="DoorArt" type="Sprite2D" parent="DoorGuardiao"]
 position = Vector2(-48, -96)
@@ -614,4 +614,4 @@ theme_override_fonts/font = ExtResource("font")
 theme_override_colors/font_color = Color(0.94, 0.88, 0.70, 1)
 
 [node name="From_Guardian" type="Marker2D" parent="."]
-position = Vector2(1568, 261)
+position = Vector2(1616, 261)

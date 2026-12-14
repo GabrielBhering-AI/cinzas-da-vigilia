@@ -1048,3 +1048,9 @@ flip_v = false
 position = Vector2(0.0000, -6.0000)
 shape = SubResource("R06SpikeShape")
 
+
+[node name="AlavancaSelo" parent="." instance=ExtResource("lever")]
+position = Vector2(128, 230)
+switch_id = "morph_tunnel_seen"
+lever_name = "Abrir o Selo"
+activation_text = "A grade do Baluarte se abriu."

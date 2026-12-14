@@ -12,12 +12,3 @@ func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
 			var camera := p.get_node_or_null("Camera2D") as Camera2D
 			if camera != null: camera.reset_smoothing()
 
-func _physics_process(delta: float) -> void:
-	super._physics_process(delta)
-	if not scene_file_path.ends_with("/06_desfiladeiro.tscn"): return
-	var p := get_tree().get_first_node_in_group("Player") as Player
-	if not is_instance_valid(p) or SceneManager.is_transitioning or SaveManager.is_loading: return
-	if p.global_position.x >= 265.0 and p.global_position.x <= 325.0 and p.hp > 0.0:
-		if not SaveManager.persistent_data.get("switch:morph_tunnel_seen",false):
-			SaveManager.persistent_data["switch:morph_tunnel_seen"] = true
-			SaveManager.persist_progress()

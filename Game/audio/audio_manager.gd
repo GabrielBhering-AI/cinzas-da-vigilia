@@ -88,13 +88,13 @@ const SCORE = [
 	preload("res://audio/music/soundtrack/01_tela_titulo.wav"),
 	preload("res://audio/music/soundtrack/02_terras_abandonadas.wav"),
 	preload("res://audio/music/soundtrack/03_dominio_eclipse.wav"),
-	preload("res://audio/music/soundtrack/05_santuarios.wav"),
+	null,
 	preload("res://audio/music/soundtrack/06A_despertar_da_chama.wav"),
 	preload("res://audio/music/soundtrack/06B_ultimo_juramento.wav"),
 	preload("res://audio/music/lich/ashes_of_a_king.wav")
 ]
 const TRIM = [-4.,-7.,-7.,-10.,-4.,-2.,-4.]
-const OVERLAP = [1.45,3.,3.,2.2,2.,0.,3.]
+const OVERLAP = [2.0,3.,3.,2.2,2.,0.,3.]
 var cue := -1
 var region := 1
 var resume := {}
@@ -103,8 +103,8 @@ var tail: AudioStreamPlayer
 var fade_out: Tween
 var cinematic := false
 var boss_owner: Node
-var sanctum := false
-var dwell := 0.0
+
+
 
 func _clean_tail():
 	if fade_out: fade_out.kill()
@@ -151,7 +151,7 @@ func score(id:int,seconds:=2.0,at:=-1.0):
 func title():
 	cinematic=false
 	boss_owner=null
-	sanctum=false
+
 	score(0)
 	resume.clear()
 
@@ -167,9 +167,7 @@ func room(path:String):
 	if is_instance_valid(boss_owner) and boss_owner.is_inside_tree() and path.ends_with("/17_trono.tscn"):return
 	boss_owner=null
 	region=2 if "02_dominio_do_eclipse" in path else 1
-	dwell=0
-	sanctum=path.get_file().begins_with("save_")
-	score(3 if sanctum else region,2.4)
+	score(region,2.4)
 
 func claim_battle(owner_node:Node):
 	boss_owner=owner_node
@@ -193,24 +191,11 @@ func _process(delta:float):
 	if cue<0:return
 	if cue!=5:
 		var limit:float=17.7 if cue==4 else SCORE[cue].get_length()-OVERLAP[cue]
+		# No título, retornar ao piano antes da entrada do coral.
+		if cue==0 and Memories.mode=="":
+			limit=27.2
 		if not music_player.playing or music_player.get_playback_position()>=limit:
 			score(cue,OVERLAP[cue],11.8 if cue==4 else 0.)
-	if cinematic or cue==0 or SceneManager.is_transitioning or SaveManager.is_loading or get_tree().paused:return
-	var p=get_tree().get_first_node_in_group("Player")
-	if not is_instance_valid(p) or p.hp<=0:return
-	var scene=get_tree().current_scene
-	if scene==null or scene.scene_file_path.get_file().begins_with("save_"):return
-	var near:=false
-	for altar in get_tree().get_nodes_in_group("score_altar"):
-		if altar.global_position.distance_to(p.global_position)<(115 if sanctum else 78):near=true
-	if near==sanctum:
-		dwell=0
-		return
-	dwell+=delta
-	if dwell>0.35:
-		sanctum=near
-		dwell=0
-		score(3 if near else region,2.2)
 
 func play_music(stream: AudioStream) -> void:
 	if stream==null or cinematic or is_instance_valid(boss_owner):return

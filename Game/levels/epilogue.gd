@@ -316,8 +316,10 @@ func _count_flags(keys: Array) -> int:
 		if SaveManager.persistent_data.get(key,false): count += 1
 	return count
 
+var summary_color := Color("15111a")
+
 func _summary() -> void:
-	draw_rect(Rect2(0,0,480,270),Color("120e13f5"))
+	draw_rect(Rect2(0,0,480,270),summary_color)
 	preload("res://00_global/medieval.gd").frame(self)
 	preload("res://00_global/medieval.gd").title(self,Vector2(240,26),88,86)
 	_caption("SUA JORNADA",33,20,GOLD)

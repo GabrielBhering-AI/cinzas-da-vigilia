@@ -23,7 +23,7 @@ func _ready() -> void:
 	prompt.add_theme_color_override("font_outline_color",Color("161018"))
 	prompt.add_theme_constant_override("outline_size",3)
 	gate_amount = 1.0 if _switch_locked() else 0.0
-	if get_parent().scene_file_path.contains("/02_dominio_do_eclipse/") and (required_switch.begins_with("atalho_") or required_switch == "laser_eclipse_visto"):
+	if get_parent().scene_file_path.contains("/02_dominio_do_eclipse/") and (required_switch.begins_with("atalho_") or required_switch in ["laser_eclipse_visto","morph_tunnel_seen"]):
 		eclipse_gate = Sprite2D.new()
 		eclipse_gate.texture = preload("res://levels/01_terras_abandonadas/art/v72/gate.png")
 		eclipse_gate.centered = false
@@ -50,7 +50,7 @@ func _locked(p: Player) -> bool:
 	return _switch_locked()
 
 func _blocked_message() -> String:
-	return "Bloqueado"
+	return blocked_label if required_switch=="morph_tunnel_seen" else "Bloqueado"
 
 @export var label_offset := Vector2.ZERO
 var last_layout := ""
@@ -115,8 +115,8 @@ func _draw() -> void:
 		draw_texture(doorway, Vector2(-48, -96))
 	if gate_amount <= 0.001: return
 	if is_instance_valid(eclipse_gate): return
-	if scene_file_path.contains("/02_dominio_do_eclipse/") and not (required_switch.begins_with("atalho_") or required_switch == "laser_eclipse_visto"): return
-	if get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("/02_dominio_do_eclipse/") and not (required_switch.begins_with("atalho_") or required_switch == "laser_eclipse_visto"): return
+	if scene_file_path.contains("/02_dominio_do_eclipse/") and not (required_switch.begins_with("atalho_") or required_switch in ["laser_eclipse_visto","morph_tunnel_seen"]): return
+	if get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("/02_dominio_do_eclipse/") and not (required_switch.begins_with("atalho_") or required_switch in ["laser_eclipse_visto","morph_tunnel_seen"]): return
 	var texture := preload("res://levels/01_terras_abandonadas/art/v72/gate.png")
 	var height := 84.0 * gate_amount
 	# The lower edge rises into the masonry frame, instead of shrinking in place.
