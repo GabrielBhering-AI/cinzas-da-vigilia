@@ -9,7 +9,7 @@ const ACTIONS=["left","right","up","down","jump","attack","dash","morph_roll","h
 const LABELS=[
 	["Geral","Música","Efeitos","Ambiente","Interface"],
 	["Exibição","Resolução da janela","Sincronização vertical","Limite de FPS"],
-	["Esquerda","Direita","Cima","Agachar","Salto","Ataque","Investida","Rolamento","Cura","Interação","Mapa","Inventário","Diário","Pausa"],
+	["Esquerda","Direita","Cima","Agachar","Salto","Ataque","Habilidade 1","Habilidade 2","Cura","Interação","Mapa","Inventário","Diário","Pausa"],
 	["Tremor da câmera","Flashes reduzidos","Velocidade do texto","Texto ampliado"]
 ]
 const WINDOWS=[Vector2i(960,540),Vector2i(1280,720),Vector2i(1440,810),Vector2i(1600,900),Vector2i(1920,1080)]
@@ -126,12 +126,20 @@ func bind_key(action,code):
 	custom[action]=code
 	hint_cache.clear()
 
+const Book=preload("res://00_global/abilities.gd")
+func action_label(i):
+	var p=get_tree().get_first_node_in_group("Player")
+	if p and i in [6,7]:
+		var id="dash" if i==6 else "morph_roll"
+		if p.has_ability(id):return Book.DATA[id].title
+	return LABELS[2][i]
+
 func conflict(action,code):
 	if code in [KEY_ESCAPE,KEY_F10,KEY_F9,KEY_R,KEY_H,KEY_ENTER,KEY_BACKSPACE,KEY_DELETE,KEY_TAB,KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:return "Tecla reservada"
 	for other in ACTIONS:
 		if other==action:continue
 		for event in InputMap.action_get_events(other):
-			if event is InputEventKey and code in [event.physical_keycode,event.keycode]:return "Em uso por "+LABELS[2][ACTIONS.find(other)]
+			if event is InputEventKey and code in [event.physical_keycode,event.keycode]:return "Em uso por "+action_label(ACTIONS.find(other))
 	return ""
 
 func key_name(action):
@@ -372,7 +380,7 @@ func paint():
 			label("Restaurar padrões" if i==count else "Voltar",x,y+16,box.size.x,12,gold)
 			continue
 		var baseline=y+(14 if page==2 else 17)
-		label(LABELS[page][i],x+9,baseline,157,12 if page==2 else 13,Color("ffefd6") if focus else Color("e6d8c9"),HORIZONTAL_ALIGNMENT_LEFT)
+		label(action_label(i) if page==2 else LABELS[page][i],x+9,baseline,157,(10 if i in [6,7] else 12) if page==2 else 13,Color("ffefd6") if focus else Color("e6d8c9"),HORIZONTAL_ALIGNMENT_LEFT)
 		if sliding(i):
 			var t=clampf(AudioManager.get_bus_volume(BUSES[i]) if page==0 else shake,0,1)
 			var at=Vector2(207+151*t,y+12)
@@ -391,6 +399,10 @@ func paint():
 			label(value(i),243,baseline,146,13,gold)
 
 	var hint="Tab   •   Categoria       Setas   •   Ajustar       Esc   •   Voltar"
+	if page==2 and index in [4,6]:
+		var p=get_tree().get_first_node_in_group("Player")
+		if p and index==4 and p.has_ability("double_jump"):hint="No ar   •   "+Book.DATA.double_jump.title
+		if p and index==6 and p.has_ability("dash_upgrade"):hint=Book.DATA.dash.title+"   •   "+Book.DATA.dash_upgrade.title
 	if capturing:hint="Pressione uma tecla ou Esc para cancelar"
 	label(warning if warning else hint,10,223,460,11,GOLD)
 	if preview_active:

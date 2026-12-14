@@ -27,34 +27,17 @@ signal interface_closed
 const DESIGN_SIZE := Vector2(420.0, 240.0)
 const FRAME_SIZE: int = 64
 const FRAMES_PER_ICON: int = 5
-const ICON_CENTER := Vector2(210.0, 70.0)
+const Book=preload("res://00_global/abilities.gd")
+const ICON_CENTER := Vector2(68, 86)
+var story: Label
 
-const ABILITIES := {
-	"dash": {
-		"row": 0, "title": "INVESTIDA",
-		"description": "Avance rapidamente e atravesse distâncias antes impossíveis, no chão ou no ar.",
-		"action": "dash", "usage": "No chão ou no ar"
-	},
-	"dash_upgrade": {
-		"row": 0, "title": "INVESTIDA SOMBRIA",
-		"description": "Atravesse inimigos e barreiras de luz carmesim durante a investida sombria.",
-		"action": "dash", "usage": "Use a Investida Sombria para atravessar os raios."
-	},
-	"double_jump": {
-		"row": 1, "title": "SALTO DUPLO",
-		"description": "Realize um segundo salto enquanto estiver no ar e alcance lugares antes inacessíveis.",
-		"action": "jump", "usage": "Enquanto estiver no ar"
-	},
-	"double_jump_upgrade": {
-		"row": 1, "title": "SALTO DUPLO APRIMORADO",
-		"description": "Aumenta a altura do segundo salto, permitindo alcançar plataformas mais elevadas.",
-		"action": "jump", "usage": "Enquanto estiver no ar"
-	},
-	"morph_roll": {
-		"row": 3, "title": "ROLAMENTO",
-		"description": "Transforme-se em uma esfera para atravessar passagens estreitas e explorar caminhos ocultos.",
-		"action": "morph_roll", "usage": "Transformar ou retornar"
-	}
+const ABILITIES = {
+"dash":{"row":0},
+"double_jump":{"row":1},
+"morph_roll":{"row":3},
+"dash_upgrade":{"row":0},
+"double_jump_upgrade":{"row":1}
+
 }
 
 var root_control: Control
@@ -140,7 +123,7 @@ func build_interface() -> void:
 	ornaments.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ornaments.draw.connect(draw_ornaments)
 
-	header_label = make_label("NOVA HABILIDADE ADQUIRIDA", Rect2(24, 12, 372, 18), 11, accent_gold)
+	header_label = make_label("Habilidade adquirida", Rect2(24, 12, 372, 18), 11, accent_gold)
 
 	icon = TextureRect.new()
 	popup.add_child(icon)
@@ -158,16 +141,18 @@ func build_interface() -> void:
 		icon.texture = icon_atlas
 
 	header_label.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
-	ability_title = make_label("", Rect2(20, 109, 380, 28), 22, text_main)
+	ability_title = make_label("", Rect2(109, 34, 298, 26), 19, text_main)
 	ability_title.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
-	description_label = make_label("", Rect2(42, 147, 336, 36), 12, text_soft)
+	story=make_label("",Rect2(119,62,276,67),11,Color("d5bd9d"))
+	story.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	description_label = make_label("", Rect2(23, 138, 374, 46), 11, text_soft)
 	description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	key_hint_label = make_label("", Rect2(30, 184, 360, 31), 11, accent_cyan)
 	key_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	continue_label = make_label("", Rect2(32, 217, 356, 16), 10, accent_gold)
 
-	content_nodes = [header_label, icon, ability_title, description_label, key_hint_label, continue_label]
+	content_nodes = [header_label, icon, ability_title, story, description_label, key_hint_label, continue_label]
 
 
 func make_label(value: String, rect: Rect2, font_size: int, font_color: Color) -> Label:
@@ -239,9 +224,9 @@ func draw_ornaments() -> void:
 		ornaments.draw_rect(Rect2(point, Vector2.ONE * (2.0 if i % 3 == 0 else 1.0)), particle_color)
 
 	# Separador dourado e moldura discreta para os comandos.
-	ornaments.draw_line(Vector2(62, 141), Vector2(200, 141), gold_dim, 1.0)
-	ornaments.draw_line(Vector2(220, 141), Vector2(358, 141), gold_dim, 1.0)
-	draw_diamond(Vector2(210, 141), 3.0, accent_gold)
+	ornaments.draw_line(Vector2(62, 134), Vector2(200, 134), gold_dim, 1.0)
+	ornaments.draw_line(Vector2(220, 134), Vector2(358, 134), gold_dim, 1.0)
+	draw_diamond(Vector2(210, 134), 3.0, accent_gold)
 	ornaments.draw_rect(Rect2(38, 188, 344, 23), Color("321b24"))
 	ornaments.draw_rect(Rect2(38, 188, 344, 23), Color("9b7047"), false, 1.0)
 
@@ -338,16 +323,14 @@ func open_ability(ability_name: String) -> void:
 	elif current_is_upgrade:
 		current_accent = upgrade_accent
 		icon.material = shadow_icon_material
-	header_label.text = "APRIMORAMENTO ADQUIRIDO" if current_is_upgrade else "NOVA HABILIDADE ADQUIRIDA"
+	header_label.text = "Aprimoramento adquirido" if current_is_upgrade else "Habilidade adquirida"
 	key_hint_label.add_theme_color_override("font_color", current_accent)
-	ability_title.text = str(data["title"])
-	description_label.text = str(data["description"])
-	# Acentos nos textos exibidos; os nomes internos permanecem iguais.
-	description_label.text = description_label.text.replace("distancias", "distâncias").replace("impossiveis", "impossíveis").replace("chao", "chão").replace("inacessíveis", "inacessíveis").replace("Desca", "Desça").replace("proximos", "próximos")
-	var usage: String = str(data["usage"]).replace("chao", "chão")
-	key_hint_label.text = "%s — %s" % [get_action_key_name(str(data["action"])), usage]
-	if ability_name == "morph_roll":
-		key_hint_label.text = "%s — Transformar / retornar  |  %s — Pular" % [get_action_key_name("morph_roll"), get_action_key_name("jump")]
+	var id="double_jump" if ability_name=="double_jump_upgrade" else ability_name
+	var entry=Book.DATA[id]
+	ability_title.text=entry.title
+	story.text=entry.story
+	description_label.text=entry.use if id==ability_name else "Aumenta a altura do segundo salto."
+	key_hint_label.text=Book.hint(id)
 	continue_label.text = "Pressione %s para continuar" % get_action_key_name(continue_action)
 	update_icon_animation()
 	for node in content_nodes:

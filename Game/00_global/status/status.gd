@@ -12,6 +12,43 @@ func _ready() -> void:
 	SceneManager.load_scene_started.connect(_transition)
 func _input(event: InputEvent) -> void:
 	if Preferences.visible:return
+	if opened and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.is_pressed() and not event.is_echo():
+		var click=event is InputEventMouseButton and event.button_index==1
+		var accept=event.is_action_pressed("ui_accept")
+		var dir=int(event.is_action_pressed("ui_down"))-int(event.is_action_pressed("ui_up"))
+		if panel.detail:
+			if click or accept or event.is_action_pressed("ui_cancel") or event.is_action_pressed("inventory"):panel.detail=false
+		elif dir:
+			for n in range(1,5):
+				var next=posmod(panel.cursor+n*dir,4)
+				if panel.player.has_ability(panel.Book.IDS[next]):
+					panel.cursor=next
+					break
+		elif click or accept:
+			if click:
+				var pos=event.position*Vector2(480,270)/panel.size
+				for n in range(4):
+					if Rect2(219,93+n*35,238,31).has_point(pos) and panel.player.has_ability(panel.Book.IDS[n]):
+						panel.cursor=n
+						panel.detail=true
+				if not panel.detail:
+					_nav_click(pos)
+			else:panel.detail=panel.player.has_ability(panel.Book.IDS[panel.cursor])
+		else:
+			_handle(event)
+			return
+		get_viewport().set_input_as_handled()
+		panel.queue_redraw()
+		return
+	_handle(event)
+
+func _nav_click(pos):
+	if Rect2(341,43,124,24).has_point(pos):
+		_close(false)
+		Memories.open_journal()
+	elif Rect2(211,43,124,24).has_point(pos):_show_map()
+
+func _handle(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and opened:
 		var p: Vector2 = event.position * Vector2(480,270) / panel.size
 		if Rect2(341,43,124,24).has_point(p):
@@ -39,6 +76,8 @@ func _input(event: InputEvent) -> void:
 func _open() -> void:
 	panel.player=get_tree().get_first_node_in_group("Player") as Player
 	if not is_instance_valid(panel.player): return
+	panel.cursor=0
+	panel.detail=false
 	opened=true
 	get_tree().paused=true
 	panel.show()
