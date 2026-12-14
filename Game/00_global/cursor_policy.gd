@@ -11,7 +11,10 @@ func _process(_delta: float) -> void:
 func _update_cursor() -> void:
 	var show_cursor := false
 	var scene := get_tree().current_scene
-	if not SceneManager.is_transitioning and (Memories.mode == "journal" or PlayerStatus.opened or WorldMap.owns_pause):
+	var death_menu := get_tree().get_first_node_in_group("cursor_game_over") as CanvasLayer
+	if is_instance_valid(death_menu) and death_menu.visible and not death_menu.is_queued_for_deletion():
+		show_cursor = true
+	elif not SceneManager.is_transitioning and (Memories.mode == "journal" or PlayerStatus.opened or WorldMap.owns_pause):
 		show_cursor = true
 	elif Memories.mode == "" and not SceneManager.is_transitioning:
 		if is_instance_valid(scene) and scene.scene_file_path == "res://tile_screen/title_screen.tscn":
