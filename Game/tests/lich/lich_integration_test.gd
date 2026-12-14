@@ -117,6 +117,11 @@ func run() -> void:
 	player.attack_area.damage = 1000
 	player.attack_area.activation_id += 1
 	lich._on_damage_taken(player.attack_area)
+	check(lich.hp == 12.0 and not lich.is_dead, "lethal damage cannot skip ritual")
+	lich.ultimate_started = true
+	lich.ultimate_finished = true
+	player.attack_area.activation_id += 1
+	lich._on_damage_taken(player.attack_area)
 	check(lich.is_dead and not lich._apply_contact_damage(), "death disables combat")
 	await get_tree().create_timer(4.2).timeout
 	check(level.victory_shown and lich.anim == "Death" and lich.finished, "death animation and victory")

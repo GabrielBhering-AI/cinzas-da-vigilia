@@ -31,7 +31,7 @@ func _ready() -> void:
 	check(is_instance_valid(player), "player spawned")
 	check(boss.sprite.sprite_frames.get_animation_names().size() == 12, "12 original animations")
 	check(boss.sprite.sprite_frames.get_frame_texture(&"idle", 0).get_size() == Vector2(256, 256), "enhanced atlas 256px frame")
-	check(player.can_use_ability("dash") and player.can_use_ability("double_jump") and player.can_use_ability("ground_slam"), "abilities available in test scene")
+	check(player.can_use_ability("dash") and player.can_use_ability("double_jump") and not player.can_use_ability("ground_slam"), "abilities available in test scene")
 	check(boss._flight_height() == 120.0, "double jump flight height")
 	check(boss.active, "boss proximity activation")
 	check(arena.phase == 0, "initial arena violet")
@@ -73,10 +73,7 @@ func _ready() -> void:
 	boss.damage_area.take_damage(hit)
 	check(is_equal_approx(boss.hp, old - hit.damage * boss.armor_damage_multiplier), "armor halves sword damage during attack")
 	boss._rest()
-	old = boss.hp
-	player.slam_attack_area.activation_id += 1
-	boss.damage_area.take_damage(player.slam_attack_area)
-	check(is_equal_approx(boss.hp, old - player.slam_attack_area.damage * boss.slam_recovery_multiplier), "ground slam bonus during recovery")
+	check(not player.can_ground_slam(), "removed ground slam cannot activate")
 	# Test real player damage function and dash invulnerability.
 	boss._rest()
 	player.is_invulnerable = false
@@ -102,7 +99,7 @@ func _ready() -> void:
 	check(boss._wave_height() > 105.0, "enraged wave higher than normal jump")
 	boss.goal = Vector2(320, boss.ground_y)
 	boss._release_waves(boss._wave_height())
-	check(boss.waves.size() == 2 and boss.waves[0].height == boss.high_wave_height, "high shockwaves generated")
+	check(boss.waves.size() == 2 and boss.waves[0].height == boss.ground_y - boss.arena_ceiling_y, "high shockwaves generated")
 	# Actual damage geometry: feet at normal-jump apex remain in tall wave; double-jump clears it.
 	var wave: Dictionary = boss.waves[0]
 	player.is_invulnerable = false
@@ -113,7 +110,9 @@ func _ready() -> void:
 	player.is_invulnerable = false
 	player.damage_cooldown.stop()
 	player.global_position = Vector2(wave.pos.x, boss.ground_y - 150.0)
-	check(not boss._damage_in_rect(wave.pos, Vector2(40, wave.height), boss.impact_damage), "double jump height clears tall wave")
+	check(boss._damage_in_rect(wave.pos, Vector2(40, wave.height), boss.impact_damage), "double jump cannot clear phase II wave")
+	player.is_invulnerable = false
+	player.damage_cooldown.stop()
 	player.global_position = Vector2(wave.pos.x, boss.ground_y)
 	player.dash_invulnerable = true
 	check(not boss._damage_in_rect(wave.pos, Vector2(40, wave.height), boss.impact_damage), "upgraded dash crosses tall wave without damage")
@@ -127,7 +126,7 @@ func _ready() -> void:
 	# Without test abilities, fallback remains viable.
 	player.unlock_all_abilities_for_testing = false
 	player.double_jump = false
-	check(boss._wave_height() == 24.0 and boss._flight_height() <= 75.0, "accessible fallback without double jump")
+	check(boss._flight_height() <= 75.0, "flight fallback without double jump")
 	player.unlock_all_abilities_for_testing = true
 	hit.damage = 100.0
 	hit.activation_id += 1

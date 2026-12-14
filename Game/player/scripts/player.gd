@@ -57,10 +57,14 @@ var previous_state : PlayerState :
 var hp : float = 20
 var max_hp : float = 20
 @export_category("Cura / Frasco de Cinzas")
-@export_range(1, 9, 1) var max_heal_charges: int = 3
+@export_range(1, 9, 1) var max_heal_charges: int = 6
 @export var heal_amount: float = 5.0
 @export_range(0.25, 2.0, 0.05) var heal_cast_time: float = 0.85
-var heal_charges: int = 3
+var heal_charges: int = 6
+@export_range(1, 50, 1) var hits_per_heal: int = 10
+var essence_hits: int = 0
+var essence_refill_serial: int = 0
+var essence_hit_serial: int = 0
 var heal_progress: float = 0.0
 var heal_casting: bool = false
 var heal_flash: float = 0.0
@@ -95,6 +99,9 @@ func _ready() -> void:
 		return
 
 	heal_charges = max_heal_charges
+	essence_hits = 0
+	ground_slam = false
+	ground_slam_upgrade = false
 	initialize_states()
 
 	call_deferred("reparent", get_tree().root)
@@ -188,16 +195,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 	# =====================================
-	# GROUND SLAM
+	# GROUND SLAM REMOVIDO
 	# =====================================
-
-	if event.is_action_pressed("down"):
-
-		if can_ground_slam():
-
-			change_state(ground_slam_state)
-
-			return
+	# O antigo impacto no chao deixou de fazer parte do kit do jogador.
 
 	# Pulo com altura variavel
 	if event.is_action_released("jump") and velocity.y < 0:
@@ -407,6 +407,26 @@ func update_direction() -> void:
 
 
 
+# Chamado somente depois de um inimigo confirmar perda real de vida.
+func gain_heal_essence() -> bool:
+	if hp <= 0.0 or SaveManager.is_loading or SceneManager.is_transitioning:
+		return false
+	if heal_charges >= max_heal_charges:
+		essence_hits = 0
+		return false
+	essence_hits += 1
+	essence_hit_serial += 1
+	if essence_hits >= maxi(1, hits_per_heal):
+		essence_hits = 0
+		heal_charges = mini(max_heal_charges, heal_charges + 1)
+		essence_refill_serial += 1
+	return true
+
+func get_essence_ratio() -> float:
+	if heal_charges >= max_heal_charges:
+		return 0.0
+	return clampf(float(essence_hits) / float(maxi(1, hits_per_heal)), 0.0, 1.0)
+
 func can_start_heal() -> bool:
 	return hp > 0.0 and hp < max_hp and heal_charges > 0 and is_on_floor() and not morph_active and not SaveManager.is_loading and not SceneManager.is_transitioning and (current_state == %Idle or current_state == %Run)
 
@@ -430,6 +450,7 @@ func cancel_heal() -> void:
 func refill_heals() -> void:
 	cancel_heal()
 	heal_charges = max_heal_charges
+	essence_hits = 0
 
 func restore_health_and_heals() -> void:
 	# Nao ressuscita o jogador nem altera as habilidades.
@@ -599,6 +620,7 @@ func reset_after_death() -> void:
 	# Restaura a vida e os frascos
 	hp = max_hp
 	heal_charges = max_heal_charges
+	essence_hits = 0
 	heal_casting = false
 	heal_progress = 0.0
 	heal_flash = 0.0
@@ -643,6 +665,9 @@ func reset_after_death() -> void:
 
 func can_use_ability(ability_name: String) -> bool:
 
+	if ability_name == "ground_slam" or ability_name == "ground_slam_upgrade":
+		return false
+
 	if unlock_all_abilities_for_testing:
 		return true
 
@@ -655,7 +680,7 @@ func has_upgraded_dash() -> bool:
 
 
 func has_upgraded_ground_slam() -> bool:
-	return ground_slam_upgrade or test_upgraded_ground_slam
+	return false
 
 
 func can_double_jump() -> bool:
@@ -715,27 +740,6 @@ func can_dash() -> bool:
 
 
 func can_ground_slam() -> bool:
-
-	# Verifica se a habilidade foi desbloqueada
-	if not can_use_ability("ground_slam"):
-		return false
-
-	# Impede utilizar depois de morrer
-	if hp <= 0.0:
-		return false
-
-	# Somente permite utilizar no ar
-	if is_on_floor():
-		return false
-
-	# Estados que permitem iniciar o Ground Slam
-	if current_state in [
-		%Jump,
-		%Fall,
-		%DoubleJump
-	]:
-		return true
-
 	return false
 
 
@@ -853,10 +857,10 @@ func has_ability(ability_name: String) -> bool:
 			return dash_upgrade
 
 		"ground_slam":
-			return ground_slam
+			return false
 
 		"ground_slam_upgrade":
-			return ground_slam_upgrade
+			return false
 
 		"morph_roll":
 			return morph_roll
@@ -880,13 +884,8 @@ func unlock_ability(ability_name: String) -> bool:
 		"dash_upgrade":
 			dash_upgrade = true
 
-		"ground_slam":
-			ground_slam = true
-
-		"ground_slam_upgrade":
-			if not ground_slam:
-				return false
-			ground_slam_upgrade = true
+		"ground_slam", "ground_slam_upgrade":
+			return false
 
 		"morph_roll":
 			morph_roll = true

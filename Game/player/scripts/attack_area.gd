@@ -3,6 +3,7 @@ class_name AttackArea extends Area2D
 
 @export var damage : float = 1
 var activation_id: int = 0
+var essence_targets: Dictionary = {}
 
 func _ready() -> void:
 	body_entered.connect( _on_body_entered )
@@ -35,6 +36,7 @@ func activate(duration: float = 0.1) -> void:
 
 func set_activate(value: bool = true) -> void:
 	activation_id += 1
+	essence_targets.clear()
 	monitoring = value
 	visible = value
 
@@ -46,3 +48,16 @@ func flip( direction_x : float ) -> void:
 	elif direction_x < 0:
 		scale.x = -1
 	pass
+
+# Only sword/slam owned by Player; at most one essence reward per target per swing.
+func confirm_enemy_damage(enemy: Node, actual_damage: float) -> void:
+	if actual_damage <= 0.0 or not is_instance_valid(enemy):
+		return
+	var player := get_parent() as Player
+	if player == null or (self != player.attack_area and self != player.slam_attack_area):
+		return
+	var id := enemy.get_instance_id()
+	if essence_targets.has(id):
+		return
+	essence_targets[id] = true
+	player.gain_heal_essence()

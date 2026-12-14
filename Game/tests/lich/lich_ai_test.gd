@@ -55,7 +55,7 @@ func run() -> void:
 	boss._rest(1.0)
 	boss._face(210.0)
 	boss._prepare_attack("StaffSweep")
-	check(boss.state == "windup" and boss.anim == "Idle", "extra sweep warning precedes original animation")
+	check(boss.state == "windup" and boss.anim == "StaffSweep", "staff windup uses actual attack pose")
 	player.global_position = Vector2(249, 304)
 	player.velocity = Vector2.ZERO
 	player.is_invulnerable = false

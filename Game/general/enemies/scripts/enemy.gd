@@ -322,12 +322,14 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	if hit.damage <= 0.0:
 		return
 
+	var essence_old_health := health
 	# Reduz a vida do inimigo
 	health = maxf(
 		health - hit.damage,
 		0.0
 	)
 
+	hit.confirm_enemy_damage(self, essence_old_health - health)
 	# Verifica se o golpe foi fatal
 	if health <= 0.0:
 		die()

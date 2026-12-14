@@ -43,7 +43,7 @@ func _enable_test_abilities() -> void:
 			player.unlock_all_abilities_for_testing = true
 			if enable_upgrades_for_test:
 				player.test_upgraded_dash = true
-				player.test_upgraded_ground_slam = true
+				player.test_upgraded_ground_slam = false
 			return
 
 func _on_crawller_defeated() -> void:

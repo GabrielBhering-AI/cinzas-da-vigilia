@@ -28,20 +28,20 @@ func _ready() -> void:
 	player.velocity = Vector2.ZERO
 	await frames(12)
 	check(InputMap.has_action("heal") and InputMap.action_get_events("heal")[0].physical_keycode == KEY_F, "F binding")
-	check(player.heal_charges == 3 and is_instance_valid(player.get_node("PlayerHud").heal_hud), "initial charges and HUD")
+	check(player.heal_charges == player.max_heal_charges and is_instance_valid(player.get_node("PlayerHud").heal_hud), "initial charges and HUD")
 	press_heal(player)
 	check(not player.heal_casting, "full HP cannot consume charge")
 	player.hp = 12.0
 	press_heal(player)
 	check(player.heal_casting and player.current_state == player.heal_state, "heal input starts channel")
 	await frames(25)
-	check(player.heal_casting and player.hp == 12.0 and player.heal_charges == 3, "no immediate healing or consumption")
+	check(player.heal_casting and player.hp == 12.0 and player.heal_charges == player.max_heal_charges, "no immediate healing or consumption")
 	await frames(35)
-	check(not player.heal_casting and player.hp == 17.0 and player.heal_charges == 2, "completed heal consumes one charge and gives five HP")
+	check(not player.heal_casting and player.hp == 17.0 and player.heal_charges == player.max_heal_charges - 1, "completed heal consumes one charge and gives five HP")
 	press_heal(player)
 	await frames(10)
 	check(player.take_damage(2.0, player.global_position + Vector2(30, 0)), "damage accepted during channel")
-	check(not player.heal_casting and player.heal_charges == 2 and player.hp == 15.0, "hit interrupts with no charge loss")
+	check(not player.heal_casting and player.heal_charges == player.max_heal_charges - 1 and player.hp == 15.0, "hit interrupts with no charge loss")
 	await frames(80)
 	player.global_position = Vector2(140, boss.ground_y)
 	player.velocity = Vector2.ZERO
@@ -49,15 +49,16 @@ func _ready() -> void:
 	player.hp = 19.0
 	press_heal(player)
 	await frames(60)
-	check(player.hp == 20.0 and player.heal_charges == 1, "healing clamps to maximum")
+	check(player.hp == 20.0 and player.heal_charges == player.max_heal_charges - 2, "healing clamps to maximum")
 	player.hp = 10.0
+	player.heal_charges = 1
 	press_heal(player)
 	await frames(60)
 	check(player.heal_charges == 0 and player.hp == 15.0, "third charge consumed")
 	press_heal(player)
 	check(not player.heal_casting, "no infinite healing with empty charges")
 	player.refill_heals()
-	check(player.heal_charges == 3 and player.hp == 15.0, "refill independent of HP")
+	check(player.heal_charges == player.max_heal_charges and player.hp == 15.0, "refill independent of HP")
 	# Contact is tested in each tangible state, with player exactly inside core.
 	boss.active = true
 	var valid := true

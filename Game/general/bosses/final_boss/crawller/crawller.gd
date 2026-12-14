@@ -23,8 +23,10 @@ enum State { REST, TAKEOFF, FLY, DIVE_START, DIVE, DIVE_END, IMPACT, PROJECTILE,
 
 @export_range(0.0, 1.0) var armor_damage_multiplier := 0.50
 @export var slam_recovery_multiplier := 1.35
-@export var high_wave_height := 110.0
-@export var wave_speed := 245.0
+@export var first_phase_wave_height := 110.0
+@export var arena_ceiling_y := 0.0
+@export var first_phase_wave_speed := 245.0
+@export var wave_speed := 380.0
 @export var explosion_radius := 105.0
 
 @export_category("Impacto / aviso")
@@ -70,7 +72,8 @@ var aim_locked := false
 var second_aim_locked := false
 var impact_contact_time := 0.0
 var impact_wave_time := 0.0
-var impact_height_locked := 24.0
+var impact_height_locked := 110.0
+var impact_wave_speed_locked := 245.0
 var impact_rate := 1.0
 var wave_released := false
 var last_attack: StringName = &""
@@ -150,7 +153,8 @@ func reset_pattern() -> void:
 	wave_released = false
 	aim_locked = false
 	second_aim_locked = false
-	impact_height_locked = 24.0
+	impact_height_locked = first_phase_wave_height
+	impact_wave_speed_locked = first_phase_wave_speed
 	last_attack = &""
 	pending_attack = &"dive"
 	combo_dive_used = false
@@ -224,6 +228,10 @@ func _physics_process(delta: float) -> void:
 					_land_after_attack()
 		State.LAND:
 			global_position.y = lerpf(start_pos.y, ground_y, smoothstep(0.0, 1.0, t))
+			# Reverse the takeoff poses, arriving at the exact idle pose.
+			var land_frames := sprite.sprite_frames.get_frame_count(&"takeoff")
+			var land_frame := (1.0 - t) * float(land_frames - 1)
+			sprite.set_frame_and_progress(clampi(ceili(land_frame), 0, land_frames - 1), 0.0)
 			if t >= 1.0:
 				_rest()
 		State.IMPACT:
@@ -387,6 +395,7 @@ func _begin_attack(attack: StringName) -> void:
 			impact_contact_time = enraged_impact_warning_time if enraged else impact_warning_time
 			impact_wave_time = impact_contact_time + (enraged_wave_release_delay if enraged else wave_release_delay)
 			impact_height_locked = _wave_height()
+			impact_wave_speed_locked = wave_speed if enraged else first_phase_wave_speed
 			wave_released = false
 			duration = maxf(impact_wave_time + 0.45, impact_contact_time + 13.0 / (14.0 * impact_rate))
 			# Controla os frames pela fisica: aviso longo, impacto no frame 10,
@@ -420,13 +429,17 @@ func _update_impact_attack() -> void:
 		hit_done = _damage_in_rect(goal + Vector2(0, -40), Vector2(132, 85), impact_damage)
 	if elapsed >= impact_wave_time and not wave_released:
 		wave_released = true
-		_release_waves(impact_height_locked)
+		_release_waves(impact_height_locked, impact_wave_speed_locked)
 	if elapsed >= duration:
 		_rest()
 
 func _land_after_attack() -> void:
-	# Idle ja tem os pes no limite inferior da celula: descida suave.
-	_enter(State.LAND, &"idle", 0.25)
+	# Do not switch to the grounded silhouette while still in the air.
+	var distance := absf(ground_y - global_position.y)
+	_enter(State.LAND, &"takeoff")
+	duration = clampf(distance / 170.0, 0.38, 0.85)
+	sprite.pause()
+	sprite.set_frame_and_progress(sprite.sprite_frames.get_frame_count(&"takeoff") - 1, 0.0)
 
 func _update_hurtbox() -> void:
 	if not is_instance_valid(hurt_shape):
@@ -434,7 +447,7 @@ func _update_hurtbox() -> void:
 	var airborne := state != State.REST and state != State.LAND and not (state == State.IMPACT and elapsed >= impact_contact_time)
 	var center := -76.0 if airborne else -52.0
 	if state == State.LAND:
-		center = -52.0
+		center = lerpf(-76.0, -52.0, clampf(elapsed / duration, 0.0, 1.0))
 	if state == State.EXPLOSION:
 		center = -70.0
 	hurt_shape.position = Vector2(4.0 * facing, center)
@@ -460,7 +473,9 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	var multiplier := armor_damage_multiplier if _guarded() else 1.0
 	if hit == target.slam_attack_area and not _guarded():
 		multiplier = slam_recovery_multiplier
+	var essence_old_hp := hp
 	hp = maxf(0.0, hp - maxf(0.0, hit.damage) * multiplier)
+	hit.confirm_enemy_damage(self, essence_old_hp - hp)
 	health_bar.value = hp
 	flash_time = 0.10
 	if hurt_sound != null:
@@ -516,12 +531,13 @@ func _impact() -> void:
 	impact_age = 0.0
 	impact_occurred.emit(4.0)
 
-func _release_waves(height: float) -> void:
+func _release_waves(height: float, speed: float = -1.0) -> void:
+	var travel_speed := speed if speed > 0.0 else (wave_speed if enraged else first_phase_wave_speed)
 	for direction in [-1.0, 1.0]:
-		waves.append({"pos": goal + Vector2(float(direction) * 30.0, -height * 0.5), "dir": float(direction), "age": 0.0, "height": height})
+		waves.append({"pos": goal + Vector2(float(direction) * 30.0, -height * 0.5), "dir": float(direction), "age": 0.0, "height": height, "speed": travel_speed})
 
 func _wave_height() -> float:
-	return high_wave_height if enraged and is_instance_valid(target) and target.can_use_ability("double_jump") else 24.0
+	return maxf(first_phase_wave_height, ground_y - arena_ceiling_y) if enraged else first_phase_wave_height
 
 func _update_effects(delta: float) -> void:
 	if impact_age >= 0.0:
@@ -536,7 +552,7 @@ func _update_effects(delta: float) -> void:
 			projectiles.remove_at(i)
 	for i in range(waves.size() - 1, -1, -1):
 		var w := waves[i]
-		w.pos.x += w.dir * wave_speed * delta
+		w.pos.x += w.dir * float(w.get("speed", wave_speed)) * delta
 		w.age += delta
 		if w.age > 3.0 or w.pos.x < 0 or w.pos.x > 640 or _damage_in_rect(w.pos, Vector2(40, w.height), impact_damage):
 			waves.remove_at(i)

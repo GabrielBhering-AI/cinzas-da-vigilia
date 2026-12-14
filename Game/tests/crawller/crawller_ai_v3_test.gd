@@ -108,7 +108,7 @@ func _ready() -> void:
 		check(boss.state == boss.State.REST and boss.sprite.is_playing(), "idle animation resumes after manual frames, rage=" + str(rage))
 	# Test actual player jump physics while a high barrier moves toward the player.
 	boss.reset_pattern()
-	boss.hp = boss.max_hp * 0.4
+	boss.hp = boss.max_hp
 	player.global_position = Vector2(430, boss.ground_y)
 	player.velocity = Vector2.ZERO
 	player.is_invulnerable = false
@@ -126,8 +126,8 @@ func _ready() -> void:
 	await frames(25)
 	player._unhandled_input(jump)
 	await frames(12)
-	check(player.air_jump_used and start_y - player.global_position.y > boss.high_wave_height, "real double jump reaches above tall wave")
-	boss._release_waves(boss.high_wave_height)
+	check(player.air_jump_used and start_y - player.global_position.y > boss.first_phase_wave_height, "real double jump reaches above tall wave")
+	boss._release_waves(boss.first_phase_wave_height)
 	for i in range(36):
 		await get_tree().physics_frame
 		boss._update_effects(1.0 / 60.0)

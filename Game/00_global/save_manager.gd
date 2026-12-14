@@ -51,7 +51,9 @@ func prepare_new_game(scene_path: String) -> void:
 		"y": 230,
 		"hp": 20,
 		"max_hp": 20,
-		"heal_charges": 3,
+		"heal_charges": 6,
+		"max_heal_charges": 6,
+		"essence_hits": 0,
 		"dash": false,
 		"dash_upgrade": false,
 		"double_jump": false,
@@ -114,6 +116,8 @@ func save_game() -> void:
 		"hp": player.hp,
 		"max_hp": player.max_hp,
 		"heal_charges": player.heal_charges,
+		"max_heal_charges": player.max_heal_charges,
+		"essence_hits": player.essence_hits,
 		"dash": player.dash,
 		"dash_upgrade": player.dash_upgrade,
 		"double_jump": player.double_jump,
@@ -210,7 +214,9 @@ func setup_player() -> bool:
 	player.max_hp = float(save_data.get("max_hp", 20))
 	player.hp = clampf(float(save_data.get("hp", 20)), 0.0, player.max_hp)
 	player.cancel_heal()
+	player.max_heal_charges = clampi(int(save_data.get("max_heal_charges", player.max_heal_charges)), 1, 9)
 	player.heal_charges = clampi(int(save_data.get("heal_charges", player.max_heal_charges)), 0, player.max_heal_charges)
+	player.essence_hits = 0 if player.heal_charges == player.max_heal_charges else clampi(int(save_data.get("essence_hits", 0)), 0, maxi(0, player.hits_per_heal - 1))
 	apply_saved_abilities(player)
 	player.velocity = Vector2.ZERO
 	player.global_position = Vector2(
