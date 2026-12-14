@@ -4,10 +4,10 @@ signal dismissed
 const FONT=preload("res://general/fonts/alagard.ttf")
 const FILE="user://preferencias.cfg"
 const TABS=["Áudio","Vídeo","Controles","Acessibilidade"]
-const BUSES=["Master","Music","SFX","Ambience","UI"]
+const BUSES=["Master","Music","SFX","UI"]
 const ACTIONS=["left","right","up","down","jump","attack","dash","morph_roll","heal","action","map","inventory","journal","pause"]
 const LABELS=[
-	["Geral","Música","Efeitos","Ambiente","Interface"],
+	["Geral","Música","Efeitos","Interface"],
 	["Exibição","Resolução da janela","Sincronização vertical","Limite de FPS"],
 	["Esquerda","Direita","Cima","Agachar","Salto","Ataque","Habilidade 1","Habilidade 2","Cura","Interação","Mapa","Inventário","Diário","Pausa"],
 	["Tremor da câmera","Flashes reduzidos","Velocidade do texto","Texto ampliado"]

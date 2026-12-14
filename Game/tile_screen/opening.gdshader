@@ -3,15 +3,35 @@ uniform float progress=0.;
 uniform int style=2;
 void fragment(){
 	vec2 p=UV*vec2(480.,270.);
-	// Blend the rectangular imprint in the painted menu recess into the mist.
-	vec2 q=abs(p-vec2(240.,179.));
-	float fog=1.-smoothstep(.93,1.60,length(q/vec2(94.,56.)));
-	if(fog>0.){
-		vec3 shade=mix(vec3(.048,.062,.085),vec3(.083,.138,.179),smoothstep(140.,221.,p.y));
-		float edge=max(smoothstep(50.,61.,q.x),smoothstep(27.,34.,q.y));
-		float gold=1.-smoothstep(1.,3.,abs(p.y-137.5));
-		gold=max(gold,1.-smoothstep(1.,3.,abs(p.y-221.5)));
-		COLOR.rgb=mix(COLOR.rgb,shade,fog*smoothstep(130.,144.,p.y)*(1.-smoothstep(215.,236.,p.y))*(.91+.09*edge)*(1.-gold*smoothstep(.04,.18,COLOR.r-COLOR.b*.6)));
+	// Preserve the original arches. Repair only the two painted horizontal seams.
+	float xdist=abs(p.x-240.);
+	float side=sign(p.x-240.);
+	float top=p.y<179.?143.8:213.8;
+	float sy=sign(p.y-179.);
+	float inset=(p.y-top)*(-sy);
+	float inside=63.-xdist;
+	float rim=min(inset,inside);
+	float factor=1.-.21*(1.-smoothstep(3.,23.,rim));
+	if(rim>0.)COLOR.rgb*=factor;
+	if(rim>-5. && rim<5.){
+		vec2 a=vec2(240.+side*min(xdist,58.),clamp(p.y,148.8,208.8));
+		vec2 b=vec2(240.+side*(inside<5.?68.:xdist),inset<5.?top+sy*5.:p.y);
+		if(inset<5. && xdist<37.) b.y=top+sy*3.0;
+		if(inside<5.){
+			float bend=1.7*sin(p.y*.29)+.65*sin(p.y*.93);
+			a.x-=side*(2.+bend);
+			b.x+=side*.3*sin(p.y*.3);
+		}
+		vec3 outer=texture(TEXTURE,b/vec2(480.,270.)).rgb;
+		vec3 inner=texture(TEXTURE,a/vec2(480.,270.)).rgb*.795;
+		vec3 join=mix(outer,inner,smoothstep(-5.,5.,rim));
+		COLOR.rgb=mix(COLOR.rgb,join,1.-smoothstep(1.,5.,abs(rim)));
+	}
+	// The ornaments belong to the menu, not the scenery.
+	if(xdist<37. && (abs(p.y-137.5)<3. || abs(p.y-221.5)<3.)){
+		float y=p.y<170.?137.5:221.5;
+		vec3 stone=mix(texture(TEXTURE,vec2((xdist<6.?246.:p.x)/480.,(y-3.8)/270.)).rgb,texture(TEXTURE,vec2((xdist<6.?246.:p.x)/480.,(y+3.8)/270.)).rgb,(p.y-y+3.8)/7.6);
+		COLOR.rgb=mix(stone,COLOR.rgb,smoothstep(.73,.9,progress));
 	}
 	float t=progress;
 	float sky=smoothstep(.12,.47,t);

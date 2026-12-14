@@ -8,8 +8,8 @@ const ASH=Color("c8b39f")
 const PALE=Color("fff1d7")
 const EDGE=Color("9b7047")
 const INK=Color("140f10f5")
-const BUSES=["Master","Music","SFX","UI","Ambience"]
-const NAMES=["Geral","Música","Efeitos","Interface","Ambiente"]
+const BUSES=["Master","Music","SFX","UI"]
+const NAMES=["Geral","Música","Efeitos","Interface"]
 var mode:=0
 var sel:=0
 var focus:=0
@@ -68,7 +68,7 @@ func active()->Array:
 			if rows[sel].bad: return [5,6]
 			if rows[sel].data.is_empty(): return [4,5]
 			return [4,5,6]
-		1:return [0,1,2,3,4,5]
+		1:return [0,1,2,3,5]
 		2:return [0]
 		_:return [0,1]
 
@@ -133,7 +133,7 @@ func _input(e):
 			point(i)
 			if e is InputEventMouseButton and e.pressed and e.button_index==1:
 				get_viewport().set_input_as_handled()
-				if mode==1 and i<5:
+				if mode==1 and i<4:
 					AudioManager.set_bus_volume(BUSES[i],clampf((e.position.x-215)/146,0,1))
 				else:accept()
 			return
@@ -142,7 +142,7 @@ func _input(e):
 	var dy:=int(e.is_action_pressed("ui_down"))-int(e.is_action_pressed("ui_up"))
 	if e.is_action_pressed("ui_cancel"):cancel()
 	elif e.is_action_pressed("ui_accept") or e.is_action_pressed("action"):accept()
-	elif dx!=0 and mode==1 and focus<5:
+	elif dx!=0 and mode==1 and focus<4:
 		var bus=BUSES[focus]
 		AudioManager.set_bus_volume(bus,clampf(AudioManager.get_bus_volume(bus)+dx*.05,0,1))
 	elif dx or dy:
@@ -188,7 +188,7 @@ func _draw():
 	if mode==1:
 		draw_rect(Rect2(89,20,302,230),INK)
 		label("Configurações",0,49,480,21,GOLD)
-		for i in range(5):
+		for i in range(4):
 			var y:=int(box(i).position.y)
 			label(NAMES[i],118,y+16,90,13,GOLD if focus==i else ASH,HORIZONTAL_ALIGNMENT_LEFT)
 			draw_rect(Rect2(215,y+10,146,2),EDGE)
