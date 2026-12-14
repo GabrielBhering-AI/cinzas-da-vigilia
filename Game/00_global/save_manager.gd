@@ -11,6 +11,29 @@ var discovered_areas: Array = []
 var persistent_data: Dictionary
 var has_active_checkpoint: bool = false
 var is_loading: bool = false
+var journey_seconds := 0.0
+var partial_time := false
+var since_write := 0.0
+
+func _process(delta: float) -> void:
+	if is_loading or SceneManager.is_transitioning or get_tree().paused or Memories.mode != "": return
+	if save_data.is_empty() or persistent_data.get("guardian:ultima_vigilia",false): return
+	if not WorldMap.rooms.has(SceneManager.get_current_scene_path()): return
+	var hero := get_tree().get_first_node_in_group("Player") as Player
+	if hero == null or hero.hp <= 0 or hero.progression_test_mode: return
+	journey_seconds += delta
+	since_write += delta
+	if has_active_checkpoint and since_write >= 30.0:
+		since_write = 0.0
+		write_save_data()
+
+func store_time() -> void:
+	if has_active_checkpoint and not is_loading and since_write > 0:
+		write_save_data()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: store_time()
+
 
 
 # Only the title screen can select the active slot.
@@ -24,6 +47,9 @@ func select_slot(index: int) -> void:
 # NEW GAME
 func prepare_new_game(scene_path: String) -> void:
 	has_active_checkpoint = false
+	journey_seconds = 0.0
+	partial_time = false
+	since_write = 0.0
 	discovered_areas = []
 	persistent_data = {}
 	var valid_path: String = SceneManager.resolve_scene_path(scene_path)
@@ -157,6 +183,8 @@ func record_victory() -> bool:
 	return persist_progress()
 
 func write_save_data() -> bool:
+	save_data["journey_seconds"] = journey_seconds
+	save_data["partial_time"] = partial_time
 	var path := get_file_name()
 	var temp := path + ".tmp"
 	var backup := path + ".bak"
@@ -220,6 +248,9 @@ func load_game(retained: Dictionary = {}) -> bool:
 		return false
 	is_loading = true
 	save_data = loaded_data
+	journey_seconds = float(save_data.get("journey_seconds",0.0))
+	partial_time = bool(save_data.get("partial_time",not save_data.has("journey_seconds")))
+	since_write = 0.0
 	persistent_data = save_data.get("persistent_data", {})
 	if bool(save_data.get("dash_upgrade",false)) or bool(persistent_data.get("switch:malgar_eclipse",false)):
 		persistent_data["guardian:malgar_eclipse"] = true
@@ -320,7 +351,7 @@ func capture_retry_progress(player: Player) -> Dictionary:
 	for key in persistent_data:
 		if (str(key).begins_with("upgrade:") or str(key).begins_with("guardian:") or str(key).begins_with("memory:") or str(key).begins_with("remembrance:") or str(key).begins_with("switch:") or str(key).begins_with("passage:")) and bool(persistent_data[key]):
 			collected[key] = true
-	return {"dash": player.dash, "dash_upgrade": player.dash_upgrade,
+	return {"journey_seconds":journey_seconds,"partial_time":partial_time,"dash": player.dash, "dash_upgrade": player.dash_upgrade,
 		"double_jump": player.double_jump, "double_jump_upgrade": player.double_jump_upgrade,
 		"morph_roll": player.morph_roll, "upgrade_levels": player.upgrade_levels.duplicate(true),
 		"collected": collected, "discovered_areas": discovered_areas.duplicate()}
@@ -328,6 +359,8 @@ func capture_retry_progress(player: Player) -> Dictionary:
 func _merge_retry_progress(retained: Dictionary) -> void:
 	if retained.is_empty():
 		return
+	journey_seconds = maxf(journey_seconds,float(retained.get("journey_seconds",0.0)))
+	partial_time = bool(retained.get("partial_time",partial_time))
 	for area in retained.get("discovered_areas", []):
 		if area not in discovered_areas:
 			discovered_areas.append(area)

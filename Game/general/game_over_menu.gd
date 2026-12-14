@@ -183,6 +183,7 @@ func play_intro() -> void:
 # =====================================
 
 func _on_retry_pressed() -> void:
+	SaveManager.store_time()
 	if is_transitioning:
 		return
 
@@ -227,6 +228,7 @@ func _on_retry_pressed() -> void:
 # =====================================
 
 func _on_menu_pressed() -> void:
+	SaveManager.store_time()
 	if is_transitioning:
 		return
 

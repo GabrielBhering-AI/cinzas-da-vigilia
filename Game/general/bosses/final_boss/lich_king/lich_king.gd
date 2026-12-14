@@ -1031,8 +1031,6 @@ func _draw() -> void:
 	var crimson := Color(1.0, 0.25, 0.35, 0.8)
 	_draw_extra_fx()
 	_draw_special()
-	if (state == "ritual" and ritual_reposition_started) or state == "ritual_eclipse":
-		_draw_shelters()
 	if state == "attack" and anim == "Cast" and frame_index < 6:
 		var origin := Vector2(92 * facing, -89) * visual_scale
 		var power := float(frame_index + 1) / 6.0
@@ -1755,22 +1753,6 @@ func _tick_exhausted_pose() -> void:
 	if frame_index != next_frame:
 		frame_index = next_frame
 		_sync_frame()
-
-func _draw_shelters() -> void:
-	var bounds := _final_blast_rect(1.0)
-	var body := _player_rect()
-	for x in [bounds.position.x-CORNER_SAFE,bounds.end.x]:
-		var lane := Rect2(float(x),ground_y-84,CORNER_SAFE,84)
-		var safe := body.position.x >= lane.position.x and body.end.x <= lane.end.x
-		var tint := Color("91ffe0") if safe else Color("ffdc87")
-		var base := to_local(lane.position + Vector2(0,84))
-		for i in range(12):
-			draw_rect(Rect2(base-Vector2(0,(i+1)*7),Vector2(CORNER_SAFE,7)),Color(tint,0.3*(1.0-i/12.0)))
-		draw_line(base,base+Vector2(CORNER_SAFE,0),tint,3)
-		var peak := base + Vector2(CORNER_SAFE*0.5,-70+sin(clock*6)*3)
-		for y in [0,6]:
-			var apex := peak + Vector2(0,y)
-			draw_polyline(PackedVector2Array([apex+Vector2(-6,-5),apex,apex+Vector2(6,-5)]),tint,1.8)
 
 func _final_blast_rect(progress: float) -> Rect2:
 	var left := combat_wall_left + CORNER_SAFE

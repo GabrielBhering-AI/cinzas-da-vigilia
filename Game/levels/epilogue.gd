@@ -1,7 +1,7 @@
 extends Control
 ## The last walk uses the same movement and interaction bindings as the campaign.
 const FONT := preload("res://general/fonts/alagard.ttf")
-const HERO := preload("res://player/sprites/hero_v29.png")
+const HERO := preload("res://player/sprites/hero_v29_hq2x.png")
 const HALL := preload("res://environment/salao_trono_carmesim/arte/arquitetura_blood.png")
 const FLOOR_ART := preload("res://environment/salao_trono_carmesim/arte/piso_blood.png")
 const GOLD := Color("ffdb91")
@@ -72,7 +72,7 @@ func _ready() -> void:
 	for row in CREDITS:
 		credits_height += _spacing(row[1])
 	back.text = "Voltar ao menu"
-	back.position = Vector2(161,231)
+	back.position = Vector2(161,229)
 	back.size = Vector2(158,26)
 	back.add_theme_font_override("font",FONT)
 	back.add_theme_font_size_override("font_size",13)
@@ -127,6 +127,7 @@ func _process(delta: float) -> void:
 			credit_time += delta*(4.0 if fast else 1.0)
 			if credit_time*SCROLL_SPEED > credits_height+285:
 				finished = true
+				WorldMap.refresh_known()
 				back.show()
 				back.grab_focus()
 
@@ -138,6 +139,7 @@ func _caption(line: String, y: int, px: int, tint: Color) -> void:
 func _knight(at: float,frame: int,side: int,tint: Color) -> void:
 	draw_set_transform(Vector2(roundf(at),FLOOR_Y-39),0,Vector2(side,1))
 	var src := Rect2((frame%16)*80,floori(frame/16.0)*80,80,80)
+	src = Rect2(src.position*2,src.size*2)
 	draw_texture_rect_region(HERO,Rect2(-40,-40,80,80),src,tint)
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
@@ -220,9 +222,7 @@ func _draw() -> void:
 		frame = 20+clampi(int((elapsed-2.6)*7),0,3)
 	_knight(x,frame,facing,Color.WHITE)
 	if finished:
-		_caption("A VIGÍLIA TERMINOU",39,21,IVORY)
-		_caption("Lembranças  %d / 6      •      Atalhos secretos  %d / 2" % [memories,shortcuts],64,12,GOLD)
-		if not saved: _caption("Não foi possível registrar a vitória.",103,12,IVORY)
+		_summary()
 	elif elapsed >= CREDITS_START:
 		_credits()
 	elif elapsed<0:
@@ -237,3 +237,49 @@ func _draw() -> void:
 		var end := 18.9 if elapsed>=13 else (13.0 if elapsed>=5 else 5.0)
 		var alpha := smoothstep(begin,begin+0.65,elapsed)*(1.0-smoothstep(end-0.65,end,elapsed))
 		_caption(line,34,15,Color(IVORY,alpha))
+
+func _count_flags(keys: Array) -> int:
+	var count := 0
+	for key in keys:
+		if SaveManager.persistent_data.get(key,false): count += 1
+	return count
+
+func _summary() -> void:
+	draw_rect(Rect2(0,0,480,270),Color("100c14ef"))
+	draw_rect(Rect2(8,7,464,256),Color("966949"),false,1)
+	_caption("A VIGÍLIA TERMINOU",31,20,GOLD)
+	var seconds := int(SaveManager.journey_seconds)
+	var duration := "%02d:%02d:%02d" % [seconds/3600,(seconds/60)%60,seconds%60]
+	var timing := "Tempo até a vitória   " + duration
+	if SaveManager.partial_time:
+		timing = "Tempo parcial desde a V80   " + duration if seconds>0 else "Tempo indisponível nesta jornada antiga"
+	_caption(timing,53,13,IVORY)
+	var data: Dictionary = SaveManager.save_data
+	var skills := 0
+	for key in ["dash","double_jump","morph_roll","dash_upgrade"]:
+		if data.get(key,false): skills += 1
+	var upgrades := 0
+	for level in data.get("upgrade_levels",{}).values(): upgrades += int(level)
+	var gates := _count_flags(["switch:atalho_eclipse_17","switch:atalho_eclipse_18","switch:atalho_eclipse_19"])
+	var seals := _count_flags(["passage:ecos","passage:cinzas"])
+	var guardians := _count_flags(["guardian:nightborne","guardian:archdemon","guardian:morph_eclipse","guardian:malgar_eclipse"])
+	var rooms: int = WorldMap.known.size()
+	var total: int = WorldMap.rooms.size()
+	var rows := [
+		["Salas exploradas",rooms,total], ["Habilidades",skills,4],
+		["Melhorias",upgrades,14], ["Guardiões",guardians,4],
+		["Atalhos do Eclipse",gates,3], ["Atalhos secretos",shortcuts,2],
+		["Passagens reveladas",seals,2], ["Vestígios",Memories.found_count(),14],
+		["Lembranças",memories,6], ["Trono conquistado",int(SaveManager.persistent_data.get("guardian:ultima_vigilia",false)),1]
+	]
+	draw_line(Vector2(25,64),Vector2(455,64),Color("674536"))
+	draw_line(Vector2(240,73),Vector2(240,196),Color("674536"))
+	for i in range(rows.size()):
+		var row: Array = rows[i]
+		var pos := Vector2(29+228*(i%2),88+25*(i/2))
+		var done: bool = row[1]>=row[2]
+		draw_string(FONT,pos,row[0],HORIZONTAL_ALIGNMENT_LEFT,145,13,IVORY)
+		draw_string(FONT,pos+Vector2(143,0),"%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
+	draw_line(Vector2(25,200),Vector2(455,200),Color("674536"))
+	var footer := "Exploração do mundo   %d%%" % roundi(100.0*rooms/maxi(1,total))
+	_caption(footer if saved else "Falha ao gravar a vitória",219,12,GOLD)

@@ -193,7 +193,7 @@ func _process(delta: float) -> void:
 	_update_remembrance(delta)
 	if ending_active and mode.begins_with("intro"):
 		ash_time += delta
-		var target_heat := clampf((float(page)+elapsed/5.5)/7.5,0,1)
+		var target_heat := clampf((float(page)-4.0+elapsed/5.5)/3.75,0,1)
 		heat = move_toward(heat,target_heat,delta*0.36)
 		panel.queue_redraw()
 	if mode == "" and toast_time > 0.0:

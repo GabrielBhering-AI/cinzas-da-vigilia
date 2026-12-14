@@ -366,6 +366,7 @@ func _fade_panels(
 
 
 func _on_quit_to_menu_pressed() -> void:
+	SaveManager.store_time()
 	# Verifica se a cena do titulo foi configurada
 	if title_scene.is_empty():
 		push_error("Configure Title Scene no Inspector.")
