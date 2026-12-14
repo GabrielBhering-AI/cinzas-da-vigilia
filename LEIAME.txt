@@ -5,7 +5,7 @@ Classificação indicativa sugerida pelo autor: 12 anos (violência fantasiosa e
 INSTITUIÇÃO: Universidade Federal de Ouro Preto (UFOP)
 
 == DOWNLOAD E INSTALAÇÃO ==
-Link para download: https://drive.google.com/drive/folders/1WcnieINQmAeQaH_eWja41Ixlw9Uxp_M8
+Link para download: https://drive.google.com/file/d/1hYVw4HtuRk_5uocgwqe-ZEgbaANurBcQ/view
 GitHub do projeto: https://github.com/GabrielBhering-AI/cinzas-da-vigilia
 Perfil do autor: https://github.com/GabrielBhering-AI
 Plataforma: Windows 64 bits.
@@ -41,7 +41,7 @@ Dicas para o testador:
 
 == VÍDEOS ==
 Vídeo do jogo / gameplay no YouTube: https://youtu.be/0bn_92vlYLY
-Vídeo original: [INSERIR URL DO GOOGLE DRIVE PARA GAMEPLAY.MP4]
+Vídeo original: https://drive.google.com/file/d/1XKTtxtVuUaIjY12wNHPBMl4Vaak9h9QK/view
 
 == INFORMAÇÕES COMPLEMENTARES ==
 Versão final para avaliação acadêmica. Jogo de ação e exploração 2D para um jogador, desenvolvido em Godot 4.7.2. Há quatro espaços de salvamento local. A campanha inclui 38 salas, 14 melhorias, 6 lembranças e 2 passagens secretas. As lembranças influenciam a homenagem final. Os créditos aparecem no encerramento.
