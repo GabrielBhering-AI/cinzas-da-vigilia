@@ -471,11 +471,11 @@ func _input(event: InputEvent) -> void:
 			var pos: Vector2 = event.position * Vector2(480,270) / panel.size
 			if mode == "reading" and Rect2(145,210,190,40).has_point(pos): close_overlay()
 			elif mode == "journal":
-				if Rect2(378,238,90,28).has_point(pos): close_overlay()
-				elif Rect2(22,8,83,24).has_point(pos):
+				if Rect2(364,238,95,22).has_point(pos): close_overlay()
+				elif Rect2(29,14,83,19).has_point(pos):
 					close_overlay()
 					PlayerStatus._open()
-				elif Rect2(108,8,52,24).has_point(pos):
+				elif Rect2(115,14,52,19).has_point(pos):
 					close_overlay()
 					WorldMap._open()
 				elif Rect2(22,39,436,22).has_point(pos): change_category(0 if pos.x < 240 else 1)

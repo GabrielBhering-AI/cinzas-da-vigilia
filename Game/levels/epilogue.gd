@@ -91,7 +91,7 @@ func _ready() -> void:
 	back.add_theme_color_override("font_color",IVORY)
 	for kind in ["normal","hover","pressed","focus"]:
 		var box := StyleBoxFlat.new()
-		box.bg_color = Color("201723") if kind == "normal" else Color("3c2630")
+		box.bg_color = Color("201723") if kind == "normal" else Color("49212a")
 		box.border_color = GOLD if kind != "normal" else Color("936448")
 		box.set_border_width_all(1)
 		box.set_corner_radius_all(3)
@@ -306,9 +306,10 @@ func _count_flags(keys: Array) -> int:
 	return count
 
 func _summary() -> void:
-	draw_rect(Rect2(0,0,480,270),Color("100c14ef"))
-	draw_rect(Rect2(8,7,464,256),Color("966949"),false,1)
-	_caption("SUA JORNADA",31,20,GOLD)
+	draw_rect(Rect2(0,0,480,270),Color("120e13f5"))
+	preload("res://00_global/medieval.gd").frame(self)
+	preload("res://00_global/medieval.gd").title(self,Vector2(240,26),88,86)
+	_caption("SUA JORNADA",33,20,GOLD)
 	var seconds := int(SaveManager.journey_seconds)
 	var duration := "%02d:%02d:%02d" % [seconds/3600,(seconds/60)%60,seconds%60]
 	var timing := "Tempo de jornada   " + duration
@@ -332,14 +333,14 @@ func _summary() -> void:
 		["Atalhos secretos",shortcuts,2], ["Vestígios",Memories.found_count(),14],
 		["Lembranças",memories,6], ["Exploração do reino",roundi(100.0*rooms/maxi(1,total)),100]
 	]
-	draw_line(Vector2(25,64),Vector2(455,64),Color("674536"))
-	draw_line(Vector2(240,73),Vector2(240,196),Color("674536"))
+	draw_line(Vector2(25,64),Vector2(455,64),Color("9b7047"))
+	draw_line(Vector2(240,73),Vector2(240,196),Color("9b7047"))
 	for i in range(rows.size()):
 		var row: Array = rows[i]
 		var pos := Vector2(29+228*(i%2),91+31*(i/2))
 		var done: bool = row[1]>=row[2]
 		draw_string(FONT,pos,row[0],HORIZONTAL_ALIGNMENT_LEFT,145,13,IVORY)
 		draw_string(FONT,pos+Vector2(143,0),("%d%%" % row[1]) if i==7 else "%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
-	draw_line(Vector2(25,200),Vector2(455,200),Color("674536"))
+	draw_line(Vector2(25,200),Vector2(455,200),Color("9b7047"))
 	var footer := "JURAMENTO CUMPRIDO" if complete else "O reino foi libertado"
 	_caption(footer if saved else "Falha ao gravar a vitória",219,12,GOLD)

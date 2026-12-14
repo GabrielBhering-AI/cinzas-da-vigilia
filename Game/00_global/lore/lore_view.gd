@@ -331,27 +331,28 @@ func draw_reading() -> void:
 	center_text(Preferences.display_text("E / ENTER  •  CONTINUAR"),226,12,GOLD)
 
 func draw_journal() -> void:
-	draw_rect(Rect2(0,0,480,270),Color("100e13"))
-	draw_rect(Rect2(10,8,460,254),EDGE,false,1)
-	draw_rect(Rect2(22,9,83,23),EDGE,false,0.7)
-	draw_rect(Rect2(108,9,52,23),EDGE,false,0.7)
-	draw_string(TITLE,Vector2(26,24),"I · INVENTÁRIO",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
-	draw_string(TITLE,Vector2(112,24),"M · MAPA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
-	draw_string(TITLE,Vector2(174,25),"MEMÓRIAS DA VIGÍLIA",HORIZONTAL_ALIGNMENT_LEFT,-1,14,GOLD)
+	draw_rect(Rect2(0,0,480,270),Color("120e13"))
+	preload("res://00_global/medieval.gd").frame(self,Rect2(5,4,470,262))
+	preload("res://00_global/medieval.gd").title(self,Vector2(264,23),84,8)
+	draw_rect(Rect2(29,14,83,19),preload("res://00_global/medieval.gd").EDGE,false,1)
+	draw_rect(Rect2(115,14,52,19),preload("res://00_global/medieval.gd").EDGE,false,1)
+	draw_string(TITLE,Vector2(33,27),"I · INVENTÁRIO",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
+	draw_string(TITLE,Vector2(120,27),"M · MAPA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
+	draw_string(TITLE,Vector2(177,28),"MEMÓRIAS DA VIGÍLIA",HORIZONTAL_ALIGNMENT_CENTER,174,14,GOLD)
 	var personal: bool = manager.journal_category == 1
 	var count: int = manager.remembrance_count() if personal else manager.found_count()
 	var total := 6 if personal else 14
 	draw_string(TITLE,Vector2(377,27),"%02d / %02d" % [count,total],HORIZONTAL_ALIGNMENT_LEFT,-1,13,CREAM)
-	draw_rect(Rect2(377,31,72,2),EDGE)
-	draw_rect(Rect2(377,31,72*count/float(total),2),RED)
+	draw_rect(Rect2(377,31,72,2),preload("res://00_global/medieval.gd").EDGE)
+	draw_rect(Rect2(377,31,72*count/float(total),2),GOLD)
 	# Two top-level tabs. The vestiges form a single scrollable list; the region is metadata, not another tab.
 	for r in range(2):
 		var x := 22+r*218
 		var active: bool = manager.journal_category == r
 		var bounds := Rect2(x,39,216,22)
-		draw_rect(bounds,Color("282026") if active else Color("161318"))
-		draw_rect(bounds,EDGE,false,0.7)
-		if active: draw_rect(Rect2(x,59,216,2),RED)
+		draw_rect(bounds,Color("49212a") if active else Color("161318"))
+		draw_rect(bounds,preload("res://00_global/medieval.gd").EDGE,false,0.7)
+		if active: draw_rect(Rect2(x,59,216,2),GOLD)
 		var label := "VESTÍGIOS" if r==0 else "LEMBRANÇAS"
 		var width := TITLE.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
 		draw_string(TITLE,Vector2(x+(216-width)/2,54),label,HORIZONTAL_ALIGNMENT_LEFT,-1,12,GOLD if active else MUTED)
@@ -359,19 +360,19 @@ func draw_journal() -> void:
 	var list_label := "PASSADO DO CAVALEIRO" if personal else "REGISTROS %02d–%02d" % [first+1,first+7]
 	draw_string(TITLE,Vector2(25,71),list_label,HORIZONTAL_ALIGNMENT_LEFT,-1,9,MUTED)
 	if not personal:
-		draw_string(ThemeDB.fallback_font,Vector2(210,71),"▲",HORIZONTAL_ALIGNMENT_LEFT,-1,9,GOLD if first>0 else EDGE)
-		draw_string(ThemeDB.fallback_font,Vector2(222,71),"▼",HORIZONTAL_ALIGNMENT_LEFT,-1,9,GOLD if first<7 else EDGE)
-		draw_rect(Rect2(234,76,2,152),EDGE)
+		draw_string(ThemeDB.fallback_font,Vector2(210,71),"▲",HORIZONTAL_ALIGNMENT_LEFT,-1,9,GOLD if first>0 else preload("res://00_global/medieval.gd").EDGE)
+		draw_string(ThemeDB.fallback_font,Vector2(222,71),"▼",HORIZONTAL_ALIGNMENT_LEFT,-1,9,GOLD if first<7 else preload("res://00_global/medieval.gd").EDGE)
+		draw_rect(Rect2(234,76,2,152),preload("res://00_global/medieval.gd").EDGE)
 		draw_rect(Rect2(234,76+76*first/7.0,2,76),GOLD)
-	draw_line(Vector2(239,66),Vector2(239,231),EDGE,1)
+	draw_line(Vector2(239,66),Vector2(239,231),preload("res://00_global/medieval.gd").EDGE,1)
 	for i in range(6 if personal else 7):
 		var id: int = first+i
 		var y := 76+i*22
 		var known: bool = manager.remembrance_found(id) if personal else manager.found(id)
 		var name: String = str(manager.REMEMBRANCES[id][1]) if personal else str(manager.ENTRIES[id][3])
 		if manager.selected==id:
-			draw_rect(Rect2(22,y,210,20),Color("35262b"))
-			draw_rect(Rect2(22,y,2,20),RED)
+			draw_rect(Rect2(22,y,210,20),Color("49212a"))
+			draw_rect(Rect2(22,y,2,20),GOLD)
 		draw_string(TITLE,Vector2(29,y+14),"%02d" % (id+1),HORIZONTAL_ALIGNMENT_LEFT,-1,11,GOLD if known else MUTED)
 		draw_string(TITLE,Vector2(50,y+14),name if known else "????????????",HORIZONTAL_ALIGNMENT_LEFT,-1,13,CREAM if known else MUTED.darkened(0.25))
 	var selected_id: int = manager.selected
@@ -380,7 +381,7 @@ func draw_journal() -> void:
 		var name: String = str(manager.REMEMBRANCES[selected_id][1]) if personal else str(manager.ENTRIES[selected_id][3])
 		var body: String = str(manager.REMEMBRANCES[selected_id][2]) if personal else str(manager.ENTRIES[selected_id][4])
 		wrap_text(name,Rect2(251,74,204,30),15,GOLD,true,true)
-		draw_line(Vector2(251,108),Vector2(454,108),EDGE,1)
+		draw_line(Vector2(251,108),Vector2(454,108),preload("res://00_global/medieval.gd").EDGE,1)
 		wrap_text(body,Rect2(251,113,204,115),12,CREAM,false,true)
 	else:
 		wrap_text("Memória desconhecida",Rect2(251,82,204,44),14,GOLD,true)
@@ -396,9 +397,9 @@ func draw_journal() -> void:
 			]
 			hint = clues[selected_id]
 		wrap_text(hint,Rect2(258,118,190,86),12,MUTED,true)
-	draw_line(Vector2(22,236),Vector2(458,236),EDGE,1)
-	draw_string(TITLE,Vector2(22,251),"SETAS / RODA  •  NAVEGAR    TAB  •  ABA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,MUTED)
-	draw_string(TITLE,Vector2(372,251),"J / ESC · VOLTAR",HORIZONTAL_ALIGNMENT_LEFT,-1,11,GOLD)
+	draw_line(Vector2(22,236),Vector2(458,236),preload("res://00_global/medieval.gd").EDGE,1)
+	draw_string(TITLE,Vector2(33,251),"SETAS / RODA  •  NAVEGAR    TAB  •  ABA",HORIZONTAL_ALIGNMENT_LEFT,-1,10,MUTED)
+	draw_string(TITLE,Vector2(364,251),"J / ESC · VOLTAR",HORIZONTAL_ALIGNMENT_LEFT,-1,11,GOLD)
 
 func draw_remembrance() -> void:
 	var id: int = manager.remembrance_id

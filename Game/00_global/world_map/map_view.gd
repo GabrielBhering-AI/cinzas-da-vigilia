@@ -2,7 +2,7 @@ extends Control
 const GOTHIC = preload("res://general/fonts/alagard.ttf")
 const PLAYER_HEAD = preload("res://00_global/world_map/player_head_16x18.png")
 const LOCK_ICON = preload("res://00_global/world_map/map_lock_16.png")
-const GOLD = Color("dfbb83")
+const GOLD = Color("eac183")
 const DIM = Color("a99ba4")
 const PAPER = Color("eee0c9")
 const LOCK = Color("e3a04e")
@@ -186,9 +186,9 @@ func handle_event(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				if Rect2(16, 29, 141, 20).has_point(p): _set_region(1)
 				elif Rect2(161, 29, 141, 20).has_point(p) and _region_visible(2): _set_region(2)
-				elif Rect2(15, 8, 80, 17).has_point(p): manager.show_status()
-				elif Rect2(97,8,72,17).has_point(p): manager.show_memories()
-				elif Rect2(441, 8, 25, 17).has_point(p): manager._close(true)
+				elif Rect2(29, 10, 80, 16).has_point(p): manager.show_status()
+				elif Rect2(111,10,72,16).has_point(p): manager.show_memories()
+				elif Rect2(427, 10, 25, 16).has_point(p): manager._close(true)
 				elif Rect2(345, 29, 41, 20).has_point(p): reset_view()
 				elif Rect2(389, 29, 22, 20).has_point(p): _change_zoom(1.0/1.18, AREA.get_center())
 				elif Rect2(414, 29, 22, 20).has_point(p): _change_zoom(1.18, AREA.get_center())
@@ -217,8 +217,8 @@ func _label(value: String, rect: Rect2, color: Color = PAPER, font_size: int = 9
 	draw_string(font, Vector2(rect.position.x, rect.position.y + (rect.size.y + font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0), value, alignment, rect.size.x, font_size, color)
 
 func _button(rect: Rect2, value: String, active: bool = false) -> void:
-	draw_rect(rect, Color("442a32") if active else Color("201b23"))
-	draw_rect(rect, GOLD if active else Color("65505b"), false, 0.75)
+	draw_rect(rect, Color("49212a") if active else Color("201b23"))
+	draw_rect(rect, GOLD if active else Color("9b7047"), false, 0.75)
 	_label(value, rect, GOLD if active else PAPER, 9)
 
 func _diamond(p: Vector2, r: float, color: Color) -> void:
@@ -398,16 +398,16 @@ func _draw_link(a: Dictionary, b: Dictionary, locked: bool, revealed: bool) -> v
 func _draw() -> void:
 	if manager == null or manager.rooms.is_empty() or size.x < 1 or size.y < 1: return
 	draw_set_transform(Vector2.ZERO,0.0,size/BASE)
-	draw_rect(Rect2(Vector2.ZERO,BASE),Color("15121a"))
+	draw_rect(Rect2(Vector2.ZERO,BASE),Color("120e13"))
 	# Restrained antique-paper texture, with deterministic lines and corner accents.
 	for i in range(0,480,6):
 		draw_line(Vector2(i,0),Vector2(i,270),Color(0.65,0.4,0.37,0.025),0.5)
-	draw_rect(Rect2(5,5,470,260),Color("805b56"),false,1.0)
-	draw_rect(Rect2(8,8,464,254),Color("3e3039"),false,0.65)
-	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(170,8,262,18),GOLD,14)
-	_button(Rect2(97,8,72,17),"J · Memórias")
-	_button(Rect2(15,8,80,17),"I · Inventário")
-	_button(Rect2(441,8,25,17),"X")
+	preload("res://00_global/medieval.gd").frame(self,Rect2(3,2,474,266))
+	preload("res://00_global/medieval.gd").title(self,Vector2(297,18),98,20)
+	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(170,9,254,18),GOLD,14)
+	_button(Rect2(111,10,72,16),"J · Memórias")
+	_button(Rect2(29,10,80,16),"I · Inventário")
+	_button(Rect2(427,10,25,16),"X")
 	_button(Rect2(16,29,141,20),"1  Terras Abandonadas",region==1)
 	if _region_visible(2):
 		_button(Rect2(161,29,141,20),"2  Domínio do Eclipse",region==2)
@@ -416,7 +416,7 @@ func _draw() -> void:
 	_button(Rect2(414,29,22,20),"+")
 	_label(str(roundi(zoom*100.0))+"%",Rect2(438,29,29,20),DIM,8)
 	draw_rect(AREA,Color("100e16"))
-	draw_rect(AREA,Color("50404c"),false,0.8)
+	draw_rect(AREA,Color("926943"),false,0.8)
 	for x in range(24,460,12):
 		for y in range(61,211,12):
 			draw_circle(Vector2(x,y),0.35,Color("322935"))
@@ -512,7 +512,7 @@ func _draw() -> void:
 	_label("Exploração: %d/%d  •  Mundo: %d%%" % [count,total,pct],Rect2(16,232,448,11),PAPER,9)
 	var labels := [["player","Você"],["save","Santuário"],["boss","Chefe"],["upgrade","Melhoria"],["lock","Bloqueio"]]
 	for i in range(labels.size()):
-		var x := 22.0 + i*88.0
+		var x := 35.0 + i*88.0
 		_symbol(labels[i][0],Vector2(x,247),3.4)
 		_label(labels[i][1],Rect2(x+7,241,79,12),DIM,8,GOTHIC,HORIZONTAL_ALIGNMENT_LEFT)
 	var help_text := "M / Esc fechar   •   WASD mover   •   Scroll zoom   •   Clique na sala"
