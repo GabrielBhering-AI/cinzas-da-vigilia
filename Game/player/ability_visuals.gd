@@ -732,10 +732,12 @@ func create_upgraded_smoke_cloud(
 # =====================================
 
 func double_jump_effect() -> void:
-
-	create_afterimage()
-	create_jump_ring()
-	create_jump_sparks()
+	# Stationary release at the exact point of the second impulse. Never follows the player.
+	var origin := global_position + Vector2(0,2)
+	v29_spawn(V29_SIGIL,40,Vector2(66,80),origin,0.43,Vector2(0.39,0.36),1.0,Color(1,0.83,0.52,0.80),0)
+	v29_spawn(V29_JUMP_BACK,24,Vector2(72,100),origin,0.39,Vector2(0.53,0.53),1.0,Color.WHITE,0)
+	v29_spawn(V29_JUMP_FRONT,24,Vector2(72,100),origin,0.39,Vector2(0.53,0.53),1.0,Color.WHITE,2)
+	v29_spawn(V29_PURIFY,16,Vector2(30,76),origin + Vector2(0,9),0.38,Vector2(0.58,0.52),1.0,Color(1,0.78,0.52,0.8),0)
 
 func create_jump_ring() -> void:
 
@@ -1352,3 +1354,80 @@ class ForgeSlamFX extends Node2D:
 			vertices.append(pos.round() + point.rotated(angle) * size)
 		draw_colored_polygon(vertices, Color(0.25, 0.23, 0.21, 1.0 - t))
 		draw_line(vertices[0], vertices[1], Color(1.0, 0.48, 0.16, (1.0 - t) * 0.85), 1.0, false)
+
+
+# V29 / original protagonist. Textured, animated effects with explicit pivots.
+const V30_SHADOW_MIST = preload("res://player/sprites/v29_fx/shadow_mist.png")
+const V30_SHADOW_FIRE = preload("res://player/sprites/v29_fx/shadow_fire.png")
+const V30_SHADOW_BURST = preload("res://player/sprites/v29_fx/shadow_burst.png")
+const V29_FIRE = preload("res://player/sprites/v29_fx/fire.png")
+const V29_DUST = preload("res://player/sprites/v29_fx/dust.png")
+const V29_MIST = preload("res://player/sprites/v29_fx/mist.png")
+const V29_BURST = preload("res://player/sprites/v29_fx/burst.png")
+const V29_SIGIL = preload("res://player/sprites/v29_fx/sigil.png")
+const V29_PURIFY = preload("res://player/sprites/v29_fx/purify.png")
+const V29_JUMP_BACK = preload("res://player/sprites/v29_fx/jump_back.png")
+const V29_JUMP_FRONT = preload("res://player/sprites/v29_fx/jump_front.png")
+const V29_RIBBON = preload("res://player/sprites/v29_fx/ribbon_front.png")
+const V29_HD = preload("res://player/sprites/hero_v29_hq2x.png")
+var v29_last_heal := false
+
+func _process(_delta: float) -> void:
+	var p := get_parent() as Player
+	if not is_instance_valid(p):
+		return
+	if p.heal_casting or p.heal_flash > 0.0 or v29_last_heal:
+		queue_redraw()
+	v29_last_heal = p.heal_casting or p.heal_flash > 0.0
+
+func _draw() -> void:
+	var p := get_parent() as Player
+	if not is_instance_valid(p) or not p.heal_casting:
+		return
+	var t := p.heal_progress
+	var f := mini(23, int(t * 24.0))
+	draw_texture_rect_region(V29_RIBBON,Rect2(-43.2,-90,86.4,108),Rect2(f*144,0,144,180))
+	# Fine rising sparks supplement the ribbon, not a progress indicator.
+	var a := smoothstep(0.30,0.50,t) * (1.0-smoothstep(0.82,1.0,t))
+	for i in range(15):
+		var u := fposmod(t * 1.62 + float(i)*0.173,1.0)
+		var pos := Vector2(sin(float(i)*2.399 + t*8.0)*(22.0-u*8.0), -4.0-u*58.0)
+		var opacity := a*sin(u*PI)
+		draw_rect(Rect2(pos,Vector2(0.8,1.6)),Color(1,0.84,0.40,opacity))
+
+func v29_spawn(tex: Texture2D, count: int, pivot: Vector2, origin: Vector2, duration: float, scale_value: Vector2, facing: float, tint: Color, layer: int) -> void:
+	var fx := Sprite2D.new()
+	fx.texture = tex
+	fx.hframes = count
+	fx.centered = false
+	fx.offset = -pivot
+	fx.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	fx.modulate = tint
+	configure_effect(fx)
+	fx.z_index = layer
+	add_child(fx)
+	fx.global_position = origin
+	fx.scale = Vector2(scale_value.x * facing, scale_value.y)
+	var tween := fx.create_tween()
+	tween.set_parallel(true)
+	tween.tween_method(func(f: float): fx.frame = mini(count-1,int(f)),0.0,float(count),duration)
+	tween.tween_property(fx,"modulate:a",0.0,duration * 0.38).set_delay(duration * 0.62)
+	tween.chain().tween_callback(fx.queue_free)
+
+func v29_ghost(shadow: bool) -> void:
+	var ghost := Sprite2D.new()
+	ghost.texture = V29_HD
+	ghost.hframes = 16
+	ghost.vframes = 5
+	ghost.frame = sprite.frame
+	ghost.flip_h = sprite.flip_h
+	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ghost.modulate = Color(0.12,0.13,0.15,0.63) if shadow else Color(1.0,0.52,0.26,0.27)
+	configure_effect(ghost)
+	ghost.z_index = 0
+	add_child(ghost)
+	ghost.global_transform = sprite.global_transform
+	ghost.scale *= 0.5
+	var tween := ghost.create_tween()
+	tween.tween_property(ghost,"modulate:a",0.0,0.23 if shadow else 0.15)
+	tween.tween_callback(ghost.queue_free)

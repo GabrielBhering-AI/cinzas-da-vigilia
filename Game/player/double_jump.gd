@@ -18,7 +18,7 @@ func enter() -> void:
 	player.gravity_multiplier = 1.0
 
 	# Reutiliza a animação de salto
-	player.animation_player.play("jump")
+	player.animation_player.play("double_jump")
 	player.animation_player.pause()
 	player.animation_player.seek(0.0, true)
 	# Efeito visual do salto duplo

@@ -462,17 +462,18 @@ func restore_health_and_heals() -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	# Draw the floor seal and rear half of the energy ribbon behind the hero.
 	if heal_casting:
-		var center := Vector2(0, -29)
-		draw_arc(center, 20.0, 0.0, TAU, 40, Color(0.75, 0.55, 0.27, 0.35), 1.0, true)
-		draw_arc(center, 20.0, -PI / 2.0, -PI / 2.0 + TAU * heal_progress, 40, Color(1.0, 0.82, 0.40, 0.95), 2.0, true)
-		for i in range(6):
-			var angle := float(i) * TAU / 6.0 + heal_progress * TAU
-			var pos := center + Vector2(cos(angle), sin(angle)) * (22.0 - 9.0 * heal_progress)
-			draw_circle(pos, 1.5, Color(1.0, 0.83, 0.45, 0.9))
-	if heal_flash > 0.0:
-		var strength := heal_flash / 0.55
-		draw_arc(Vector2(0, -28), 20.0 + 20.0 * (1.0 - strength), 0.0, TAU, 40, Color(1.0, 0.85, 0.5, strength), 2.0, true)
+		var t := heal_progress
+		var a := smoothstep(0.17, 0.42, t) * (1.0 - smoothstep(0.86, 1.0, t) * 0.7)
+		var frame := mini(39, int(t * 40.0))
+		draw_texture_rect_region(preload("res://player/sprites/v29_fx/sigil.png"), Rect2(-39.6, -48, 79.2, 68.4), Rect2(frame * 132, 0, 132, 114), Color(1, 0.78, 0.46, a * 0.8))
+		var ribbon_frame := mini(23, int(t * 24.0))
+		draw_texture_rect_region(preload("res://player/sprites/v29_fx/ribbon_back.png"), Rect2(-43.2, -90, 86.4, 108), Rect2(ribbon_frame * 144, 0, 144, 180))
+	elif heal_flash > 0.0:
+		var t := 1.0 - heal_flash / 0.55
+		var frame := mini(20, 12 + int(t * 9.0))
+		draw_texture_rect_region(preload("res://player/sprites/v29_fx/heal.png"), Rect2(-32, -86, 64, 96), Rect2(frame * 64, 0, 64, 96), Color(1, 0.8, 0.48, (1.0-t) * 0.85))
 
 func _on_player_healed(amount: float) -> void:
 	# Nao permite recuperar vida depois de morrer

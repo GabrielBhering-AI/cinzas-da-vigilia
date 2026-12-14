@@ -5,7 +5,9 @@ func enter() -> void:
 	player.heal_casting = true
 	player.heal_progress = 0.0
 	player.velocity.x = 0.0
-	player.animation_player.play("idle")
+	player.animation_player.play("heal")
+	player.animation_player.advance(0.0)
+	player.animation_player.pause()
 	player.queue_redraw()
 
 func exit() -> void:
@@ -24,6 +26,7 @@ func physics_process(delta: float) -> PlayerState:
 	if not player.is_on_floor() or SaveManager.is_loading or SceneManager.is_transitioning:
 		return idle if player.is_on_floor() else fall
 	player.heal_progress = minf(1.0, player.heal_progress + delta / maxf(player.heal_cast_time, 0.05))
+	player.animation_player.seek(player.heal_progress * 0.85, true)
 	player.queue_redraw()
 	if player.heal_progress >= 1.0:
 		player.complete_heal()
