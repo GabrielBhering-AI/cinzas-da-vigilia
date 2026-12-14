@@ -5,7 +5,7 @@ const COLORS := {"health": Color("d56369"), "damage": Color("d8ae72"), "speed": 
 const VALUES := {"health": ["10", "15", "20", "25"], "damage": ["0.60", "0.80", "1.00", "1.15"], "speed": ["0.48 s", "0.42 s", "0.38 s", "0.34 s"], "healing": ["5", "7", "9", "10"], "flasks": ["1", "2", "3"]}
 const DESCRIPTIONS := {"health": "Aumenta sua vida máxima.", "damage": "Seus golpes causam mais dano.", "speed": "Reduz o intervalo entre seus ataques.", "healing": "Cada frasco restaura mais vida.", "flasks": "Aumenta a capacidade de frascos de cinzas."}
 const DESIGN := Vector2(420, 228)
-const GOLD := Color("cfa96b")
+const GOLD := Color("eac183")
 const FONT := preload("res://general/fonts/alagard.ttf")
 var root: Control
 var backdrop: ColorRect
@@ -46,10 +46,10 @@ func _build() -> void:
 	panel.size = DESIGN
 	panel.pivot_offset = DESIGN * 0.5
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("141317")
+	style.bg_color = Color("120e13")
 	style.border_color = GOLD
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(5)
+	style.set_border_width_all(0)
+	style.set_corner_radius_all(0)
 	style.shadow_color = Color(0,0,0,0.8)
 	style.shadow_size = 8
 	style.shadow_offset = Vector2(0, 4)
@@ -117,11 +117,9 @@ func show_upgrade(upgrade_kind: String, new_level: int) -> void:
 func _draw_ornaments() -> void:
 	var tint: Color = COLORS.get(kind, GOLD)
 	var center := Vector2(210, 61)
-	ornaments.draw_rect(Rect2(6, 6, 408, 216), Color(GOLD, 0.27), false, 1)
-	for x in [14.0, 406.0]:
-		for y in [14.0, 214.0]:
-			var at := Vector2(x,y)
-			ornaments.draw_colored_polygon(PackedVector2Array([at+Vector2(0,-4),at+Vector2(4,0),at+Vector2(0,4),at+Vector2(-4,0)]), GOLD)
+	preload("res://00_global/medieval.gd").frame(ornaments,Rect2(1,1,418,226))
+	preload("res://00_global/medieval.gd").title(ornaments,Vector2(210,18),106,59)
+	ornaments.draw_rect(Rect2(227,125,116,40),Color("39202a"))
 	for i in range(5):
 		ornaments.draw_circle(center, 16.0 + i * 4.0, Color(tint, 0.035))
 	ornaments.draw_arc(center, 28.0, elapsed * 0.6, elapsed * 0.6 + PI * 1.75, 48, Color(tint, 0.55), 1.0, true)
@@ -146,8 +144,8 @@ func _draw_ornaments() -> void:
 			ornaments.draw_circle(center+Vector2(0,4), 8, ink)
 			ornaments.draw_rect(Rect2(center+Vector2(-3,-10),Vector2(6,9)), ink)
 	ornaments.draw_line(Vector2(35, 121), Vector2(385, 121), Color(GOLD,0.35), 1)
-	ornaments.draw_rect(Rect2(77, 125, 116, 40), Color(GOLD,0.12), false, 1)
-	ornaments.draw_rect(Rect2(227, 125, 116, 40), Color(tint,0.5), false, 1)
+	ornaments.draw_rect(Rect2(77, 125, 116, 40), Color(GOLD,0.4), false, 1)
+	ornaments.draw_rect(Rect2(227, 125, 116, 40), GOLD, false, 1)
 	var max_level := 2 if kind == "flasks" else 3
 	for i in range(max_level):
 		var at := Vector2(210 + (i - (max_level-1)*0.5)*15, 172)

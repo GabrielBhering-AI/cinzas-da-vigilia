@@ -16,7 +16,7 @@ signal interface_closed
 @export_category("Colors")
 @export_range(0.0, 1.0) var backdrop_alpha: float = 0.82
 @export var panel_color: Color = Color("10191c")
-@export var accent_gold: Color = Color("cfa96b")
+@export var accent_gold: Color = Color("eac183")
 @export var accent_cyan: Color = Color("48ddc8")
 @export var upgrade_accent: Color = Color("ff873b")
 @export var forge_accent: Color = Color("ff632b")
@@ -105,6 +105,7 @@ func _ready() -> void:
 
 
 func build_interface() -> void:
+	accent_gold=Color("eac183")
 	root_control = Control.new()
 	root_control.name = "GeneratedInterface"
 	add_child(root_control)
@@ -123,10 +124,10 @@ func build_interface() -> void:
 	popup.pivot_offset = DESIGN_SIZE * 0.5
 	popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
-	style.bg_color = panel_color
+	style.bg_color = Color("120e13")
 	style.border_color = accent_gold
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(5)
+	style.set_border_width_all(0)
+	style.set_corner_radius_all(0)
 	style.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
 	style.shadow_size = 7
 	style.shadow_offset = Vector2(0, 3)
@@ -156,7 +157,9 @@ func build_interface() -> void:
 	if icon_sheet != null:
 		icon.texture = icon_atlas
 
+	header_label.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
 	ability_title = make_label("", Rect2(20, 109, 380, 28), 22, text_main)
+	ability_title.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
 	description_label = make_label("", Rect2(42, 147, 336, 36), 12, text_soft)
 	description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -204,18 +207,8 @@ func layout_popup() -> void:
 func draw_ornaments() -> void:
 	var gold_dim := Color(accent_gold, 0.28)
 	var cyan_dim := Color(current_accent, 0.28)
-	ornaments.draw_rect(Rect2(5, 5, 410, 230), gold_dim, false, 1.0)
-	# Detalhes nos quatro cantos da moldura.
-	for corner in [Vector2(8, 8), Vector2(412, 8), Vector2(8, 232), Vector2(412, 232)]:
-		var inward := Vector2(1.0 if corner.x < 210.0 else -1.0, 1.0 if corner.y < 120.0 else -1.0)
-		ornaments.draw_line(corner, corner + Vector2(15.0 * inward.x, 0), accent_gold, 1.0)
-		ornaments.draw_line(corner, corner + Vector2(0, 15.0 * inward.y), accent_gold, 1.0)
-		draw_diamond(corner, 2.5, accent_gold)
-
-	# Pequenos ornamentos junto ao cabecalho.
-	draw_diamond(Vector2(64, 21), 2.0, accent_gold)
-	draw_diamond(Vector2(356, 21), 2.0, accent_gold)
-
+	preload("res://00_global/medieval.gd").frame(ornaments,Rect2(1,1,418,238))
+	preload("res://00_global/medieval.gd").title(ornaments,Vector2(210,21),101,64)
 	if current_is_forge:
 		draw_forge_ornaments()
 	elif current_is_upgrade:
@@ -249,8 +242,8 @@ func draw_ornaments() -> void:
 	ornaments.draw_line(Vector2(62, 141), Vector2(200, 141), gold_dim, 1.0)
 	ornaments.draw_line(Vector2(220, 141), Vector2(358, 141), gold_dim, 1.0)
 	draw_diamond(Vector2(210, 141), 3.0, accent_gold)
-	ornaments.draw_rect(Rect2(38, 188, 344, 23), Color(current_accent, 0.045))
-	ornaments.draw_rect(Rect2(38, 188, 344, 23), cyan_dim, false, 1.0)
+	ornaments.draw_rect(Rect2(38, 188, 344, 23), Color("321b24"))
+	ornaments.draw_rect(Rect2(38, 188, 344, 23), Color("9b7047"), false, 1.0)
 
 
 func draw_shadow_ornaments() -> void:
