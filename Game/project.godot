@@ -9,6 +9,8 @@
 config_version=5
 
 [application]
+config/use_custom_user_dir=true
+config/custom_user_dir_name="CinzasDaVigilia/AvaliacaoUFOP2026"
 
 config/name="Cinzas da Vigília"
 run/main_scene="res://tile_screen/title_screen.tscn"

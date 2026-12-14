@@ -14,7 +14,7 @@ Requisitos: teclado e placa gráfica compatível com o renderizador Compatibilit
 1. Baixe o arquivo Cinzas da Vigília.zip.
 2. Clique com o botão direito no ZIP, selecione “Extrair tudo” e escolha a pasta de destino.
 3. Abra a pasta extraída e execute Cinzas da Vigília.exe. Não é necessário instalar o Godot.
-4. Escolha um espaço de jornada vazio e confirme para começar. Para retomar, escolha uma jornada salva.
+4. Na primeira execução desta edição, as quatro jornadas começam vazias. O progresso da avaliação fica em uma pasta própria. Escolha um espaço de jornada vazio e confirme para começar. Para retomar, escolha uma jornada salva.
 
 == COMO JOGAR ==
 Objetivo: explorar duas regiões interligadas, recuperar habilidades e lembranças, superar os guardiões e enfrentar Nethram para encerrar a maldição do reino.
