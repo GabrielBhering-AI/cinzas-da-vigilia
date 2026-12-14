@@ -21,6 +21,8 @@ func run() -> void:
 	player.set_process(false)
 	boss.active=true
 	boss.target=player
+	# Isolated combat tests pause the intro before its normal unlock.
+	boss._lock_player(false)
 	var columns := 0
 	var air := 0
 	var ground := 0

@@ -159,8 +159,8 @@ func transition_to_blood() -> void:
 
 	transitioning = true
 
-	# Exibe o circulo durante a transformacao
-	show_ritual_circle()
+	# O Eclipse do Trono substitui o circulo ritual antigo.
+	hide_ritual_circle()
 
 	portal.show()
 	portal.modulate.a = 0.0

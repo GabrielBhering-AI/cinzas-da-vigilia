@@ -102,6 +102,10 @@ func _ready() -> void:
 	boss._die()
 	check(not boss._apply_contact_damage(), "dead boss does not damage by contact")
 	await get_tree().create_timer(5.2).timeout
+	check(player.hp == 4.0 and player.heal_charges == 0 and not level.has_node("LichKing"), "false victory does not refill early")
+	for i in range(480):
+		if level.has_node("LichKing"): break
+		await get_tree().physics_frame
 	check(level.phase == level.Phase.LICH_READY and player.hp == player.max_hp and player.heal_charges == player.max_heal_charges, "phase II restores full HP and all charges")
 	player.hp = 11.0
 	player.heal_charges = 1

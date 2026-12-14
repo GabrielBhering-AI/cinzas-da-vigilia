@@ -4,7 +4,7 @@ signal death_animation_finished
 signal attack_started(attack: StringName)
 signal impact_occurred(strength: float)
 
-enum State { REST, TAKEOFF, FLY, DIVE_START, DIVE, DIVE_END, IMPACT, PROJECTILE, EXPLOSION, TELEPORT_OUT, TELEPORT_IN, LAND, DEAD }
+enum State { REST, TAKEOFF, FLY, DIVE_START, DIVE, DIVE_END, IMPACT, PROJECTILE, EXPLOSION, TELEPORT_OUT, TELEPORT_IN, LAND, DEAD, PHASE_CHANGE }
 @export_category("Arena / movimento")
 @export var arena_left := 90.0
 @export var arena_right := 550.0
@@ -44,6 +44,16 @@ enum State { REST, TAKEOFF, FLY, DIVE_START, DIVE, DIVE_END, IMPACT, PROJECTILE,
 const DISC = preload("res://general/bosses/final_boss/crawller/assets/Projectil/Projectile.png")
 const FLOATS = preload("res://general/bosses/final_boss/crawller/assets/Floats.png")
 const IMPACT_FX = preload("res://general/bosses/final_boss/crawller/assets/GroundImpactEffect.png")
+const CRAWLLER_AUDIO = preload("res://general/bosses/final_boss/crawller/crawller_audio.gd")
+const CRAWLLER_MUSIC = preload("res://general/bosses/final_boss/crawller/crawller_music.gd")
+@export_category("Audio / Crawller")
+@export var crawller_audio_enabled := true
+@export var use_alternate_slam_charge := true
+var combat_audio: CRAWLLER_AUDIO
+var audio_intro_played := false
+@export var crawller_music_enabled := true
+@export_range(-12.0, 18.0, 0.5) var crawller_music_mix_db := 12.0
+var battle_music: CRAWLLER_MUSIC
 const ATTACKS: Array[StringName] = [&"dive", &"projectile", &"impact", &"teleport", &"explosion"]
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var state: State = State.REST
@@ -87,6 +97,40 @@ var impact_age := -1.0
 var impact_origin := Vector2.ZERO
 var death_sent := false
 var hurt_shape: CollisionShape2D
+const PHASE_FX = preload("res://general/bosses/final_boss/phase_fx/phase_fx.gd")
+var phase_fx: Node2D
+var phase_changed_visual := false
+var phase_time := 0.0
+var phase_origin := Vector2.ZERO
+var phase_landed := false
+var phase_opening_impact := false
+# Body/feet anchors in the 256px cells, ignoring separate magic and weapon trails.
+const POSE_FEET := {
+	"idle": [256,256,256,256,256,256,256,256],
+	"takeoff": [256,256,256,256,256,212],
+	"fly": [212,212,212,212,212,212,212,212],
+	"dive_start": [212,212,206,196,206],
+	"dive": [208,198,198,204,216,200,210,194,188,204,200,192,208,208,208,208,208,208],
+	"dive_end": [206,198,196,178,212,212,196,212],
+	"impact": [212,212,212,212,212,212,214,216,232,256,256,256,256,256,256,256,256,256,256,256,256,256,256],
+	"projectile": [212,212,212,212,214,216,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212],
+	"explosion": [212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212],
+	"teleport_out": [212,212,212,212,212,212,212,212,212,212,212,212,212,212,212],
+	"teleport_in": [212,212,212,212,212,212,212,212,212,212,212,212]
+}
+
+func _align_pose() -> void:
+	if is_dead: return
+	var anchors: Array = POSE_FEET.get(String(sprite.animation), [])
+	if sprite.frame >= anchors.size(): return
+	sprite.offset.y = -128.0 + 256.0-float(anchors[sprite.frame])
+
+func _lock_player(value: bool) -> void:
+	if is_instance_valid(target): target.set_boss_transition_lock(self,value,global_position.x)
+
+func _exit_tree() -> void:
+	_lock_player(false)
+
 var enraged: bool:
 	get: return hp <= max_hp * enrage_threshold
 
@@ -101,6 +145,18 @@ func _ready() -> void:
 	fill.border_color = Color("e2a0f5")
 	fill.set_border_width_all(1)
 	health_bar.add_theme_stylebox_override("fill", fill)
+	phase_fx = PHASE_FX.new()
+	add_child(phase_fx)
+	phase_fx.bind_skin(sprite)
+	phase_fx.floor_y = ground_y
+	sprite.frame_changed.connect(_align_pose)
+	combat_audio = CRAWLLER_AUDIO.new()
+	combat_audio.name = "CrawllerAudio"
+	add_child(combat_audio)
+	battle_music = CRAWLLER_MUSIC.new()
+	battle_music.name = "CrawllerMusic"
+	battle_music.mix_offset_db = crawller_music_mix_db
+	add_child(battle_music)
 	reset_pattern()
 
 func _enter(next: State, anim: StringName, seconds: float = -1.0) -> void:
@@ -115,7 +171,9 @@ func _enter(next: State, anim: StringName, seconds: float = -1.0) -> void:
 	sprite.stop()
 	sprite.speed_scale = rate if sprite.sprite_frames.get_animation_loop(anim) else length / duration
 	sprite.play(anim)
+	_align_pose()
 	_update_hurtbox()
+	_audio_state(next)
 
 func _face(x: float) -> void:
 	if absf(x - global_position.x) > 8.0:
@@ -137,6 +195,16 @@ func _rest() -> void:
 	_enter(State.REST, &"idle", rest_time)
 
 func reset_pattern() -> void:
+	_audio_reset()
+	_lock_player(false)
+	phase_changed_visual = false
+	phase_opening_impact = false
+	phase_time = 0.0
+	phase_landed = false
+	if is_instance_valid(phase_fx):
+		phase_fx.clear()
+		phase_fx.skin(0,0.0,0.0)
+	sprite.offset.y = -128.0
 	projectiles.clear()
 	waves.clear()
 	impact_age = -1.0
@@ -165,10 +233,33 @@ func reset_pattern() -> void:
 	queue_redraw()
 
 func _physics_process(delta: float) -> void:
-	if is_dead or SaveManager.is_loading or SceneManager.is_transitioning:
+	if is_dead:
+		return
+	if SaveManager.is_loading or SceneManager.is_transitioning:
+		if is_instance_valid(combat_audio): combat_audio.stop_all()
+		if is_instance_valid(battle_music): battle_music.reset_music(false)
 		return
 	if not update_boss(delta):
+		if is_instance_valid(combat_audio): combat_audio.stop_all()
+		if is_instance_valid(battle_music): battle_music.reset_music()
 		return
+	if is_instance_valid(battle_music):
+		if not crawller_music_enabled:
+			battle_music.reset_music()
+		elif state != State.PHASE_CHANGE and not phase_changed_visual:
+			battle_music.play_stage(1)
+	if not audio_intro_played:
+		audio_intro_played = true
+		_audio_cue(&"intro_roar")
+	# Do not interrupt an active attack in mid-flight. At the next grounded rest,
+	# play the complete transformation once before selecting a new attack.
+	if state == State.REST and enraged and not phase_changed_visual:
+		_start_phase_change()
+	if state == State.PHASE_CHANGE:
+		_tick_phase_change(delta)
+		return
+	if phase_changed_visual:
+		phase_fx.skin(1,1.0,ai_clock)
 	elapsed += delta
 	_observe_player(delta)
 	var t := clampf(elapsed / duration, 0.0, 1.0)
@@ -200,7 +291,7 @@ func _physics_process(delta: float) -> void:
 				flight_side = _safe_side(predicted, flight_side, spacing)
 				flight_goal_x = _clamp_x(predicted + flight_side * spacing)
 			global_position.x = move_toward(global_position.x, flight_goal_x, fly_speed * delta)
-			global_position.y = ground_y - _flight_height() + sin(elapsed * 8.0) * 4.0
+			global_position.y = move_toward(global_position.y, ground_y - _flight_height() + sin(elapsed * 8.0) * 4.0, fly_speed * delta)
 			if t >= 1.0 and waves.is_empty():
 				# Pode voar enquanto a onda viaja, mas nao inicia outra agressao.
 				_begin_attack(pending_attack)
@@ -233,6 +324,7 @@ func _physics_process(delta: float) -> void:
 			var land_frame := (1.0 - t) * float(land_frames - 1)
 			sprite.set_frame_and_progress(clampi(ceili(land_frame), 0, land_frames - 1), 0.0)
 			if t >= 1.0:
+				_audio_cue(&"land")
 				_rest()
 		State.IMPACT:
 			_update_impact_attack()
@@ -247,6 +339,7 @@ func _physics_process(delta: float) -> void:
 			if enraged and t >= 13.0 / 21.0 and not second_aim_locked:
 				aim_point = _predicted_aim(0.12)
 				second_aim_locked = true
+				_audio_cue(&"bolt_second_tell", duration * 3.0 / 21.0)
 			if enraged and t >= 16.0 / 21.0 and fired == 1:
 				fired = 2
 				_fire_volley(3, aim_point)
@@ -259,6 +352,7 @@ func _physics_process(delta: float) -> void:
 				hit_done = _damage_in_circle(global_position + Vector2(0, -70), explosion_radius, explosion_damage)
 			if t >= 11.0 / 19.0 and fired == 0:
 				fired = 1
+				_audio_cue(&"explosion_burst")
 				impact_occurred.emit(2.0)
 			if t >= 1.0:
 				_land_after_attack()
@@ -272,7 +366,65 @@ func _physics_process(delta: float) -> void:
 				# O teleporte reposiciona e prepara uma rajada, sem dano invisivel.
 				_start_projectile()
 	_update_hurtbox()
-	_apply_contact_damage()
+	if _apply_contact_damage():
+		_audio_cue(&"contact", 0.0, target.global_position)
+	_audio_update_loops()
+	queue_redraw()
+
+func _start_phase_change() -> void:
+	_lock_player(true)
+	state = State.PHASE_CHANGE
+	if crawller_music_enabled and is_instance_valid(battle_music): battle_music.begin_rupture()
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
+	_audio_cue(&"enrage")
+	phase_changed_visual = true
+	phase_time = 0.0
+	phase_landed = false
+	phase_origin = global_position
+	projectiles.clear()
+	waves.clear()
+	impact_age = -1.0
+	phase_fx.origin = phase_origin
+	phase_fx.load_group(1)
+	damage_area.set_deferred("monitorable",false)
+	queue_redraw()
+
+func _phase_pose(name_value: StringName, progress: float) -> void:
+	if sprite.animation != name_value: sprite.play(name_value)
+	sprite.pause()
+	var count := sprite.sprite_frames.get_frame_count(name_value)
+	sprite.set_frame_and_progress(clampi(int(clampf(progress,0.0,1.0)*count),0,count-1),0.0)
+
+func _tick_phase_change(delta: float) -> void:
+	var previous_time := phase_time
+	phase_time += delta
+	var t := phase_time
+	_audio_phase_events(previous_time, t)
+	var height := 66.0*smoothstep(.6,1.55,t)*(1.0-smoothstep(3.3,4.4,t))
+	global_position = phase_origin + Vector2(0,-height)
+	if t < .6:
+		if not sprite.is_playing(): sprite.play(&"idle")
+	elif t < 1.55: _phase_pose(&"takeoff",(t-.6)/.95)
+	elif t < 3.3: _phase_pose(&"fly",fposmod((t-1.55)*1.5,1.0))
+	elif t < 4.05: _phase_pose(&"fly",fposmod((t-3.3)*1.333,1.0))
+	elif t < 4.4: _phase_pose(&"takeoff",1.0-(t-4.05)/.35)
+	else:
+		if not phase_landed:
+			phase_landed = true
+			_audio_cue(&"rupture_land", 1.55)
+			impact_occurred.emit(5.5)
+			sprite.speed_scale = 1.0
+			sprite.play(&"idle")
+	_align_pose()
+	phase_fx.skin(1,smoothstep(1.4,3.05,t),t)
+	phase_fx.tick(t,global_position)
+	if t >= 5.95:
+		phase_fx.clear()
+		sprite.offset.y = -128.0
+		phase_opening_impact = true
+		_rest()
+		_audio_update_loops()
+		_lock_player(false)
 	queue_redraw()
 
 func _observe_player(delta: float) -> void:
@@ -307,6 +459,11 @@ func _attack_score(attack: StringName) -> float:
 	return maxf(0.05, score)
 
 func _choose_attack() -> StringName:
+	if phase_opening_impact:
+		# One-time phase opener. The transformation cleared all previous hazards.
+		if not waves.is_empty() or not projectiles.is_empty(): return &""
+		phase_opening_impact = false
+		return _record_attack(&"impact")
 	if attack_order.is_empty():
 		attack_order.assign(ATTACKS)
 	var eligible: Array[StringName] = []
@@ -337,6 +494,9 @@ func _choose_attack() -> StringName:
 		if roll <= 0.0:
 			selected = attack
 			break
+	return _record_attack(selected)
+
+func _record_attack(selected: StringName) -> StringName:
 	attack_order.erase(selected)
 	last_attack = selected
 	last_used[selected] = ai_clock
@@ -381,6 +541,8 @@ func _start_projectile() -> void:
 	_enter(State.PROJECTILE, &"projectile")
 
 func _begin_attack(attack: StringName) -> void:
+	if crawller_music_enabled and phase_changed_visual and is_instance_valid(battle_music):
+		battle_music.play_stage(2)
 	attack_started.emit(attack)
 	_face(target.global_position.x)
 	match attack:
@@ -393,6 +555,9 @@ func _begin_attack(attack: StringName) -> void:
 			_enter(State.IMPACT, &"impact")
 			impact_rate = enrage_speed if enraged else 1.0
 			impact_contact_time = enraged_impact_warning_time if enraged else impact_warning_time
+			var charge_cue: StringName = &"slam_charge"
+			if enraged: charge_cue = &"slam_charge_phase2_alt01" if use_alternate_slam_charge else &"slam_charge_phase2"
+			_audio_cue(charge_cue, impact_contact_time)
 			impact_wave_time = impact_contact_time + (enraged_wave_release_delay if enraged else wave_release_delay)
 			impact_height_locked = _wave_height()
 			impact_wave_speed_locked = wave_speed if enraged else first_phase_wave_speed
@@ -451,12 +616,12 @@ func _update_hurtbox() -> void:
 	if state == State.EXPLOSION:
 		center = -70.0
 	hurt_shape.position = Vector2(4.0 * facing, center)
-	var intangible := state == State.TELEPORT_OUT or state == State.TELEPORT_IN or is_dead
+	var intangible := state == State.TELEPORT_OUT or state == State.TELEPORT_IN or state == State.PHASE_CHANGE or is_dead
 	if damage_area.monitorable == intangible:
 		damage_area.set_deferred("monitorable", not intangible)
 
 func _on_damage_taken(hit: AttackArea) -> void:
-	if state == State.TELEPORT_OUT or state == State.TELEPORT_IN:
+	if state in [State.TELEPORT_OUT, State.TELEPORT_IN, State.PHASE_CHANGE]:
 		return
 	# Respeita o protocolo de ativacao do BossBase, sem alterar o AttackArea do jogador.
 	if is_dead or hit == null or SaveManager.is_loading or SceneManager.is_transitioning:
@@ -478,15 +643,15 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	hit.confirm_enemy_damage(self, essence_old_hp - hp)
 	health_bar.value = hp
 	flash_time = 0.10
-	if hurt_sound != null:
-		AudioManager.play_world(hurt_sound, global_position)
+	if hp < essence_old_hp and hp > 0.0:
+		_audio_cue(&"armor_hit" if multiplier < 1.0 else &"hurt")
 	if hp <= 0.0:
 		_die()
 
 # Contact damage uses the existing central body hurtbox, not transparent wings.
 # Attack hitboxes are evaluated first, so an active attack keeps its intended damage.
 func _apply_contact_damage() -> bool:
-	if is_dead or not active or state == State.DEAD or state == State.TELEPORT_OUT or state == State.TELEPORT_IN:
+	if is_dead or not active or state == State.DEAD or state == State.TELEPORT_OUT or state == State.TELEPORT_IN or state == State.PHASE_CHANGE:
 		return false
 	if SaveManager.is_loading or SceneManager.is_transitioning or not is_instance_valid(hurt_shape):
 		return false
@@ -521,6 +686,7 @@ func _fire_volley(count_override: int = 0, locked_aim: Vector2 = Vector2.INF) ->
 	var direction := (destination - origin).normalized()
 	if direction.is_zero_approx():
 		direction = Vector2(facing, 0)
+	_audio_cue(&"bolt_fire", 0.0, origin)
 	var count := count_override if count_override > 0 else (5 if enraged else 3)
 	for i in range(count):
 		var angle := (float(i) - float(count - 1) * 0.5) * 0.20
@@ -529,9 +695,11 @@ func _fire_volley(count_override: int = 0, locked_aim: Vector2 = Vector2.INF) ->
 func _impact() -> void:
 	impact_origin = goal
 	impact_age = 0.0
+	_audio_cue(&"slam_impact", 0.0, goal)
 	impact_occurred.emit(4.0)
 
 func _release_waves(height: float, speed: float = -1.0) -> void:
+	_audio_cue(&"wave_release_phase2" if enraged else &"wave_release", 0.0, goal)
 	var travel_speed := speed if speed > 0.0 else (wave_speed if enraged else first_phase_wave_speed)
 	for direction in [-1.0, 1.0]:
 		waves.append({"pos": goal + Vector2(float(direction) * 30.0, -height * 0.5), "dir": float(direction), "age": 0.0, "height": height, "speed": travel_speed})
@@ -548,7 +716,14 @@ func _update_effects(delta: float) -> void:
 		var p := projectiles[i]
 		p.pos += p.vel * delta
 		p.age += delta
-		if p.age > 3.0 or p.pos.x < 0 or p.pos.x > 640 or p.pos.y < 0 or p.pos.y > ground_y or _damage_in_circle(p.pos, 11.0, projectile_damage):
+		# Preserve the original short-circuit order; expiry at a border is silent.
+		if p.age > 3.0 or p.pos.x < 0 or p.pos.x > 640 or p.pos.y < 0:
+			projectiles.remove_at(i)
+		elif p.pos.y > ground_y:
+			_audio_cue(&"bolt_hit", 0.0, Vector2(p.pos.x, ground_y), 0.96)
+			projectiles.remove_at(i)
+		elif _damage_in_circle(p.pos, 11.0, projectile_damage):
+			_audio_cue(&"bolt_hit", 0.0, p.pos)
 			projectiles.remove_at(i)
 	for i in range(waves.size() - 1, -1, -1):
 		var w := waves[i]
@@ -635,9 +810,14 @@ func _draw() -> void:
 		draw_texture_rect(IMPACT_FX, Rect2(to_local(impact_origin) - Vector2(52, 115), Vector2(104, 115)), false, Color(1, 1, 1, a * 0.65))
 
 func _die() -> void:
+	_lock_player(false)
 	if is_dead:
 		return
 	state = State.DEAD
+	if is_instance_valid(battle_music): battle_music.finish_battle()
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
+	if is_instance_valid(phase_fx): phase_fx.clear()
+	sprite.offset.y = -128.0
 	projectiles.clear()
 	waves.clear()
 	impact_age = -1.0
@@ -649,9 +829,75 @@ func _finish_death() -> void:
 	sprite.speed_scale = 1.0
 	sprite.stop()
 	sprite.play(&"death")
+	_audio_cue(&"death", 1.20)
 	await sprite.animation_finished
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
 	if death_sent:
 		return
 	death_sent = true
 	sprite.hide()
 	death_animation_finished.emit()
+
+
+# Audio-only hooks. They never change timers, damage, movement or attack selection.
+func _audio_reset() -> void:
+	audio_intro_played = false
+	if is_instance_valid(battle_music): battle_music.reset_music()
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
+
+func _audio_cue(key: StringName, fit_seconds: float = 0.0, world_pos: Vector2 = Vector2.INF, pitch: float = 1.0) -> void:
+	if not crawller_audio_enabled or not is_instance_valid(combat_audio): return
+	combat_audio.play_cue(key, global_position + Vector2(0,-55) if world_pos == Vector2.INF else world_pos, fit_seconds, pitch)
+
+func _audio_state(next: State) -> void:
+	if not active or not crawller_audio_enabled or not is_instance_valid(combat_audio): return
+	match next:
+		State.TAKEOFF: _audio_cue(&"takeoff", duration)
+		State.DIVE_START: _audio_cue(&"dive_charge", duration)
+		State.DIVE: _audio_cue(&"dive_slash", duration)
+		State.DIVE_END: _audio_cue(&"dive_end", duration)
+		State.PROJECTILE: _audio_cue(&"bolt_charge", duration * 10.0 / 21.0)
+		State.EXPLOSION: _audio_cue(&"explosion_charge", duration * 11.0 / 19.0)
+		State.TELEPORT_OUT: _audio_cue(&"teleport_out", duration)
+		State.TELEPORT_IN: _audio_cue(&"teleport_in", duration)
+	_audio_update_loops()
+
+func _audio_phase_events(previous: float, now: float) -> void:
+	# Crossing checks handle frame-rate differences without retriggering.
+	if previous < 0.60 and now >= 0.60: _audio_cue(&"rupture_lift")
+	if previous < 0.95 and now >= 0.95: _audio_cue(&"rupture_lightning")
+	if previous < 1.35 and now >= 1.35: _audio_cue(&"rupture_wings")
+	if previous < 2.05 and now >= 2.05: _audio_cue(&"rupture_lightning", 0.0, Vector2.INF, 1.04)
+	if previous < 2.60 and now >= 2.60: _audio_cue(&"rupture_burst")
+	if previous < 3.30 and now >= 3.30: _audio_cue(&"rupture_descent")
+
+func _audio_update_loops() -> void:
+	if not is_instance_valid(combat_audio): return
+	if not crawller_audio_enabled or not active or is_dead or state == State.PHASE_CHANGE:
+		combat_audio.stop_all()
+		return
+	var boss_pos := global_position + Vector2(0,-55)
+	combat_audio.set_loop(&"body", &"idle_breath" if state == State.REST else (&"flight_loop" if state == State.FLY else &""), boss_pos)
+	combat_audio.set_loop(&"corruption", &"corruption_loop" if phase_changed_visual else &"", boss_pos)
+	# One nearest projectile voice, avoiding 3–5 simultaneous copies per volley.
+	var listen_pos := target.global_position if is_instance_valid(target) else global_position
+	var nearest := Vector2.INF
+	var nearest_dist := INF
+	for projectile in projectiles:
+		var pos: Vector2 = projectile.pos
+		var dist := pos.distance_squared_to(listen_pos)
+		if dist < nearest_dist:
+			nearest = pos
+			nearest_dist = dist
+	combat_audio.set_loop(&"bolt", &"bolt_travel" if nearest != Vector2.INF else &"", nearest if nearest != Vector2.INF else boss_pos)
+	# One voice per moving wave, direction-specific; remove it with the wave.
+	for direction in [-1.0, 1.0]:
+		var slot: StringName = &"wave_left" if direction < 0.0 else &"wave_right"
+		var cue: StringName = &""
+		var wave_pos := boss_pos
+		for wave in waves:
+			if float(wave.dir) == direction:
+				cue = &"wave_full_travel" if float(wave.height) > first_phase_wave_height + 0.1 else &"wave_travel"
+				wave_pos = wave.pos
+				break
+		combat_audio.set_loop(slot, cue, wave_pos)

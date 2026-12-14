@@ -21,12 +21,14 @@ func run() -> void:
 	player.set_process(false)
 	boss.active=true
 	boss.target=player
+	# Isolated combat tests pause the intro before its normal unlock.
+	boss._lock_player(false)
 	player.global_position=Vector2(100,304)
 	boss.global_position=Vector2(420,304)
 	for pair in [[80.0,1],[60.01,1],[60.0,2],[40.01,2],[40.0,3],[20.0,3],[1.0,3]]:
 		boss.hp=pair[0]
 		check(boss.combat_stage==pair[1],"stage boundary HP="+str(pair[0]))
-	check(boss.stage_ticks.size()==3 and boss.ultimate_threshold==0.25,"HUD displays new milestones")
+	check(boss.stage_ticks.is_empty() and boss.ultimate_threshold==0.25,"HUD hides milestones; thresholds preserved")
 	boss.hp=80.0
 	boss.facing=-1.0
 	boss.aim=Vector2(100,275)
@@ -36,6 +38,7 @@ func run() -> void:
 	var seen: Dictionary={}
 	boss.hp=60.0
 	boss._enter_stage(2)
+	boss._lock_player(false) # isolated attack checks, not the transition itself
 	for side in [-1,1]:
 		for n in range(3):
 			player.global_position=Vector2(20.0 if side<0 else 620.0,304)
@@ -59,6 +62,7 @@ func run() -> void:
 	check(seen.size()==3 and seen.has("swoop") and seen.has("rise") and seen.has("surge"),"all three intermediate profiles used")
 	boss.hp=40.0
 	boss._enter_stage(3)
+	boss._lock_player(false) # isolated attack checks, not the transition itself
 	seen.clear()
 	for side in [-1,1]:
 		for n in range(3):

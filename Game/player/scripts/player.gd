@@ -88,6 +88,39 @@ var floor_initialized: bool = false
 var direction : Vector2 = Vector2.ZERO
 var gravity : float  = 980
 var gravity_multiplier : float = 1.0
+# Each cinematic owns its lock; no global pause and no loss of gravity.
+var boss_transition_locks: Dictionary = {}
+
+func is_boss_transition_locked() -> bool:
+	for owner_id in boss_transition_locks.keys():
+		if not is_instance_id_valid(owner_id):
+			boss_transition_locks.erase(owner_id)
+	return not boss_transition_locks.is_empty()
+
+func set_boss_transition_lock(owner: Node, locked: bool, look_x: float = INF) -> void:
+	if not is_instance_valid(owner): return
+	var was_locked := is_boss_transition_locked()
+	var owner_id := owner.get_instance_id()
+	if not locked:
+		boss_transition_locks.erase(owner_id)
+		return
+	if hp <= 0.0 or states.is_empty(): return
+	boss_transition_locks[owner_id] = true
+	if not was_locked:
+		if morph_active:
+			set_morph_form(false)
+		change_state(%Idle if is_on_floor() else %Fall)
+		velocity.x = 0.0
+		direction = Vector2.ZERO
+		attack_area.set_activate(false)
+		slam_attack_area.set_activate(false)
+	if look_x != INF and absf(look_x-global_position.x)>1.0:
+		var side := signf(look_x-global_position.x)
+		sprite.flip_h = side < 0.0
+		attack_sprite.flip_h = sprite.flip_h
+		attack_sprite.position.x = 24.0 * side
+		attack_area.flip(side)
+
 #endregion
 
 
@@ -115,6 +148,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_boss_transition_locked(): return
 
 	if current_state == death_state:
 		return
@@ -228,6 +262,10 @@ func _process(_delta: float) -> void:
 		change_state(current_state.process(_delta))
 		return
 
+	if is_boss_transition_locked():
+		update_invulnerability_blink(_delta)
+		return
+
 	# Funcionamento normal do jogador
 	update_direction()
 	change_state(current_state.process(_delta))
@@ -241,6 +279,21 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 
 	if current_state == death_state:
+		return
+
+	if is_boss_transition_locked():
+		# A player caught in the air lands normally, with no horizontal input.
+		velocity.x = 0.0
+		velocity.y = minf(velocity.y + gravity * _delta, max_fall_velocity)
+		move_and_slide()
+		if is_on_floor():
+			air_jump_used = false
+			air_dash_used = false
+			change_state(%Idle)
+		elif current_state != %Fall:
+			change_state(%Fall)
+		was_on_floor = is_on_floor()
+		floor_initialized = true
 		return
 
 	# Verifica a forma do jogador ao receber dano
@@ -367,6 +420,9 @@ func change_state(new_state: PlayerState) -> void:
 	$Label.text = current_state.name
 
 func update_direction() -> void:
+	if is_boss_transition_locked():
+		direction = Vector2.ZERO
+		return
 
 	if current_state == dash_state:
 		return
@@ -498,7 +554,7 @@ func take_damage(
 	if amount <= 0.0:
 		return false
 
-	if hp <= 0.0 or is_invulnerable or dash_invulnerable or slam_invulnerable:
+	if hp <= 0.0 or is_boss_transition_locked() or is_invulnerable or dash_invulnerable or slam_invulnerable:
 		return false
 
 	
@@ -616,6 +672,7 @@ func show_game_over() -> void:
 
 
 func reset_after_death() -> void:
+	boss_transition_locks.clear()
 	dash_invulnerable = false
 	slam_invulnerable = false
 	# Restaura a vida e os frascos
