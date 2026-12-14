@@ -37,7 +37,7 @@ func clear() -> void:
 func _draw() -> void:
 	if mode == 0: return
 	var center := Vector2(0.0, -48.0 if mode == 1 else -20.0)
-	var fade := 1.0 - smoothstep(total_duration-2.0, total_duration, age) if mode == 2 else 1.0
+	var fade: float = 1.0 - smoothstep(total_duration-2.0, total_duration, age) if mode == 2 else 1.0
 	# Receding blood magic; do not flash the whole screen or obscure the player.
 	var glow := (0.12 + 0.07*sin(age*6.0)) * intensity * fade
 	for j in range(5):

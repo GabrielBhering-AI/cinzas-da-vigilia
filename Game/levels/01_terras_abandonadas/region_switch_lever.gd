@@ -55,12 +55,5 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var base := Color(0.18, 0.16, 0.16, 1)
-	var accent := Color(0.82, 0.67, 0.28, 1) if active else Color(0.48, 0.46, 0.42, 1)
-	draw_rect(Rect2(-10, -6, 20, 12), base)
-	draw_rect(Rect2(-2, -28, 4, 24), accent)
-	var tip = PackedVector2Array([Vector2(-7,-28), Vector2(7,-28), Vector2(0,-38)])
-	draw_colored_polygon(tip, accent)
-	if active:
-		for i in range(4):
-			draw_circle(Vector2(0, -34), 10 + i * 4, Color(0.9, 0.75, 0.35, 0.05))
+	var texture := preload("res://levels/01_terras_abandonadas/art/v72/lever_on.png") if active else preload("res://levels/01_terras_abandonadas/art/v72/lever_off.png")
+	draw_texture(texture, Vector2(-16,-40))

@@ -160,7 +160,8 @@ func build_interface() -> void:
 	description_label = make_label("", Rect2(42, 147, 336, 36), 12, text_soft)
 	description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
-	key_hint_label = make_label("", Rect2(38, 188, 344, 23), 11, accent_cyan)
+	key_hint_label = make_label("", Rect2(30, 184, 360, 31), 11, accent_cyan)
+	key_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	continue_label = make_label("", Rect2(32, 217, 356, 16), 10, accent_gold)
 
 	content_nodes = [header_label, icon, ability_title, description_label, key_hint_label, continue_label]
@@ -353,7 +354,7 @@ func open_ability(ability_name: String) -> void:
 	var usage: String = str(data["usage"]).replace("chao", "chão")
 	key_hint_label.text = "%s — %s" % [get_action_key_name(str(data["action"])), usage]
 	if ability_name == "morph_roll":
-		key_hint_label.text = "%s — Transformar / retornar   |   %s — Pular" % [get_action_key_name("morph_roll"), get_action_key_name("jump")]
+		key_hint_label.text = "%s — Transformar / retornar  |  %s — Pular" % [get_action_key_name("morph_roll"), get_action_key_name("jump")]
 	continue_label.text = "Pressione %s para continuar" % get_action_key_name(continue_action)
 	update_icon_animation()
 	for node in content_nodes:
@@ -443,21 +444,23 @@ func _exit_tree() -> void:
 
 
 func get_action_key_name(action_name: String) -> String:
+	var names := PackedStringArray()
 	if InputMap.has_action(action_name):
 		for event in InputMap.action_get_events(action_name):
+			var name_text := ""
 			if event is InputEventKey:
 				var key_event := event as InputEventKey
 				var key: int = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
 				if key == KEY_SPACE:
-					return "ESPAÇO"
-				if key != 0:
-					return OS.get_keycode_string(key).to_upper()
-			if event is InputEventMouseButton:
-				return "MOUSE %d" % event.button_index
-	match action_name:
-		"jump": return "ESPAÇO"
-		"dash": return "SHIFT"
-		"down": return "S"
-		"morph_roll": return "Q"
-		"action": return "E"
+					name_text = "ESPAÇO"
+				elif key != 0:
+					name_text = OS.get_keycode_string(key).to_upper()
+			elif event is InputEventMouseButton:
+				name_text = "MOUSE %d" % event.button_index
+			elif event is InputEventJoypadButton or event is InputEventJoypadMotion:
+				name_text = event.as_text()
+			if not name_text.is_empty() and not names.has(name_text):
+				names.append(name_text)
+	if not names.is_empty():
+		return " / ".join(names)
 	return action_name.to_upper().replace("_", " ")

@@ -108,7 +108,14 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if WorldMap.owns_pause:
+		return
 	if event.is_action_pressed("pause") and not event.is_echo():
+		# Upgrade overlays own the pause until they are explicitly dismissed.
+		var upgrade_ui := get_tree().get_first_node_in_group("StatUpgradeUI") as StatUpgradeUI
+		if upgrade_ui != null and upgrade_ui.owns_pause:
+			get_viewport().set_input_as_handled()
+			return
 
 		get_viewport().set_input_as_handled()
 

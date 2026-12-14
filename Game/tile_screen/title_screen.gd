@@ -8,7 +8,7 @@ extends Control
 @export var logo_intro_animation: StringName = &""
 
 @export_range(0.0, 8.0, 0.05)
-var menu_intro_delay: float = 1.5
+var menu_intro_delay: float = 0.35
 
 @onready var title_animation_player: AnimationPlayer = (
 	$AnimationPlayer
@@ -31,6 +31,9 @@ var menu_original_position: Vector2
 func _ready() -> void:
 
 	menu_original_position = menu_panel.position
+	$Background.modulate.a = 0.0
+	create_tween().tween_property($Background, "modulate:a", 1.0, 0.8)
+	menu_panel.hide()
 
 	# Acoes dos botoes
 	new_game_button.pressed.connect(
@@ -218,6 +221,8 @@ func _animate_menu_intro() -> void:
 
 	menu_intro_started = true
 
+	menu_panel.show()
+	menu_original_position = menu_panel.position
 	new_game_button.grab_focus()
 
 	menu_panel.position = (

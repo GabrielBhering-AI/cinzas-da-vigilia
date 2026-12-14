@@ -6,7 +6,7 @@ class_name HazardArea extends Area2D
 
 @export var damage: float = 4.0
 @export var repeat_interval: float = 0.2
-@export var swing_angle: float = 12.0
+@export var swing_angle: float = 13.0
 
 #endregion
 
@@ -119,8 +119,7 @@ func swing(swing_direction: float) -> void:
 	if swing_tween and swing_tween.is_running():
 		swing_tween.kill()
 
-	# Volta para a rotacao inicial
-	visual_pivot.rotation_degrees = 0.0
+	# Preserve a posicao atual para reagir suavemente a golpes sucessivos.
 
 	swing_tween = create_tween()
 

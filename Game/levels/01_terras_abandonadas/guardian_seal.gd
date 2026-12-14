@@ -6,6 +6,13 @@ extends StaticBody2D
 var clock: float = 0.0
 var opened: bool = false
 
+func _ready() -> void:
+	z_index = 5
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(20, seal_height)
+	$CollisionShape2D.shape = rect
+	$CollisionShape2D.position = Vector2(0, -seal_height * 0.5)
+
 func _process(delta: float) -> void:
 	if opened:
 		return
@@ -21,11 +28,14 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	for i in range(4):
-		var offset := float(i) * 4.0
-		draw_rect(Rect2(-8.0-offset, -seal_height, 16.0+offset*2.0, seal_height), Color(0.3,0.86,0.72,0.055))
-	draw_line(Vector2(0,-seal_height), Vector2.ZERO, Color(0.57,0.95,0.80,0.9), 2.0)
-	for i in range(10):
-		var y := -float(i)*seal_height/10.0 - 8.0
-		var x := sin(clock*2.5 + i)*5.0
-		draw_circle(Vector2(x,y), 2.0, Color(0.83,1.0,0.84,0.8))
+	draw_gate(self, seal_height, float(Time.get_ticks_msec()) * 0.001)
+
+func draw_gate(canvas: CanvasItem, height: float, clock: float) -> void:
+	for i in range(5):
+		var spread := float(i) * 3.0
+		canvas.draw_rect(Rect2(-3.0-spread, -height, 6.0+spread*2.0, height), Color(1.0, 0.32, 0.055, 0.045))
+	canvas.draw_line(Vector2(0, -height), Vector2.ZERO, Color(1.0, 0.47, 0.12, 0.95), 2.0)
+	var count := maxi(1, int(height / 14.0))
+	for i in range(count):
+		var y := -height + 2.0 + fposmod(float(i) * height / float(count) - clock * 20.0, maxf(height - 4.0, 1.0))
+		canvas.draw_circle(Vector2(sin(clock * 3.0 + i) * 4.0, y), 1.5, Color(1.0, 0.72, 0.30, 0.85))

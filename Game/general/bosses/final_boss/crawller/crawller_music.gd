@@ -52,7 +52,7 @@ func _cancel_fade() -> void:
 
 func _claim_music() -> void:
 	if owns_music: return
-	var global_player := AudioManager.music_player
+	var global_player: AudioStreamPlayer = AudioManager.music_player
 	if is_instance_valid(global_player):
 		previous_stream = global_player.stream
 		previous_playing = global_player.playing
@@ -100,7 +100,7 @@ func reset_music(restore_previous: bool = true) -> void:
 	_cancel_fade()
 	_stop_player()
 	if owns_music and restore_previous and previous_playing and previous_stream != null:
-		var global_player := AudioManager.music_player
+		var global_player: AudioStreamPlayer = AudioManager.music_player
 		if is_instance_valid(global_player) and not global_player.playing and global_player.stream == previous_stream:
 			global_player.play(previous_position)
 	owns_music = false

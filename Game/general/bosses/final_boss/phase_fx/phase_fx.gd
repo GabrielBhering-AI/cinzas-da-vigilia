@@ -116,7 +116,7 @@ func tick(t: float, at_boss: Vector2) -> void:
 			"floor_craw": at = Vector2(at_boss.x,floor_y)
 		if item.part == "ground": at.y = floor_y
 		node.global_position = at+Vector2(float(spec.x),float(spec.y))
-		var alpha := float(spec.a)*smoothstep(0.0,.13,local)*smoothstep(0.0,.33,dur-local)
+		var alpha: float = float(spec.a)*smoothstep(0.0,.13,local)*smoothstep(0.0,.33,dur-local)
 		if spec.get("hold",false): alpha = float(spec.a)*smoothstep(0.0,.35,local)
 		if item.part == "glow": alpha *= .48
 		if item.part == "front": alpha *= .86

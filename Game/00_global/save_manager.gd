@@ -1,7 +1,8 @@
 extends Node
 
 const SLOTS: Array[String] = ["save_01", "save_02", "save_03"]
-const DEFAULT_LEVEL: String = "res://levels/01_terras_abandonadas/01_vila.tscn"
+const DEFAULT_LEVEL: String = "res://levels/00_tutorial/00_limiar.tscn"
+const LEGACY_REGION_ENTRY: String = "res://levels/01_terras_abandonadas/01_vila.tscn"
 
 var current_slot: int = 0
 var save_data: Dictionary
@@ -173,8 +174,8 @@ func read_save_data() -> Dictionary:
 	data["scene_path"] = scene_path
 	# V69 uses native tile geometry. Earlier region checkpoints are not valid coordinates.
 	if int(data.get("map_version", 0)) < 69 and scene_path.begins_with("res://levels/01_terras_abandonadas/"):
-		data["scene_path"] = DEFAULT_LEVEL
-		data["scene_uid"] = SceneManager.get_scene_uid(DEFAULT_LEVEL)
+		data["scene_path"] = LEGACY_REGION_ENTRY
+		data["scene_uid"] = SceneManager.get_scene_uid(LEGACY_REGION_ENTRY)
 		data["x"] = 60.0
 		data["y"] = 230.0
 		data["map_version"] = 69
@@ -238,6 +239,7 @@ func setup_player() -> bool:
 	player.global_position = Vector2(
 		float(save_data.get("x", 60)), float(save_data.get("y", 230))
 	)
+	player.respawn_grace_remaining = 1.2
 	return true
 
 
@@ -279,11 +281,15 @@ func capture_retry_progress(player: Player) -> Dictionary:
 	return {"dash": player.dash, "dash_upgrade": player.dash_upgrade,
 		"double_jump": player.double_jump, "double_jump_upgrade": player.double_jump_upgrade,
 		"morph_roll": player.morph_roll, "upgrade_levels": player.upgrade_levels.duplicate(true),
-		"collected": collected}
+		"collected": collected, "discovered_areas": discovered_areas.duplicate()}
 
 func _merge_retry_progress(retained: Dictionary) -> void:
 	if retained.is_empty():
 		return
+	for area in retained.get("discovered_areas", []):
+		if area not in discovered_areas:
+			discovered_areas.append(area)
+	save_data["discovered_areas"] = discovered_areas
 	for key in ["dash", "dash_upgrade", "double_jump", "double_jump_upgrade", "morph_roll"]:
 		save_data[key] = bool(save_data.get(key, false)) or bool(retained.get(key, false))
 	var levels: Dictionary = read_progression(save_data).duplicate(true)

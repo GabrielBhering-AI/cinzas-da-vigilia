@@ -25,11 +25,11 @@ func present(world: Rect2, elapsed: float, expand_seconds: float, red: bool) -> 
 	queue_redraw()
 
 func _draw() -> void:
-	var spread := smoothstep(0.0, expansion, age)
+	var spread: float = smoothstep(0.0, expansion, age)
 	var half := bounds.x * 0.5 * spread
 	if half < 2.0: return
 	var center := bounds.x * 0.5
-	var fade := 1.0 - smoothstep(0.48, 1.35, age)
+	var fade: float = 1.0 - smoothstep(0.48, 1.35, age)
 	var pale := Color(1.0, 0.76, 0.59) if is_crimson else Color(0.98, 0.96, 1.0)
 	var glow := Color(0.92, 0.06, 0.18) if is_crimson else Color(0.66, 0.65, 0.95)
 	# Delicate upward-curving offshoots, tapering toward their free tips.
@@ -37,7 +37,7 @@ func _draw() -> void:
 		var seed := fposmod(float(j) * 0.6180339 + 0.17, 1.0)
 		var side := -1.0 if j % 2 == 0 else 1.0
 		var delay := seed * 0.16
-		var grow := smoothstep(delay, delay + 0.33, age)
+		var grow: float = smoothstep(delay, delay + 0.33, age)
 		if grow <= 0.0: continue
 		var anchor := center + side * half * (0.12 + 0.84 * seed)
 		var height := bounds.y * (0.30 + 0.60 * fposmod(float(j)*0.371, 1.0)) * grow
@@ -62,7 +62,7 @@ func _draw() -> void:
 		var x := center + side * half * (0.05 + seed * 0.91) + sin(float(j) + t*4.0)*5.0
 		var y := bounds.y - 3.0 - t * bounds.y * (0.36 + seed * 0.68)
 		if y < 1.0 or absf(x-center) >= half-1.0: continue
-		var alpha := fade * smoothstep(0.0, 0.07, t) * (1.0-smoothstep(0.22,0.78,t)) * (0.3+0.55*seed)
+		var alpha: float = fade * smoothstep(0.0, 0.07, t) * (1.0-smoothstep(0.22,0.78,t)) * (0.3+0.55*seed)
 		var p := Vector2(x,y)
 		draw_line(p+Vector2(0,2.0+seed*4.0), p, Color(glow,alpha*0.55), 1.4, true)
 		draw_rect(Rect2(p,Vector2.ONE*(1.0+float(j%3)*0.35)),Color(pale,alpha))

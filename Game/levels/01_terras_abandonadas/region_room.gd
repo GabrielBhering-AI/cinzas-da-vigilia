@@ -42,6 +42,8 @@ func _on_new_scene_ready(target_name: String, _offset: Vector2) -> void:
 		return
 	p.global_position = marker.global_position
 	p.velocity = Vector2.ZERO
+	if scene_file_path.ends_with("/06_ponte.tscn") and target_name == "From_02_bosque":
+		p.respawn_grace_remaining = maxf(p.respawn_grace_remaining, 0.65)
 	var camera := p.get_node_or_null("Camera2D") as Camera2D
 	if camera != null:
 		camera.reset_smoothing()

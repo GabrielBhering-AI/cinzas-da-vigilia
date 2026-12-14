@@ -24,4 +24,4 @@ func allows_test_room_retry() -> bool:
 	return true
 
 func restore_arena_camera() -> void:
-	await _configure_exploration_camera()
+	await _reset_camera()

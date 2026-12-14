@@ -29,6 +29,7 @@ signal ability_acquired(ability_name: String)
 @export var invulnerability_duration: float = 0.8
 @export var hurt_sound: AudioStream
 var is_invulnerable: bool = false
+var respawn_grace_remaining: float = 0.0
 @export var blink_interval: float = 0.1
 
 var blink_timer: float = 0.0
@@ -278,6 +279,8 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not SaveManager.is_loading and not SceneManager.is_transitioning:
+		respawn_grace_remaining = maxf(0.0, respawn_grace_remaining - _delta)
 
 	if current_state == death_state:
 		return
@@ -539,6 +542,8 @@ func take_damage(
 	if amount <= 0.0:
 		return false
 
+	if SaveManager.is_loading or SceneManager.is_transitioning or respawn_grace_remaining > 0.0:
+		return false
 	if hp <= 0.0 or is_boss_transition_locked() or is_invulnerable or dash_invulnerable:
 		return false
 

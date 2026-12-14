@@ -98,7 +98,7 @@ var impact_origin := Vector2.ZERO
 var death_sent := false
 var hurt_shape: CollisionShape2D
 const PHASE_FX = preload("res://general/bosses/final_boss/phase_fx/phase_fx.gd")
-var phase_fx: Node2D
+var phase_fx: PHASE_FX
 var phase_changed_visual := false
 var phase_time := 0.0
 var phase_origin := Vector2.ZERO
@@ -400,7 +400,7 @@ func _tick_phase_change(delta: float) -> void:
 	phase_time += delta
 	var t := phase_time
 	_audio_phase_events(previous_time, t)
-	var height := 66.0*smoothstep(.6,1.55,t)*(1.0-smoothstep(3.3,4.4,t))
+	var height: float = 66.0*smoothstep(.6,1.55,t)*(1.0-smoothstep(3.3,4.4,t))
 	global_position = phase_origin + Vector2(0,-height)
 	if t < .6:
 		if not sprite.is_playing(): sprite.play(&"idle")
@@ -710,7 +710,7 @@ func _update_effects(delta: float) -> void:
 		if impact_age >= 0.55:
 			impact_age = -1.0
 	for i in range(projectiles.size() - 1, -1, -1):
-		var p := projectiles[i]
+		var p: Dictionary = projectiles[i]
 		p.pos += p.vel * delta
 		p.age += delta
 		# Preserve the original short-circuit order; expiry at a border is silent.
@@ -723,7 +723,7 @@ func _update_effects(delta: float) -> void:
 			_audio_cue(&"bolt_hit", 0.0, p.pos)
 			projectiles.remove_at(i)
 	for i in range(waves.size() - 1, -1, -1):
-		var w := waves[i]
+		var w: Dictionary = waves[i]
 		w.pos.x += w.dir * float(w.get("speed", wave_speed)) * delta
 		w.age += delta
 		if w.age > 3.0 or w.pos.x < 0 or w.pos.x > 640 or _damage_in_rect(w.pos, Vector2(40, w.height), impact_damage):
@@ -785,7 +785,7 @@ func _draw() -> void:
 				var point := at + Vector2(xx, (f - 0.5) * h)
 				spine.append(point)
 				outer.append(point + Vector2(-w.dir * (18.0 + 8.0 * sin(f * PI)), 0.0))
-			var ribbon := spine.duplicate()
+			var ribbon: PackedVector2Array = spine.duplicate()
 			outer.reverse()
 			ribbon.append_array(outer)
 			draw_colored_polygon(ribbon, Color(0.56, 0.13, 0.85, 0.32))
@@ -794,7 +794,7 @@ func _draw() -> void:
 			draw_polyline(spine, Color(0.96, 0.82, 1.0, 0.90), 1.0, true)
 			for k in range(9):
 				var f := float(k) / 9.0
-				var particle := at + Vector2(-w.dir * (8.0 + fmod(float(k * 17) + w.age * 45.0, 25.0)), (f - 0.5) * h)
+				var particle: Vector2 = at + Vector2(-float(w.dir) * (8.0 + fmod(float(k * 17) + float(w.age) * 45.0, 25.0)), (f - 0.5) * h)
 				draw_rect(Rect2(particle, Vector2(2, 2)), Color(0.94, 0.57, 1.0, 0.8))
 			# Ground-level leading edge also readable against the purple floor.
 			var foot := at + Vector2(0, h * 0.5 - 2.0)
@@ -880,7 +880,7 @@ func _audio_update_loops() -> void:
 	# One nearest projectile voice, avoiding 3–5 simultaneous copies per volley.
 	var listen_pos := target.global_position if is_instance_valid(target) else global_position
 	var nearest := Vector2.INF
-	var nearest_dist := INF
+	var nearest_dist: float = INF
 	for projectile in projectiles:
 		var pos: Vector2 = projectile.pos
 		var dist := pos.distance_squared_to(listen_pos)

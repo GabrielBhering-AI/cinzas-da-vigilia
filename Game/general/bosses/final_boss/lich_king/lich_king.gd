@@ -22,7 +22,7 @@ const V14_SLASH = preload("res://general/bosses/final_boss/lich_king/assets/v14_
 const V14_BLAST = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/blast.png")
 const VIGIL_TENTACLE_SHADER = preload("res://general/bosses/final_boss/lich_king/vigil_blast.gdshader")
 const VIGIL_BLAST_FX = preload("res://general/bosses/final_boss/lich_king/vigil_blast_fx.gd")
-var vigil_blast_fx: Node2D
+var vigil_blast_fx: VIGIL_BLAST_FX
 var vigil_cues: Dictionary = {}
 const LICH_AUDIO = preload("res://general/bosses/final_boss/lich_king/lich_audio.gd")
 @export var combat_audio_gain_db := 0.0
@@ -119,8 +119,8 @@ const SWORD_FX = preload("res://general/bosses/final_boss/lich_king/assets/v9_fx
 const SLASH_FX = preload("res://general/bosses/final_boss/lich_king/assets/v9_fx/slash.png")
 var stage_ticks: Array[ColorRect] = []
 const PHASE_FX = preload("res://general/bosses/final_boss/phase_fx/phase_fx.gd")
-var phase_fx: Node2D
-var soul_fx: Node2D
+var phase_fx: PHASE_FX
+var soul_fx: PHASE_FX
 var phase_visual_time := 0.0
 var phase_visual_from := Vector2.ZERO
 var souls_started_at := 0.0
@@ -583,7 +583,7 @@ func _update_pose(delta: float) -> void:
 	var lift := 0.0
 	if state == "spectral_dash":
 		if not dash_launched:
-			var f := smoothstep(0.0, 1.0, clampf(state_time / dash_wait, 0.0, 1.0))
+			var f: float = smoothstep(0.0, 1.0, clampf(state_time / dash_wait, 0.0, 1.0))
 			lean = -facing * 0.18 * f
 			stretch = Vector2(1.0 + 0.065*f, 1.0 - 0.055*f)
 		else:
@@ -598,7 +598,7 @@ func _update_pose(delta: float) -> void:
 		stretch = Vector2(1.0+0.035*sin(u*PI),1.0-0.025*sin(u*PI))
 	elif state == "exhausted":
 		# A visible, irreversible loss of strength; no collision or combat changes.
-		var fall := smoothstep(0.0, EXHAUSTION_DURATION - 0.4, state_time)
+		var fall: float = smoothstep(0.0, EXHAUSTION_DURATION - 0.4, state_time)
 		var breath := sin(state_time*TAU/0.85) * (1.0-fall)
 		lean = facing * (0.12 + 0.21*fall + 0.018*breath)
 		lift = 9.0 + 12.0*fall + 1.3*breath
@@ -606,7 +606,7 @@ func _update_pose(delta: float) -> void:
 		_update_death_visual(state_time, false)
 	elif state == "false_victory":
 		# False defeat retains its original shorter, restrained posture.
-		var fatigue := smoothstep(0.0,.32,state_time)
+		var fatigue: float = smoothstep(0.0,.32,state_time)
 		var breath := sin(state_time*TAU/1.05)
 		lean = facing * (.12+.018*breath)*fatigue
 		lift = (9.0+1.6*breath)*fatigue
@@ -710,7 +710,7 @@ func _choose_attack() -> String:
 	var dist := absf(target.global_position.x - global_position.x)
 	var edge := minf(target.global_position.x - arena_left, arena_right - target.global_position.x) < 45.0
 	var weights := {"StaffSweep": 1.6 + 4.2 * clampf(1.0 - dist / 150.0, 0.0, 1.0) + aggression, "Cast": 0.9 + 2.5 * clampf(dist / 250.0, 0.0, 1.0) + airborne, "Summon": 1.0 + stationary * 2.0 + (1.0 if edge else 0.0), "TeleportOut": 1.05 + aggression * 1.8 + (1.4 if edge else 0.0)}
-	var patterns := FINAL_PATTERNS if combat_stage == 3 else PATTERNS
+	var patterns: Array[String] = FINAL_PATTERNS if combat_stage == 3 else PATTERNS
 	if combat_stage == 3:
 		weights = {"StaffSweep": 4.0 if dist < 115.0 else 0.35, "SwordRain": 1.4 + stationary, "Eclipse": 1.2 + aggression, "RuinSlash": 1.5 + airborne, "Legion": 1.2 + stationary, "SpectralDash": 2.3 + clampf(dist / 200.0, 0.0, 1.0), "CondemnedHand": 1.5 + stationary}
 	var choices: Array[String] = []
@@ -1010,7 +1010,7 @@ func _draw_extra_fx() -> void:
 
 func _draw_ritual_shield(shield: Node2D) -> void:
 	if state not in ["ritual", "ritual_eclipse"] or is_dead: return
-	var strength := 1.0 if state == "ritual_eclipse" else smoothstep(0.0,0.5,RITUAL_DURATION-state_time)
+	var strength: float = 1.0 if state == "ritual_eclipse" else smoothstep(0.0,0.5,RITUAL_DURATION-state_time)
 	var center := Vector2(0,-61)
 	var radius := 79.0 + 2.0*sin(clock*3.0)
 	shield.draw_set_transform(center,clock*0.07)
@@ -1039,7 +1039,7 @@ func _draw() -> void:
 	if state == "attack" and anim in ["TeleportOut","TeleportIn"]:
 		var progress := clampf(float(frame_index)/8.0,0,1)
 		var index := mini(23,int(progress*24.0))
-		var opacity := 1.0-smoothstep(0.35,0.75,progress) if anim == "TeleportIn" else smoothstep(0.0,0.3,progress)
+		var opacity: float = 1.0-smoothstep(0.35,0.75,progress) if anim == "TeleportIn" else smoothstep(0.0,0.3,progress)
 		_atlas(V14_RIFT,Vector2(64,128),index,Rect2(-34,-126,68,126),Color(1,1,1,opacity))
 	if state == "attack" and anim == "Summon" and current_pattern == "Summon" and frame_index < 6:
 		for x in summon_positions:
@@ -1049,7 +1049,7 @@ func _draw() -> void:
 		var at := to_local(p.pos)
 		if p.age < 0.0:
 			if p.age < -RITUAL_BOLT_WARN: continue
-			var charge := smoothstep(-RITUAL_BOLT_WARN,0.0,float(p.age))
+			var charge: float = smoothstep(-RITUAL_BOLT_WARN,0.0,float(p.age))
 			_glow(at,15.0+charge*12.0,0.55+charge*0.45)
 			var tell_angle: float = p.vel.angle()
 			if p.has("ritual_path"):
@@ -1100,7 +1100,7 @@ func _draw() -> void:
 			var fade := clampf((warning + active_time + 0.20 - p.age) / 0.20, 0.0, 1.0)
 			# Animated pixel-art flame, with an erupting head and a fading wake.
 			var active_age := float(p.age)-warning
-			var rise := smoothstep(0.0,0.09,active_age)
+			var rise: float = smoothstep(0.0,0.09,active_age)
 			# Keep the full collision visibly marked from the first damaging frame.
 			var alpha := fade * (0.75 + 0.25*rise)
 			var frame := int(active_age*25.0)%12
@@ -1182,7 +1182,7 @@ func _finish_death() -> void:
 		var dt := get_process_delta_time()
 		death_clock += dt
 		if not finished: _advance_animation(dt * 0.52)
-		var settle := smoothstep(0.0, 1.4, death_clock)
+		var settle: float = smoothstep(0.0, 1.4, death_clock)
 		sprite.rotation = lerpf(exhausted_rotation, 0.0, settle)
 		sprite.position.y = lerpf(exhausted_lift, 0.0, settle)
 		sprite.scale = exhausted_scale.lerp(Vector2.ONE * visual_scale, settle)
@@ -1362,7 +1362,7 @@ func _dash_tick(delta: float) -> void:
 		if state_time < dash_wait:
 			# Preserve the visible recoil. Near a wall, make room behind the boss
 			# rather than launching in the wrong direction or into a zero-length dash.
-			var recoil := smoothstep(0.0, 0.55, clampf(state_time/dash_wait,0,1))
+			var recoil: float = smoothstep(0.0, 0.55, clampf(state_time/dash_wait,0,1))
 			var recoil_x := clampf(dash_origin - facing * 13.0 * recoil, _dash_left(), _dash_right())
 			if (dash_goal - recoil_x) * facing < 64.0 * recoil:
 				recoil_x = clampf(dash_goal - facing * 64.0 * recoil, _dash_left(), _dash_right())
@@ -1447,7 +1447,7 @@ func _update_vigil_tentacles() -> void:
 		vigil_blast_fx.hide()
 		return
 	var bounds := _final_blast_rect(1.0)
-	var spread := smoothstep(0.0, BLAST_EXPAND, age)
+	var spread: float = smoothstep(0.0, BLAST_EXPAND, age)
 	for item in phase_fx.items:
 		if String(item.spec.n) != "vigil_blast": continue
 		var node: Sprite2D = item.sprite
@@ -1591,7 +1591,7 @@ func _ritual_bolt_position(p: Dictionary, age: float) -> Vector2:
 	distance += maxf(t-float(p.ramp),0.0)*float(p.speed_end)
 	var u := clampf(distance/float(p.travel),0.0,1.0)
 	# Smooth the curve near its end; the final height remains stable at the wall.
-	var f := smoothstep(0.0,1.0,u)
+	var f: float = smoothstep(0.0,1.0,u)
 	var height := lerpf(float(p.height_start),float(p.height_end),f)+float(p.arc)*sin(PI*u)
 	return Vector2(float(p.origin_x)+float(p.side)*distance,ground_y-height)
 
@@ -1679,7 +1679,7 @@ func _spawn_ritual_sword_group(group: int) -> void:
 
 func _ritual_tick() -> void:
 	var t := state_time
-	var climax := smoothstep(0.0,1.0,t/RITUAL_BLAST_START)
+	var climax: float = smoothstep(0.0,1.0,t/RITUAL_BLAST_START)
 	ritual_overlay.color.a = (0.16+climax*0.13)*smoothstep(0.0,1.0,t/0.8)*smoothstep(0.0,1.0,(RITUAL_DURATION-t)/0.6)
 	if ritual_event < RITUAL_EVENTS.size() and t >= float(RITUAL_EVENTS[ritual_event][0]):
 		var action: String = RITUAL_EVENTS[ritual_event][1]
@@ -1762,7 +1762,7 @@ func _final_blast_rect(progress: float) -> Rect2:
 
 func _update_special(delta: float) -> void:
 	for i in range(special.size()-1, -1, -1):
-		var h := special[i]
+		var h: Dictionary = special[i]
 		h.age += delta
 		var a: float = h.age
 		var pos: Vector2 = h.pos
@@ -1867,7 +1867,7 @@ func _draw_special() -> void:
 		var t := state_time
 		var at := to_local(ritual_entry_from+Vector2(0,-54))
 		if t < ENTRY_CHARGE:
-			var f := smoothstep(0.0,ENTRY_CHARGE,t)
+			var f: float = smoothstep(0.0,ENTRY_CHARGE,t)
 			_glow(at,18.0+45.0*f,f)
 			_rune(Vector2.ZERO,28+30*f,clock,0.8*f)
 			_embers(Vector2.ZERO,clock*1.7,110,45,f,32)
@@ -1886,7 +1886,7 @@ func _draw_special() -> void:
 			_glow(Vector2(0,-72),39,0.7)
 	if state == "ritual":
 		var c := Vector2(0,-115)
-		var r := 68.0 + smoothstep(0.0,1.0,state_time/10.0)*46.0 + sin(clock * 2.0) * 3.0
+		var r: float = 68.0 + smoothstep(0.0,1.0,state_time/10.0)*46.0 + sin(clock * 2.0) * 3.0
 		for k in range(3):
 			draw_arc(c,r - k*10,clock*0.3,clock*0.3+TAU,80,Color(1,0.15,0.28,0.55),2.0,true)
 		for k in range(12):
@@ -1941,7 +1941,7 @@ func _draw_special() -> void:
 		match h.kind:
 			"sword":
 				var fall: bool = a >= h.delay
-				var opacity := smoothstep(0.0,0.30,a)
+				var opacity: float = smoothstep(0.0,0.30,a)
 				var frame := int(a*18.0)%8
 				if fall:
 					var speed := minf(565.0,125.0+(a-float(h.delay))*1150.0)
@@ -1953,7 +1953,7 @@ func _draw_special() -> void:
 						draw_line(q,q-Vector2(0,8.0+speed*0.02),Color(1,0.30,0.35,0.6),2,false)
 				else:
 					_embers(at+Vector2(0,20),a,50,11,0.8*opacity,12)
-					var charge := smoothstep(0.0,0.28,a)
+					var charge: float = smoothstep(0.0,0.28,a)
 					draw_arc(at-Vector2(0,23),12.0*charge,clock*2.0,clock*2.0+TAU,24,Color(0.95,0.15,0.32,0.42*opacity),1.0,true)
 				_glow(at,18,0.65*opacity)
 				_atlas(SWORD_ATLAS,Vector2(36,72),frame,Rect2(at-Vector2(14,28),Vector2(28,56)),Color(1,0.36,0.44,opacity))
@@ -1966,7 +1966,7 @@ func _draw_special() -> void:
 				if not is_instance_valid(vigil_blast_fx) and (not is_instance_valid(phase_fx) or phase_fx.items.is_empty()): _draw_final_blast(at,a)
 			"hand":
 				var f := clampf(a/0.85,0,1)
-				var fade := 1.0-smoothstep(1.18,1.65,a)
+				var fade: float = 1.0-smoothstep(1.18,1.65,a)
 				draw_set_transform(at,0,Vector2(h.dir,1))
 				_atlas(V14_RIFT,Vector2(64,128),int(a*18)%24,Rect2(-23,-54,46,108),Color(1,1,1,fade))
 				_atlas(V14_HAND,Vector2(128,128),mini(9,int(f*10)),Rect2(0,-36,138,72),Color(1,1,1,fade))
@@ -1980,7 +1980,7 @@ func _draw_special() -> void:
 			"ruin":
 				if a < h.delay:
 					if h.has("ritual_path") and h.delay-a <= RITUAL_BOLT_WARN:
-						var charge := smoothstep(0.0,RITUAL_BOLT_WARN,RITUAL_BOLT_WARN-(h.delay-a))
+						var charge: float = smoothstep(0.0,RITUAL_BOLT_WARN,RITUAL_BOLT_WARN-(h.delay-a))
 						_glow(at,15.0+charge*12.0,0.55+charge*0.45)
 						draw_set_transform(at,0,Vector2(h.dir,1))
 						_atlas(RUIN_ATLAS,Vector2(96,64),int(clock*24.0)%10,Rect2(-52,-25,76,50),Color(1,1,1,0.55+0.35*charge))
@@ -1988,7 +1988,7 @@ func _draw_special() -> void:
 					continue
 				var travel := a-float(h.delay)
 				var frame := int(travel*24.0)%10
-				var opacity := smoothstep(0.0,0.08,travel+0.01)
+				var opacity: float = smoothstep(0.0,0.08,travel+0.01)
 				for j in range(3,0,-1):
 					var tail := at-Vector2(float(j)*10.0*h.dir,0)
 					draw_set_transform(tail,0,Vector2(h.dir,1))
@@ -2013,7 +2013,7 @@ func _draw_special() -> void:
 				_glow(at-Vector2(0,31),30,0.7)
 				var phase := int(a*10.0)%6
 				var region := Rect2(phase*192.0,0,192,168)
-				var fade := smoothstep(0.0,0.25,a-h.delay) * smoothstep(0.0,35.0,minf(h.pos.x-arena_left+35,arena_right-h.pos.x+35))
+				var fade: float = smoothstep(0.0,0.25,a-h.delay) * smoothstep(0.0,35.0,minf(h.pos.x-arena_left+35,arena_right-h.pos.x+35))
 				for j in range(3,0,-1):
 					var offset := Vector2(-h.dir*j*7,-65)
 					draw_set_transform(at+offset,0.0,Vector2(h.dir,1))
@@ -2031,7 +2031,7 @@ func _atlas(tex: Texture2D, cell: Vector2, frame: int, dest: Rect2, tint: Color 
 func _draw_final_blast(at: Vector2, a: float) -> void:
 	if a < BLAST_CHARGE:
 		var f := clampf(a/BLAST_CHARGE,0.0,1.0)
-		var r := lerpf(24.0,94.0,smoothstep(0.0,1.0,f))
+		var r: float = lerpf(24.0,94.0,smoothstep(0.0,1.0,f))
 		_glow(at,r*1.2,1.0)
 		for j in range(36):
 			var angle := j*TAU/36.0+clock*0.5
@@ -2045,10 +2045,10 @@ func _draw_final_blast(at: Vector2, a: float) -> void:
 		draw_circle(at,4.0+f*11.0,Color(1,0.77,0.55,0.9))
 		return
 	var elapsed_blast := a-BLAST_CHARGE
-	var f := smoothstep(0.0,1.0,elapsed_blast/BLAST_EXPAND)
+	var f: float = smoothstep(0.0,1.0,elapsed_blast/BLAST_EXPAND)
 	var world := _final_blast_rect(f)
 	var rect := Rect2(to_local(world.position),world.size)
-	var fade := 1.0-smoothstep(0.70,1.50,elapsed_blast)
+	var fade: float = 1.0-smoothstep(0.70,1.50,elapsed_blast)
 	if rect.size.x < 1.0: return
 	# Turbulent streams travel outward from the source; no flat rectangular overlay.
 	var crown_frame := mini(23,int(elapsed_blast*18.0))
@@ -2086,9 +2086,9 @@ func _draw_final_blast(at: Vector2, a: float) -> void:
 func _draw_eclipse(at: Vector2, a: float) -> void:
 	# A rotating, textured accretion disk rather than flat circles and straight spokes.
 	if a < 3.0:
-		var born := smoothstep(0.0,0.5,a)
-		var collapse := smoothstep(2.66,3.0,a)
-		var size_fx := lerpf(64.0,168.0,smoothstep(0.0,2.5,a))*(1.0-0.54*collapse)
+		var born: float = smoothstep(0.0,0.5,a)
+		var collapse: float = smoothstep(2.66,3.0,a)
+		var size_fx: float = lerpf(64.0,168.0,smoothstep(0.0,2.5,a))*(1.0-0.54*collapse)
 		var frame := int(a*21.0)%24
 		_atlas(V14_GRAVITY,Vector2(128,128),frame,Rect2(at-Vector2.ONE*size_fx*0.63,Vector2.ONE*size_fx*1.26),Color(1,1,1,born*0.85))
 		_atlas(ECLIPSE_ATLAS,Vector2(192,192),frame,Rect2(at-Vector2.ONE*size_fx*0.5,Vector2.ONE*size_fx),Color(1,1,1,born))
@@ -2103,8 +2103,8 @@ func _draw_eclipse(at: Vector2, a: float) -> void:
 			_glow(at,12.0+18.0*collapse,collapse)
 	else:
 		var t := a-3.0
-		var u := smoothstep(0.0,0.22,t)
-		var fade := 1.0-smoothstep(0.12,0.60,t)
+		var u: float = smoothstep(0.0,0.22,t)
+		var fade: float = 1.0-smoothstep(0.12,0.60,t)
 		var size_fx := lerpf(25.0,176.0,u)
 		_atlas(V14_IMPLOSION,Vector2(128,128),mini(20,int(t/0.6*21)),Rect2(at-Vector2.ONE*size_fx*0.5,Vector2.ONE*size_fx),Color(1,1,1,fade))
 		for j in range(36):

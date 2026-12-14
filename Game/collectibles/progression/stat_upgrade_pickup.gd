@@ -6,6 +6,8 @@ extends Area2D
 		stat_kind = value
 		queue_redraw()
 @export var pickup_id: String = ""
+## 0 = infer from campaign folder 01_, 02_, 03_; test rooms stay unrestricted.
+@export_range(0, 3, 1) var campaign_region: int = 0
 @export var acquire_sound: AudioStream
 const NAMES := {"health": "Vitalidade", "damage": "Afiação", "speed": "Agilidade", "healing": "Essência", "flasks": "Frasco"}
 const COLORS := {"health": Color("d56369"), "damage": Color("d8ae72"), "speed": Color("a9c9e0"), "healing": Color("8fbda0"), "flasks": Color("e5aa58")}
@@ -28,8 +30,40 @@ func _storage_key() -> String:
 		return "upgrade:" + scene.scene_file_path + ":" + str(scene.get_path_to(self))
 	return "upgrade:" + str(get_path())
 
+func _region_number() -> int:
+	if campaign_region > 0:
+		return campaign_region
+	var ancestor: Node = self
+	while ancestor != null:
+		var path := ancestor.scene_file_path
+		if path.begins_with("res://levels/"):
+			var folder := path.trim_prefix("res://levels/").get_slice("/", 0)
+			for number in range(1, 4):
+				if folder.begins_with("%02d_" % number):
+					return number
+		ancestor = ancestor.get_parent()
+	return 0
+
+func _region_key() -> String:
+	return "upgrade:region_%d:%s" % [_region_number(), stat_kind]
+
 func _already_collected() -> bool:
-	return bool(SaveManager.persistent_data.get(_storage_key(), false))
+	if bool(SaveManager.persistent_data.get(_storage_key(), false)):
+		return true
+	var region := _region_number()
+	if region == 0:
+		return false
+	if stat_kind == "flasks" and region == 2:
+		return true
+	if bool(SaveManager.persistent_data.get(_region_key(), false)):
+		return true
+	# Legacy saves: don't grant a second upgrade in region 1 for removed pickups.
+	if region == 1:
+		var old_ids := {"health": ["v62_health_01", "r1_santuario_vitalidade"], "damage": ["v62_damage_01", "v62_damage_02", "r1_cripta_afiacao"], "speed": ["v62_speed_01", "r1_ponte_agilidade"], "healing": ["v62_healing_01", "r1_torre_essencia"], "flasks": ["v62_flasks_01", "r1_torre_frasco"]}
+		for old_id in old_ids.get(stat_kind, []):
+			if bool(SaveManager.persistent_data.get("upgrade:" + str(old_id), false)):
+				return true
+	return false
 
 func _process(delta: float) -> void:
 	clock += delta
@@ -59,6 +93,8 @@ func _on_body_entered(body: Node2D) -> void:
 	collected = true
 	if not p.progression_test_mode:
 		SaveManager.persistent_data[_storage_key()] = true
+		if _region_number() > 0:
+			SaveManager.persistent_data[_region_key()] = true
 	set_deferred("monitoring", false)
 	if acquire_sound != null:
 		AudioManager.play_world(acquire_sound, global_position)

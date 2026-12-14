@@ -136,6 +136,16 @@ func process(delta: float) -> PlayerState:
 #What happens each physics_process tick in this state?
 func physics_process( _delta : float) -> PlayerState:
 	player.velocity.x = player.direction.x * speed
+	# Sample the training-dummy collision throughout the visible slash frames.
+	# Enemy hit timing, damage and reach remain unchanged.
+	if not combo_waiting and player.animation_player.is_playing():
+		var animation_name := player.animation_player.current_animation
+		if animation_name == &"attack" or animation_name == &"attack_2":
+			var animation_time := player.animation_player.current_animation_position
+			var sword_frame := mini(int(animation_time / 0.05), 3)
+			if animation_name == &"attack_2":
+				sword_frame += 4
+			player.attack_area.check_training_swing(attack_sprite_2d, sword_frame)
 	return null
 
 
@@ -168,6 +178,7 @@ func do_attack() -> void:
 	var base_duration := player.animation_player.get_animation(anim_name).length
 	var playback_speed := base_duration / player.attack_duration
 	player.animation_player.play(anim_name, -1.0, playback_speed)
+	player.attack_area.begin_training_swing()
 	player.attack_area.activate(0.1 / playback_speed)
 
 
