@@ -1,0 +1,268 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://environment/salao_trono_carmesim/scripts/arena.gd" id="arena"]
+[ext_resource type="Script" path="res://environment/salao_trono_carmesim/scripts/particles.gd" id="particles"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/nevoa.png" id="fog"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/brilho.png" id="glow"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/arte/arquitetura_violeta.png" id="arquitetura_violeta"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/arte/piso_violeta.png" id="piso_violeta"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/chama_violeta.png" id="chama_violeta"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/runa_violeta.png" id="runa_violeta"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/vortice_violeta.png" id="vortice_violeta"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/arte/arquitetura_blood.png" id="arquitetura_blood"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/arte/piso_blood.png" id="piso_blood"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/chama_blood.png" id="chama_blood"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/runa_blood.png" id="runa_blood"]
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/efeitos/vortice_blood.png" id="vortice_blood"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(640, 56)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(24, 360)
+
+[sub_resource type="RectangleShape2D" id="CeilingShape"]
+size = Vector2(640, 24)
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+
+[node name="FinalBossArena" type="Node2D"]
+texture_filter = 1
+script = ExtResource("arena")
+
+[node name="Architecture" type="Node2D" parent="."]
+z_index = -20
+
+[node name="Violet" type="Node2D" parent="Architecture"]
+
+[node name="Backdrop" type="Sprite2D" parent="Architecture/Violet"]
+texture = ExtResource("arquitetura_violeta")
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+centered = false
+
+[node name="FloorArt" type="Sprite2D" parent="Architecture/Violet"]
+texture = ExtResource("piso_violeta")
+position = Vector2(0, 304)
+scale = Vector2(0.5, 0.5)
+centered = false
+
+[node name="Blood" type="Node2D" parent="Architecture"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Backdrop" type="Sprite2D" parent="Architecture/Blood"]
+texture = ExtResource("arquitetura_blood")
+position = Vector2(0, 0)
+scale = Vector2(0.5, 0.5)
+centered = false
+
+[node name="FloorArt" type="Sprite2D" parent="Architecture/Blood"]
+texture = ExtResource("piso_blood")
+position = Vector2(0, 304)
+scale = Vector2(0.5, 0.5)
+centered = false
+
+[node name="Collision" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Collision"]
+position = Vector2(320, 332)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Floor"]
+shape = SubResource("FloorShape")
+
+[node name="LeftWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(-12, 180)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/LeftWall"]
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody2D" parent="Collision"]
+position = Vector2(652, 180)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/RightWall"]
+shape = SubResource("WallShape")
+
+[node name="Ceiling" type="StaticBody2D" parent="Collision"]
+position = Vector2(320, -12)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision/Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(96, 304)
+
+[node name="DragonSpawn" type="Marker2D" parent="."]
+position = Vector2(435, 304)
+
+[node name="LichSpawn" type="Marker2D" parent="."]
+position = Vector2(320, 304)
+
+[node name="ArenaCenter" type="Marker2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Magic" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Violet" type="Node2D" parent="Magic"]
+
+[node name="Glow0" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("glow")
+position = Vector2(50, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(0.62, 0.21, 1, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame0" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("chama_violeta")
+position = Vector2(50, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 0
+
+[node name="Glow1" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("glow")
+position = Vector2(174, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(0.62, 0.21, 1, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame1" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("chama_violeta")
+position = Vector2(174, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 3
+
+[node name="Glow2" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("glow")
+position = Vector2(466, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(0.62, 0.21, 1, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame2" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("chama_violeta")
+position = Vector2(466, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 6
+
+[node name="Glow3" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("glow")
+position = Vector2(588, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(0.62, 0.21, 1, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame3" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("chama_violeta")
+position = Vector2(588, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 9
+
+[node name="Fog" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("fog")
+position = Vector2(320, 288)
+scale = Vector2(1.1, 1)
+modulate = Color(0.62, 0.21, 1, 0.5)
+
+[node name="Rune" type="Sprite2D" parent="Magic/Violet"]
+texture = ExtResource("runa_violeta")
+position = Vector2(435, 295)
+scale = Vector2(1, 1)
+hframes = 16
+
+[node name="Blood" type="Node2D" parent="Magic"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+
+[node name="Glow0" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("glow")
+position = Vector2(50, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(1, 0.08, 0.16, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame0" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("chama_blood")
+position = Vector2(50, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 0
+
+[node name="Glow1" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("glow")
+position = Vector2(174, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(1, 0.08, 0.16, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame1" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("chama_blood")
+position = Vector2(174, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 3
+
+[node name="Glow2" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("glow")
+position = Vector2(466, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(1, 0.08, 0.16, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame2" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("chama_blood")
+position = Vector2(466, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 6
+
+[node name="Glow3" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("glow")
+position = Vector2(588, 212)
+scale = Vector2(1.05, 1.05)
+modulate = Color(1, 0.08, 0.16, 0.55)
+material = SubResource("Additive")
+
+[node name="Flame3" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("chama_blood")
+position = Vector2(588, 208)
+scale = Vector2(0.667, 0.667)
+hframes = 12
+frame = 9
+
+[node name="Fog" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("fog")
+position = Vector2(320, 288)
+scale = Vector2(1.1, 1)
+modulate = Color(1, 0.08, 0.16, 0.5)
+
+[node name="Rune" type="Sprite2D" parent="Magic/Blood"]
+texture = ExtResource("runa_blood")
+position = Vector2(435, 295)
+scale = Vector2(1, 1)
+hframes = 16
+
+[node name="Particles" type="Node2D" parent="Magic"]
+script = ExtResource("particles")
+
+[node name="TransitionPortal" type="Sprite2D" parent="Magic"]
+texture = ExtResource("vortice_violeta")
+position = Vector2(435, 244)
+scale = Vector2(1, 1)
+visible = false
+z_index = 15
+hframes = 24
+material = SubResource("Additive")

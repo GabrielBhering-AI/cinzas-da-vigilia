@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://d1x6wi3881cq7"]
+
+[ext_resource type="Script" uid="uid://7sskrlv61oa0" path="res://general/pause_menu.gd" id="1_ofkd7"]
+[ext_resource type="FontFile" uid="uid://8t2iq4bi2iko" path="res://general/fonts/alagard.ttf" id="2_f50ud"]
+[ext_resource type="Shader" uid="uid://lfqildckjmig" path="res://general/pause_menu.gdshader" id="2_g5enx"]
+[ext_resource type="Script" uid="uid://cgu6n15tbmm4i" path="res://general/overlay.gd" id="2_y16we"]
+
+[sub_resource type="Theme" id="Theme_y16we"]
+default_font = ExtResource("2_f50ud")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dnf12"]
+shader = ExtResource("2_g5enx")
+shader_parameter/blur_strength = 1.5
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1897310656]
+process_mode = 3
+layer = 10
+script = ExtResource("1_ofkd7")
+title_scene = "uid://cs38omed071b"
+
+[node name="Overlay" type="Control" parent="." unique_id=1584383156]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_y16we")
+script = ExtResource("2_y16we")
+
+[node name="BlurRect" type="ColorRect" parent="Overlay" unique_id=1333310279]
+material = SubResource("ShaderMaterial_dnf12")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Darken" type="ColorRect" parent="Overlay" unique_id=1313602061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.65882355)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1103394936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=2125131458]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MenuTitle" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=712679965]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "CINZAS DA VIGÍLIA"
+horizontal_alignment = 1
+
+[node name="TopDivider" type="HSeparator" parent="Overlay/CenterContainer/VBoxContainer" unique_id=677636497]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=254797121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "	CONTINUAR"
+
+[node name="OptionsButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1407854002]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "OPÇÕES"
+
+[node name="QuitButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1261380646]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "SAIR PARA O MENU"
+
+[node name="BottomDivider" type="HSeparator" parent="Overlay/CenterContainer/VBoxContainer" unique_id=619578858]
+layout_mode = 2
+
+[node name="OptionsPanel" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=652531105]
+visible = false
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OptionsTitle" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=621949256]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "CONFIGURAÇÕES DE ÁUDIO"
+
+[node name="MasterLabel" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=10715945]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "	VOLUME GERAL"
+
+[node name="MasterSlider" type="HSlider" parent="Overlay/CenterContainer/OptionsPanel" unique_id=2078002947]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="MusicLabel" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=853805886]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "	MÚSICA"
+
+[node name="MusicSlider" type="HSlider" parent="Overlay/CenterContainer/OptionsPanel" unique_id=1551152422]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="SFXLabel" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=851422127]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "	EFEITOS SONOROS"
+
+[node name="SFXSlider" type="HSlider" parent="Overlay/CenterContainer/OptionsPanel" unique_id=258737000]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="UILabel" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=509633132]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "	INTERFACE"
+
+[node name="UISlider" type="HSlider" parent="Overlay/CenterContainer/OptionsPanel" unique_id=1349059487]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="AmbienceLabel" type="Label" parent="Overlay/CenterContainer/OptionsPanel" unique_id=609598894]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "	AMBIENTE"
+
+[node name="AmbienceSlider" type="HSlider" parent="Overlay/CenterContainer/OptionsPanel" unique_id=1258730300]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="BackButton" type="Button" parent="Overlay/CenterContainer/OptionsPanel" unique_id=250463936]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "VOLTAR
+"
+
+[node name="SelectorBar" type="ColorRect" parent="Overlay" unique_id=724166643]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 135.0
+offset_right = 245.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.8392157, 0.6431373, 0.3647059, 1)

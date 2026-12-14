@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://general/bosses/final_boss/lich_king/lich_king.gd" id="1"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(48, 92)
+
+[node name="LichKing" type="CharacterBody2D"]
+z_index = 2
+texture_filter = 1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+boss_name = "Rei Nethram, Aquele que Desafiou a Morte"
+presentation_kind = 3
+max_hp = 80.0
+activation_distance = 640.0
+reward_ability = ""
+ui_font = ExtResource("2")
+body_width = 48.0
+body_height = 92.0
+hud_width = 260.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.48)
+region_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+region_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -46)
+shape = SubResource("Body")
+
+[node name="RewardPoint" type="Marker2D" parent="."]

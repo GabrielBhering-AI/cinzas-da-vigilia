@@ -1,0 +1,377 @@
+[
+  {
+    "name": "06 - Bosque carmesim",
+    "layers": [
+      {
+        "file": "06_0.png",
+        "speed": [
+          0,
+          0
+        ],
+        "y": -100,
+        "scale": 1,
+        "repeat": false
+      },
+      {
+        "file": "06_mountains.png",
+        "speed": [
+          0.08,
+          0.025
+        ],
+        "y": 32,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "06_1.png",
+        "speed": [
+          0.15,
+          0.055
+        ],
+        "y": -70,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "06_2.png",
+        "speed": [
+          0.3,
+          0.09
+        ],
+        "y": -235,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "06_3.png",
+        "speed": [
+          0.44999999999999996,
+          0.125
+        ],
+        "y": -345,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "06_4.png",
+        "speed": [
+          0.6,
+          0.16
+        ],
+        "y": -460,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "06_mist.png",
+        "speed": [
+          0.55,
+          0.075
+        ],
+        "y": -38,
+        "scale": 1,
+        "repeat": true
+      }
+    ]
+  },
+  {
+    "name": "07 - Floresta de vinho",
+    "layers": [
+      {
+        "file": "07_0.png",
+        "speed": [
+          0,
+          0
+        ],
+        "y": -100,
+        "scale": 1,
+        "repeat": false
+      },
+      {
+        "file": "07_mountains.png",
+        "speed": [
+          0.08,
+          0.025
+        ],
+        "y": 32,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "07_1.png",
+        "speed": [
+          0.15,
+          0.055
+        ],
+        "y": -70,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "07_2.png",
+        "speed": [
+          0.3,
+          0.09
+        ],
+        "y": -235,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "07_3.png",
+        "speed": [
+          0.44999999999999996,
+          0.125
+        ],
+        "y": -345,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "07_4.png",
+        "speed": [
+          0.6,
+          0.16
+        ],
+        "y": -460,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "07_mist.png",
+        "speed": [
+          0.55,
+          0.075
+        ],
+        "y": -38,
+        "scale": 1,
+        "repeat": true
+      }
+    ]
+  },
+  {
+    "name": "08 - Jardim escarlate",
+    "layers": [
+      {
+        "file": "08_0.png",
+        "speed": [
+          0,
+          0
+        ],
+        "y": -100,
+        "scale": 1,
+        "repeat": false
+      },
+      {
+        "file": "08_mountains.png",
+        "speed": [
+          0.08,
+          0.025
+        ],
+        "y": 32,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "08_1.png",
+        "speed": [
+          0.15,
+          0.055
+        ],
+        "y": -70,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "08_2.png",
+        "speed": [
+          0.3,
+          0.09
+        ],
+        "y": -235,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "08_3.png",
+        "speed": [
+          0.44999999999999996,
+          0.125
+        ],
+        "y": -345,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "08_4.png",
+        "speed": [
+          0.6,
+          0.16
+        ],
+        "y": -460,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "08_mist.png",
+        "speed": [
+          0.55,
+          0.075
+        ],
+        "y": -38,
+        "scale": 1,
+        "repeat": true
+      }
+    ]
+  },
+  {
+    "name": "09 - Raízes do eclipse",
+    "layers": [
+      {
+        "file": "09_0.png",
+        "speed": [
+          0,
+          0
+        ],
+        "y": -100,
+        "scale": 1,
+        "repeat": false
+      },
+      {
+        "file": "09_mountains.png",
+        "speed": [
+          0.08,
+          0.025
+        ],
+        "y": 32,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "09_1.png",
+        "speed": [
+          0.15,
+          0.055
+        ],
+        "y": -70,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "09_2.png",
+        "speed": [
+          0.3,
+          0.09
+        ],
+        "y": -235,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "09_3.png",
+        "speed": [
+          0.44999999999999996,
+          0.125
+        ],
+        "y": -345,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "09_4.png",
+        "speed": [
+          0.6,
+          0.16
+        ],
+        "y": -460,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "09_mist.png",
+        "speed": [
+          0.55,
+          0.075
+        ],
+        "y": -38,
+        "scale": 1,
+        "repeat": true
+      }
+    ]
+  },
+  {
+    "name": "10 - Floresta do ocaso",
+    "layers": [
+      {
+        "file": "10_0.png",
+        "speed": [
+          0,
+          0
+        ],
+        "y": -100,
+        "scale": 1,
+        "repeat": false
+      },
+      {
+        "file": "10_mountains.png",
+        "speed": [
+          0.08,
+          0.025
+        ],
+        "y": 32,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "10_1.png",
+        "speed": [
+          0.15,
+          0.055
+        ],
+        "y": -70,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "10_2.png",
+        "speed": [
+          0.3,
+          0.09
+        ],
+        "y": -235,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "10_3.png",
+        "speed": [
+          0.44999999999999996,
+          0.125
+        ],
+        "y": -345,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "10_4.png",
+        "speed": [
+          0.6,
+          0.16
+        ],
+        "y": -460,
+        "scale": 1,
+        "repeat": true
+      },
+      {
+        "file": "10_mist.png",
+        "speed": [
+          0.55,
+          0.075
+        ],
+        "y": -38,
+        "scale": 1,
+        "repeat": true
+      }
+    ]
+  }
+]

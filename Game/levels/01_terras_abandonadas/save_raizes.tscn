@@ -1,0 +1,151 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://levels/tilesets/forgotten_forest_editavel.tres" id="tile"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_room.gd" id="room"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://levels/props/plant.tscn" id="plant"]
+[ext_resource type="PackedScene" path="res://levels/props/torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://general/save_point/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/slime_carmesim.tscn" id="slime"]
+[ext_resource type="PackedScene" path="res://tests/enemy_lab/animated_enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://collectibles/abilities/ability_pickup.tscn" id="ability"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_lever.tscn" id="lever"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/guardian_seal.gd" id="seal"]
+[ext_resource type="Script" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="AudioStream" path="res://audio/music/forest_01.ogg" id="forest"]
+[ext_resource type="AudioStream" path="res://audio/music/dungeon_01.ogg" id="dungeon"]
+[ext_resource type="PackedScene" path="res://levels/props/breakable.tscn" id="breakable"]
+[ext_resource type="PackedScene" path="res://levels/props/hazard_area.tscn" id="hazard"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://levels/tilesets/sprites/light_stream.jpg" id="light"]
+
+[ext_resource type="Texture2D" path="res://levels/01_terras_abandonadas/art/v72/stone_door.png" id="v74door"]
+
+[node name="ForestRoom" type="Node2D"]
+script = ExtResource("room")
+room_title = "Refúgio das Raízes"
+room_subtitle = "Terras Abandonadas"
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 512
+height = 320
+
+[node name="LevelTileMaps" type="Node2D" parent="."]
+
+[node name="TileMapLayer_ParedeFundo" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = -15
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAAAAAAJAA0AAAABAAAAAAAJAA0AAAACAAAAAAAJAA0AAAADAAAAAAAJAA0AAAAEAAAAAAAJAA0AAAAFAAAAAAAJAA0AAAAGAAAAAAAJAA0AAAAHAAAAAAAJAA0AAAAIAAAAAAAJAA0AAAAJAAAAAAAJAA0AAAAKAAAAAAAJAA0AAAALAAAAAAAJAA0AAAAMAAAAAAAJAA0AAAANAAAAAAAJAA0AAAAOAAAAAAAJAA0AAAAPAAAAAAAJAA0AAAAAAAEAAAAJAA0AAAABAAEAAAAJAA0AAAACAAEAAAAJAA0AAAADAAEAAAAJAA0AAAAEAAEAAAAJAA0AAAAFAAEAAAAJAA0AAAAGAAEAAAAJAA0AAAAHAAEAAAAJAA0AAAAIAAEAAAAJAA0AAAAJAAEAAAAJAA0AAAAKAAEAAAAJAA0AAAALAAEAAAAJAA0AAAAMAAEAAAAJAA0AAAANAAEAAAAJAA0AAAAOAAEAAAAJAA0AAAAPAAEAAAAJAA0AAAAAAAIAAAAJAA0AAAABAAIAAAAJAA0AAAACAAIAAAAJAA0AAAADAAIAAAAJAA0AAAAEAAIAAAAJAA0AAAAFAAIAAAAJAA0AAAAGAAIAAAAJAA0AAAAHAAIAAAAJAA0AAAAIAAIAAAAJAA0AAAAJAAIAAAAJAA0AAAAKAAIAAAAJAA0AAAALAAIAAAAJAA0AAAAMAAIAAAAJAA0AAAANAAIAAAAJAA0AAAAOAAIAAAAJAA0AAAAPAAIAAAAJAA0AAAAAAAMAAAAJAA0AAAABAAMAAAAJAA0AAAACAAMAAAAJAA0AAAADAAMAAAAJAA0AAAAEAAMAAAAJAA0AAAAFAAMAAAAJAA0AAAAGAAMAAAAJAA0AAAAHAAMAAAAJAA0AAAAIAAMAAAAJAA0AAAAJAAMAAAAJAA0AAAAKAAMAAAAJAA0AAAALAAMAAAAJAA0AAAAMAAMAAAAJAA0AAAANAAMAAAAJAA0AAAAOAAMAAAAJAA0AAAAPAAMAAAAJAA0AAAAAAAQAAAAJAA0AAAABAAQAAAAJAA0AAAACAAQAAAAJAA0AAAADAAQAAAAJAA0AAAAEAAQAAAAJAA0AAAAFAAQAAAAJAA0AAAAGAAQAAAAJAA0AAAAHAAQAAAAJAA0AAAAIAAQAAAAJAA0AAAAJAAQAAAAJAA0AAAAKAAQAAAAJAA0AAAALAAQAAAAJAA0AAAAMAAQAAAAJAA0AAAANAAQAAAAJAA0AAAAOAAQAAAAJAA0AAAAPAAQAAAAJAA0AAAAAAAUAAAAJAA0AAAABAAUAAAAJAA0AAAACAAUAAAAJAA0AAAADAAUAAAAJAA0AAAAEAAUAAAAJAA0AAAAFAAUAAAAJAA0AAAAGAAUAAAAJAA0AAAAHAAUAAAAJAA0AAAAIAAUAAAAJAA0AAAAJAAUAAAAJAA0AAAAKAAUAAAAJAA0AAAALAAUAAAAJAA0AAAAMAAUAAAAJAA0AAAANAAUAAAAJAA0AAAAOAAUAAAAJAA0AAAAPAAUAAAAJAA0AAAAAAAYAAAAJAA0AAAABAAYAAAAJAA0AAAACAAYAAAAJAA0AAAADAAYAAAAJAA0AAAAEAAYAAAAJAA0AAAAFAAYAAAAJAA0AAAAGAAYAAAAJAA0AAAAHAAYAAAAJAA0AAAAIAAYAAAAJAA0AAAAJAAYAAAAJAA0AAAAKAAYAAAAJAA0AAAALAAYAAAAJAA0AAAAMAAYAAAAJAA0AAAANAAYAAAAJAA0AAAAOAAYAAAAJAA0AAAAPAAYAAAAJAA0AAAAAAAcAAAAMAAsAAAABAAcAAAANAAsAAAACAAcAAAAMAAsAAAADAAcAAAANAAsAAAAEAAcAAAAMAAsAAAAFAAcAAAANAAsAAAAGAAcAAAAMAAsAAAAHAAcAAAANAAsAAAAIAAcAAAAMAAsAAAAJAAcAAAANAAsAAAAKAAcAAAAMAAsAAAALAAcAAAANAAsAAAAMAAcAAAAMAAsAAAANAAcAAAANAAsAAAAOAAcAAAAMAAsAAAAPAAcAAAANAAsAAAAAAAgAAAAMAAoAAAABAAgAAAANAAoAAAACAAgAAAAMAAoAAAADAAgAAAANAAoAAAAEAAgAAAAMAAoAAAAFAAgAAAANAAoAAAAGAAgAAAAMAAoAAAAHAAgAAAANAAoAAAAIAAgAAAAMAAoAAAAJAAgAAAANAAoAAAAKAAgAAAAMAAoAAAALAAgAAAANAAoAAAAMAAgAAAAMAAoAAAANAAgAAAANAAoAAAAOAAgAAAAMAAoAAAAPAAgAAAANAAoAAAAAAAkAAAAMAAsAAAABAAkAAAANAAsAAAACAAkAAAAMAAsAAAADAAkAAAANAAsAAAAEAAkAAAAMAAsAAAAFAAkAAAANAAsAAAAGAAkAAAAMAAsAAAAHAAkAAAANAAsAAAAIAAkAAAAMAAsAAAAJAAkAAAANAAsAAAAKAAkAAAAMAAsAAAALAAkAAAANAAsAAAAMAAkAAAAMAAsAAAANAAkAAAANAAsAAAAOAAkAAAAMAAsAAAAPAAkAAAANAAsAAAA=")
+collision_enabled = false
+modulate = Color(0.34, 0.37, 0.43, 1)
+
+[node name="TileMapLayer_Reentrancias" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = -12
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAADAAAAAAAHAAwAAAADAAEAAAAHAA0AAAADAAIAAAAHAA0AAAADAAMAAAAHAA0AAAADAAQAAAAHAA0AAAADAAUAAAAHAA0AAAADAAYAAAAHAA4AAAAEAAAAAAAIAAwAAAAEAAEAAAAIAA0AAAAEAAIAAAAIAA0AAAAEAAMAAAAIAA0AAAAEAAQAAAAIAA0AAAAEAAUAAAAIAA0AAAAEAAYAAAAIAA4AAAAFAAAAAAAJAAwAAAAFAAEAAAAJAA0AAAAFAAIAAAAJAA0AAAAFAAMAAAAJAA0AAAAFAAQAAAAJAA0AAAAFAAUAAAAJAA0AAAAFAAYAAAAJAA4AAAALAAAAAAAHAAwAAAALAAEAAAAHAA0AAAALAAIAAAAHAA0AAAALAAMAAAAHAA0AAAALAAQAAAAHAA0AAAALAAUAAAAHAA0AAAALAAYAAAAHAA4AAAAMAAAAAAAIAAwAAAAMAAEAAAAIAA0AAAAMAAIAAAAIAA0AAAAMAAMAAAAIAA0AAAAMAAQAAAAIAA0AAAAMAAUAAAAIAA0AAAAMAAYAAAAIAA4AAAANAAAAAAAJAAwAAAANAAEAAAAJAA0AAAANAAIAAAAJAA0AAAANAAMAAAAJAA0AAAANAAQAAAAJAA0AAAANAAUAAAAJAA0AAAANAAYAAAAJAA4AAAA=")
+collision_enabled = false
+modulate = Color(0.34117648, 0.36862746, 0.43137255, 1)
+
+[node name="TileMapLayer_Preenchimento" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAgAAAACAAkAAAABAAgAAAADAAkAAAACAAgAAAACAAkAAAADAAgAAAADAAkAAAAEAAgAAAACAAkAAAAFAAgAAAADAAkAAAAGAAgAAAACAAkAAAAHAAgAAAADAAkAAAAIAAgAAAACAAkAAAAJAAgAAAADAAkAAAAKAAgAAAACAAkAAAALAAgAAAADAAkAAAAMAAgAAAACAAkAAAANAAgAAAADAAkAAAAOAAgAAAACAAkAAAAPAAgAAAADAAkAAAAAAAkAAAACAAwAAAABAAkAAAADAAwAAAACAAkAAAACAAwAAAADAAkAAAADAAwAAAAEAAkAAAACAAwAAAAFAAkAAAADAAwAAAAGAAkAAAACAAwAAAAHAAkAAAADAAwAAAAIAAkAAAACAAwAAAAJAAkAAAADAAwAAAAKAAkAAAACAAwAAAALAAkAAAADAAwAAAAMAAkAAAACAAwAAAANAAkAAAADAAwAAAAOAAkAAAACAAwAAAAPAAkAAAADAAwAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Piso" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAcAAAAAAAgAAAABAAcAAAABAAgAAAACAAcAAAACAAgAAAADAAcAAAABAAgAAAAEAAcAAAABAAgAAAAFAAcAAAACAAgAAAAGAAcAAAACAAgAAAAHAAcAAAADAAgAAAAIAAcAAAABAAgAAAAJAAcAAAACAAgAAAAKAAcAAAADAAgAAAALAAcAAAACAAgAAAAMAAcAAAABAAgAAAANAAcAAAACAAgAAAAOAAcAAAABAAgAAAAPAAcAAAAEAAgAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Detalhes" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+tile_set = ExtResource("tile")
+collision_enabled = false
+
+[node name="TileMapLayer_LimitesInvisiveis" type="TileMapLayer" parent="LevelTileMaps"]
+visible = false
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAD///3/AAAAAAkAAAD///7/AAAAAAkAAAD/////AAAAAAkAAAD//wAAAAAAAAkAAAD//wEAAAAAAAkAAAD//wIAAAAAAAkAAAD//wMAAAAAAAkAAAD//wQAAAAAAAkAAAD//wUAAAAAAAkAAAD//wYAAAAAAAkAAAD//wcAAAAAAAkAAAD//wgAAAAAAAkAAAD//wkAAAAAAAkAAAD//woAAAAAAAkAAAD//wsAAAAAAAkAAAD//wwAAAAAAAkAAAAAAP//AAACAAkAAAAAAAoAAAAAAAoAAAAAAAsAAAAAAAoAAAAAAAwAAAAAAAoAAAABAP//AAABAAkAAAABAAoAAAADAAoAAAABAAsAAAADAAoAAAABAAwAAAADAAoAAAACAP//AAABAAkAAAACAAoAAAADAAoAAAACAAsAAAADAAoAAAACAAwAAAADAAoAAAADAP//AAACAAkAAAADAAoAAAADAAoAAAADAAsAAAADAAoAAAADAAwAAAADAAoAAAAEAP//AAABAAkAAAAEAAoAAAADAAoAAAAEAAsAAAADAAoAAAAEAAwAAAADAAoAAAAFAP//AAADAAkAAAAFAAoAAAADAAoAAAAFAAsAAAADAAoAAAAFAAwAAAADAAoAAAAGAP//AAABAAkAAAAGAAoAAAADAAoAAAAGAAsAAAADAAoAAAAGAAwAAAADAAoAAAAHAP//AAABAAkAAAAHAAoAAAADAAoAAAAHAAsAAAADAAoAAAAHAAwAAAADAAoAAAAIAP//AAABAAkAAAAIAAoAAAADAAoAAAAIAAsAAAADAAoAAAAIAAwAAAADAAoAAAAJAP//AAABAAkAAAAJAAoAAAADAAoAAAAJAAsAAAADAAoAAAAJAAwAAAADAAoAAAAKAP//AAABAAkAAAAKAAoAAAADAAoAAAAKAAsAAAADAAoAAAAKAAwAAAADAAoAAAALAP//AAABAAkAAAALAAoAAAADAAoAAAALAAsAAAADAAoAAAALAAwAAAADAAoAAAAMAP//AAACAAkAAAAMAAoAAAADAAoAAAAMAAsAAAADAAoAAAAMAAwAAAADAAoAAAANAP//AAACAAkAAAANAAoAAAADAAoAAAANAAsAAAADAAoAAAANAAwAAAADAAoAAAAOAP//AAACAAkAAAAOAAoAAAADAAoAAAAOAAsAAAADAAoAAAAOAAwAAAADAAoAAAAPAP//AAADAAkAAAAPAAoAAAAFAAoAAAAPAAsAAAAFAAoAAAAPAAwAAAAFAAoAAAAQAP3/AAAEAAkAAAAQAP7/AAAEAAkAAAAQAP//AAAEAAkAAAAQAAAAAAAEAAkAAAAQAAEAAAAEAAkAAAAQAAIAAAAEAAkAAAAQAAMAAAAEAAkAAAAQAAQAAAAEAAkAAAAQAAUAAAAEAAkAAAAQAAYAAAAEAAkAAAAQAAcAAAAEAAkAAAAQAAgAAAAEAAkAAAAQAAkAAAAEAAkAAAAQAAoAAAAEAAkAAAAQAAsAAAAEAAkAAAAQAAwAAAAEAAkAAAA=")
+collision_enabled = true
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(48, 230)
+
+[node name="Door0" type="Node2D" parent="."]
+position = Vector2(48, 230)
+script = ExtResource("door")
+destination = "res://levels/01_terras_abandonadas/07_raizes.tscn"
+arrival_marker = "From_save_raizes"
+destination_label = "Raízes do Abismo"
+required_ability = ""
+required_switch = ""
+blocked_label = "Bloqueada."
+boundary = false
+fade_direction = "right"
+z_index = -3
+
+[node name="DoorArt" type="Sprite2D" parent="Door0"]
+texture = ExtResource("v74door")
+centered = false
+position = Vector2(-48, -96)
+show_behind_parent = true
+texture_filter = 1
+
+[node name="Prompt" type="Label" parent="Door0"]
+z_index = 20
+offset_left = -95.0
+offset_top = -94.0
+offset_right = 95.0
+offset_bottom = -46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.70, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.05, 0.05, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="From_07_raizes" type="Marker2D" parent="."]
+position = Vector2(60, 229)
+
+[node name="SavePoint0" parent="." instance=ExtResource("save")]
+position = Vector2(272, 230)
+
+[node name="Prop0" parent="." instance=ExtResource("torch")]
+position = Vector2(432, 230)
+
+[node name="SceneMusic" type="Node" parent="."]
+script = ExtResource("music_script")
+music = ExtResource("dungeon")
+
+[node name="RoomBanner" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Title" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 440.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="RoomBanner"]
+offset_left = 40.0
+offset_top = 65.0
+offset_right = 440.0
+offset_bottom = 87.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+horizontal_alignment = 1
+
+

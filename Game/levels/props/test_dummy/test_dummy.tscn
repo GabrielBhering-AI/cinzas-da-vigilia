@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://8lpef66e6tpr"]
+
+[ext_resource type="Script" uid="uid://bcjv6cgeb7aqd" path="res://levels/props/test_dummy/test_dummy.gd" id="1_vx0d5"]
+[ext_resource type="Script" uid="uid://cimu54o1wyfrh" path="res://general/scripts/damage_area.gd" id="2_jfbdl"]
+[ext_resource type="Texture2D" uid="uid://pnfds1aldphk" path="res://general/sprites/props_destructible.png" id="3_qitiv"]
+[ext_resource type="AudioStream" uid="uid://d00xfo7ljtj8w" path="res://audio/audios/hit.wav" id="4_qitiv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfbdl"]
+atlas = ExtResource("3_qitiv")
+region = Rect2(17, 10, 14, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsvoc"]
+atlas = ExtResource("3_qitiv")
+region = Rect2(16, 51, 16, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsvoc"]
+size = Vector2(16, 38)
+
+[node name="TestDummy" type="Node2D" unique_id=1624676799]
+script = ExtResource("1_vx0d5")
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=1623044672]
+position = Vector2(0, -11)
+texture = SubResource("AtlasTexture_jfbdl")
+offset = Vector2(0, -19)
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=1386144636]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_dsvoc")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1708791482 groups=["TrainingDummyDamage"]]
+position = Vector2(0, -30)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("2_jfbdl")
+audio = ExtResource("4_qitiv")
+metadata/_custom_type_script = "uid://cimu54o1wyfrh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=2002015054]
+shape = SubResource("RectangleShape2D_dsvoc")
+debug_color = Color(0, 0.6, 0.69803923, 0)

@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/crawller/crawller_integration_test.gd" id="1"]
+[node name="CrawllerIntegrationTest" type="Node"]
+script = ExtResource("1")

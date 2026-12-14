@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://lich_king_test.tscn" id="1"]
+[ext_resource type="Script" path="res://tests/lich/lich_stage3_start.gd" id="2"]
+[node name="LichKingUltimateTest" instance=ExtResource("1")]
+[node name="UltimateStart" type="Node" parent="."]
+script = ExtResource("2")
+start_at_ultimate = true

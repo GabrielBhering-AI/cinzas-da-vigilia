@@ -1,0 +1,331 @@
+CINZAS DA VIGÍLIA • V94 • UFOP • 2026
+Design e Desenvolvimento de Jogos • Gabriel Oliveira Bhering
+Criação, direção, design, narrativa, desenvolvimento, direção artística e sonora, edição musical.
+
+ESCOPO
+Avaliação acadêmica. Os autores mantêm os direitos sobre os recursos originais. Esta relação não concede direitos de redistribuição. No projeto, os documentos de origem ficam junto aos recursos. Na edição Windows estão em Licencas, com os mesmos caminhos. Para licenças próprias, prevalece o texto original. As adaptações abaixo descrevem o uso no jogo. Sem os pacotes originais não é possível reconstituir cada alteração de pixel.
+
+ATRIBUIÇÕES • Creative Commons Atribuição 4.0 Internacional
+Para os três itens a seguir vale CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+As adaptações são desta versão do jogo. Os créditos não implicam endosso dos autores.
+
+• Boss: Demon Slime — chierit. Arte de Malgar. Quadros organizados em animações, tempos e escala integrados ao combate. Os efeitos de fogo externos continuam em investigação.
+https://chierit.itch.io/boss-demon-slime
+
+• Hell Hound Sprite Animation — Ansimuz. Inimigo. Quadros separados e organizados em sequências de ataque, movimento e reação no Godot.
+https://ansimuz.itch.io/hell-hound-sprite-animation
+
+• Free Magic Effects — Frakassets. Efeito prism_burst_combined de fase, integrado em folha de quadros, com temporização, escala e composição de cor em cena. Licença local free_magic_effects_frakassets_LICENSE.txt.
+https://frakassets.itch.io/free-magic-effects • https://frakassets.itch.io/
+
+BASE E PERSONAGENS
+• Metroidvania Forge — Michael Games (Michael Malaska). Base técnica, recursos e sons originais. Sistemas adaptados à campanha, salas, interface e progressão. Confirmar licença da versão baixada, inclusive fonte, sprites e sons, antes de compartilhar.
+https://michaelgames.itch.io/metroidvania-forge
+
+• Crawller / Winged Raven Boss — oliveiramiro2. Arte de Nihros. Animações integradas ao controlador e tintas de fase. Página permite uso em projetos com crédito. Confirmar distribuição dos arquivos brutos.
+https://oliveiramiro2.itch.io/crawller-winged-boss-pixel-art-boss-for-2d-games
+
+• AW – Lich King — artistworld. Rei Nethram. Sequências, escala, recoloração em cena e composição com efeitos. Licença própria em general/bosses/final_boss/lich_king/assets/LICENSE.txt. Veda compartilhamento em formato extraível e reutilizável. Verificar autorização inclusive para o pacote Godot embutido antes de distribuir.
+https://artistworld.itch.io/aw-lich-king
+
+• NightBorne Warrior — CreativeKind. Guardião, quadros recortados e animados. Termos da página permitem uso e edição, restringem redistribuição e revenda do recurso.
+https://creativekind.itch.io/nightborne-warrior
+
+• DuskBorne DemonKin e ArchDemon — KiyoZ. Inimigos, quadros por ação em tests/enemy_lab. ArchDemon permite ajuste e uso em jogo, veda distribuição isolada e uso em criações de IA. Confirmar o alcance dessa cláusula para desenvolvimento assistido e verificar os termos específicos de DemonKin separadamente.
+https://kiyoz.itch.io/duskborne-enemy-3
+https://kiyoz.itch.io/duskborne-enemy-4
+https://kiyoz.itch.io/
+
+• Evil Wizard 2 — LuizMelo. Mago do Eclipse, animações por ação. CC0 conforme general/enemies/eclipse/wizard/LICENSE.txt.
+https://luizmelo.itch.io/evil-wizard-2
+
+• Flying Demon — Mattz Art. Demônio do Eclipse, sequências integradas ao inimigo. Licença própria em general/enemies/eclipse/demon/LICENSE.txt. Uso integrado, vedada redistribuição como asset.
+https://xzany.itch.io/flying-demon-2d-pixel-art
+
+• DarkFantasyEnemies_FREE — MonoPixelArt. Morcego em general/enemies/eclipse/bat. Arquivos separados por animação. A página restringe modificações e redistribuição. Comparar com a edição gratuita original e obter permissão para adaptações ou substituir.
+https://monopixelart.itch.io/dark-fantasy-enemies-asset-pack
+
+EFEITOS
+As folhas de fase são compostas em camadas ou sequências, com ajustes de escala, tempo e tonalidade em execução. Os arquivos de origem das licenças ficam em general/bosses/final_boss/phase_fx/licenses e general/bosses/final_boss/lich_king/assets/v14_fx/licenses. O índice do anexo discrimina a procedência declarada por folha, sem presumir que todas aparecem em toda partida.
+
+• Pixel Combat VFX Lite e Free Pixel Explosions & FX — Willosuna. Impactos e explosões de fase. Licenças próprias dos dois pacotes, sem distribuição isolada dos arquivos, mesmo editados.
+https://willosuna.itch.io/pixel-combat-vfx
+https://willosuna.itch.io/free-pixel-explosions-fx
+
+• Bloodmoon Grimoire FX Pack — NogitsuneGurl. Magias de fase em camadas. Termos próprios de arte, sem revenda ou redistribuição como pacote independente.
+https://nogitsunegurl.itch.io/bloodmoon-grimoire-fx-pack
+
+• Free Pixel VFX Sampler — Versaforge. Raios e efeitos de fase. Licença própria, sem compartilhar arquivos-fonte.
+https://versaforge.itch.io/versaforge-free-pixel-vfx-sampler
+
+• PVFX Foundry — Pixel VFX Studio (crédito solicitado), publicação de nerijs. Magias, partículas e efeitos do cavaleiro. Folhas adaptadas e variantes de cor. CC0 1.0 somente no escopo explicitado nos avisos PVFX, inclusive player/sprites/v29_fx/PVFX_LICENSE.txt. Conferir correspondência dos recortes com as folhas abrangidas. A identificação do estúdio segue a ficha fornecida.
+https://nerijs.itch.io/pvfx-foundry
+
+• Blood Mage e Necromancer — Frostwindz. Magia carmesim e efeitos de fase. Frostwindz_Asset_License.docx permite integração e alterações, proíbe redistribuição isolada e treino de IA. Conferir edição de cada pacote. Referências das versões gratuitas:
+https://frostwindz.itch.io/pixel-art-vfx-blood-mage-free-version
+https://frostwindz.itch.io/pixel-art-vfx-necromancer-free-version
+
+• Free Pixel Magic Circles — Mira Forge. Círculos animados. Licença própria v1.0, permite edição e integração, proíbe distribuição como biblioteca ou pacote.
+https://miraforge.itch.io/free-pixel-magic-circles
+
+• Pixel Magic Spell VFX Pack — © 2026 mrgolddevk4 conforme Pixel_Magic_Spell_LICENSE.txt. Efeitos carmesins de Nethram, composição e cor adaptadas. Proibição expressa de repositório público com arquivos baixáveis. Perfil do aviso e página de mesmo título com nome de exibição diferente, confirmar edição.
+https://mrgolddevk4.itch.io/
+https://mrgoldvn.itch.io/pixel-magic-spell-vfx-pack
+
+• Dark Spell Effect — Pimen. Efeitos carmesins V14, composição e tonalidade adaptadas. Página permite uso e edição, veda revenda e redistribuição dos sprites. Arquivo local sem licença específica, guardar prova da edição usada.
+https://pimen.itch.io/dark-spell-effect
+
+TIPOGRAFIA, ÁUDIO E FERRAMENTAS
+• Alagard — Hewett Tsoi (Pix3M). general/fonts/alagard.ttf usada em vários tamanhos e contornos. Sem edição do arquivo identificada. Página original e licença de incorporação pendentes. Referência secundária https://www.fonttoolbox.com/fonts/alagard
+• Stable Audio 3 — Stability AI. Geração da trilha declarada pelo responsável, edição e sincronização por Gabriel Oliveira Bhering. A documentação V54 cita Stable Audio para o Lich. ElevenLabs Sound Effects • elevenlabs.io • geração de efeitos conforme ficha. Confirmar comprovantes, planos e regras de atribuição da data de geração, inclusive para vídeos. Não extrapolar esses créditos aos sons antigos.
+• ChatGPT e Codex — OpenAI. Assistência de inteligência artificial.
+• Godot Engine — MIT. Consulte GODOT_COPYRIGHT.txt para aviso integral, componentes, direitos e textos das dependências informados pelo motor 4.7.2. https://godotengine.org/license/
+
+PENDÊNCIAS E PUBLICAÇÃO
+• skeletonAsset. V68 indica arquivo recebido sem autoria confirmada. Os quadros em tests/enemy_lab/sprites/skeleton são dependências reais do inimigo da campanha. Localizar o ZIP e a página de compra ou substituir.
+• InfernoTiles.png. Sem referência literal resolvida à folha no grafo. Espinhos inferno_spike_native e arcos arch_inferno são usados no Eclipse. Verificar origem e eventual derivação. O nome não comprova autoria.
+• Malgar. fireExplosion é referenciado no combate. Conferir também flames, infernal_slash, sword_trail e tranformation em general/bosses/malgar/effects. Autor e licença desses efeitos antigos não confirmados.
+• Sons. 13 WAV trazem Michael Games nos campos verificados. Dungeon, Forest e Title em OGG trazem Michael Malaska. crawller_stage1 e stage2 não apresentaram autor nessas tags. Conferir sons de interface, combate, transições e demais arquivos sem fonte documentada no anexo. Lavf e LMMS identificam programas.
+• Conferir também a origem dos cenários, arte do título, ícones, herói retrabalhado e itens sem correspondência documental. Não atribuir automaticamente à base ou ao aluno.
+• Manter o projeto integral local. Para GitHub, criar uma cópia sem histórico de recursos restritos, incluir apenas código e materiais com autorização comprovada, preservar avisos e indicar como obter cada dependência. Não licenciar toda a árvore como MIT. Verificar também o direito de compartilhar a base técnica. Acesso privado e finalidade acadêmica não substituem permissão. Antes de qualquer divulgação, inclusive executável e vídeo, obter autorizações pendentes ou substituir os recursos.
+
+
+ANEXO • EFEITOS DE FASE
+Fonte interna: general/bosses/final_boss/phase_fx/index.json e scenarios.json. Seleção em tempo de execução depende da fase.
+lightning_bolt_combined.png — Versaforge • em cenário
+prism_burst_combined.png — Frakassets / Magic Effects • em cenário
+ground_quake_combined.png — Versaforge • em cenário
+pv_void_combined.png — PVFX Foundry • em cenário
+pv_shadow_burst_combined.png — PVFX Foundry • em cenário
+landing_dust_combined.png — Willosuna / Combat • em cenário
+pv_dark_mist_combined.png — PVFX Foundry • em cenário
+demon_wings_burst_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+demon_wings_burst_front.png — Bloodmoon / NogitsuneGurl • em cenário
+demon_wings_burst_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+sparks_burst_combined.png — Willosuna / Explosions • em cenário
+circle_ember_pyre_floor_combined.png — Mira Forge / Magic Circles • em cenário
+crimson_eclipse_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_eclipse_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_eclipse_front.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_eclipse_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_lotus_bloom_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_lotus_bloom_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_lotus_bloom_front.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_lotus_bloom_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_mist_teleport_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_mist_teleport_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_mist_teleport_front.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_mist_teleport_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+pv_hex_sigil_combined.png — PVFX Foundry • em cenário
+blood_thorn_cocoon_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_thorn_cocoon_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_thorn_cocoon_front.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_thorn_cocoon_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+grave_mist_engulf_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+grave_mist_engulf_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+grave_mist_engulf_front.png — Bloodmoon / NogitsuneGurl • em cenário
+grave_mist_engulf_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_ritual_circle_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_ritual_circle_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_ritual_circle_front.png — Bloodmoon / NogitsuneGurl • em cenário
+blood_ritual_circle_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+infernal_chains_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+infernal_chains_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+infernal_chains_front.png — Bloodmoon / NogitsuneGurl • em cenário
+infernal_chains_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+necro4_combined.png — Frostwindz / Necromancer • em cenário
+pv_curse_combined.png — PVFX Foundry • em cenário
+sanguine_vortex_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+sanguine_vortex_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+sanguine_vortex_front.png — Bloodmoon / NogitsuneGurl • em cenário
+sanguine_vortex_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+soul_wisps_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+soul_wisps_front.png — Bloodmoon / NogitsuneGurl • em cenário
+blood4_combined.png — Frostwindz / Blood Mage • em cenário
+crimson_shield_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_shield_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_shield_front.png — Bloodmoon / NogitsuneGurl • em cenário
+crimson_shield_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+phantom_choir_circle_ground.png — Bloodmoon / NogitsuneGurl • em cenário
+phantom_choir_circle_behind.png — Bloodmoon / NogitsuneGurl • em cenário
+phantom_choir_circle_front.png — Bloodmoon / NogitsuneGurl • em cenário
+phantom_choir_circle_glow.png — Bloodmoon / NogitsuneGurl • em cenário
+pv_void_implosion_combined.png — PVFX Foundry • em cenário
+vigil_blast_combined.png — Original V34 / Ultimate • em cenário
+
+ANEXO • ÁUDIO
+Tags encontradas ou pendência. Um programa de edição não identifica o autor.
+00_global/lore/memory_discovery.wav — sem tag de autoria identificada
+audio/audios/aargh.wav — Michael Games
+audio/audios/ability_acquire.wav — Michael Games
+audio/audios/ability_crack.wav — Michael Games
+audio/audios/arena_transition/arena_awakening_rumble.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_awakening_soft_rumble.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_crawller_dissolve.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_false_calm.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_restore.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_ritual_transition.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_spawn_rumble_tail.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_throne_eclipse.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_throne_lotus.wav — sem tag de autoria identificada
+audio/audios/arena_transition/arena_throne_mist.wav — sem tag de autoria identificada
+audio/audios/arena_transition/lich_entrance.wav — sem tag de autoria identificada
+audio/audios/attack.wav — Michael Games
+audio/audios/boom.wav — Michael Games
+audio/audios/break_wood.wav — Michael Games
+audio/audios/crawller/crawller_armor_hit.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_bolt_charge.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_bolt_fire.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_bolt_hit.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_bolt_second_tell.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_bolt_travel.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_contact.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_corruption_loop.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_death.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_dive_charge.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_dive_end.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_dive_slash.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_enrage.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_explosion_burst.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_explosion_charge.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_flight_loop.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_hurt.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_idle_breath.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_intro_roar.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_land.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_burst.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_descent.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_land.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_lift.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_lightning.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_thunder.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_rupture_wings.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_slam_charge.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_slam_charge_phase2.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_slam_charge_phase2_alt01.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_slam_impact.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_takeoff.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_teleport_in.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_teleport_out.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_wave_full_travel.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_wave_release.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_wave_release_phase2.wav — sem tag de autoria identificada
+audio/audios/crawller/crawller_wave_travel.wav — sem tag de autoria identificada
+audio/audios/dash.wav — Michael Games
+audio/audios/death.wav — Michael Games
+audio/audios/door_crash.wav — sem tag de autoria identificada
+audio/audios/door_switch.wav — sem tag de autoria identificada
+audio/audios/hit.wav — Michael Games
+audio/audios/jump.wav — Michael Games
+audio/audios/land.wav — Michael Games
+audio/audios/lich/lich_armor_hit.wav — sem tag de autoria identificada
+audio/audios/lich/lich_bolt_arc.wav — Lavf59.27.100
+audio/audios/lich/lich_bolt_charge.wav — sem tag de autoria identificada
+audio/audios/lich/lich_bolt_feint.wav — Lavf59.27.100
+audio/audios/lich/lich_bolt_fire.wav — sem tag de autoria identificada
+audio/audios/lich/lich_bolt_impact.wav — sem tag de autoria identificada
+audio/audios/lich/lich_bolt_intercept.wav — Lavf59.27.100
+audio/audios/lich/lich_bolt_rise.wav — Lavf59.27.100
+audio/audios/lich/lich_bolt_surge.wav — Lavf59.27.100
+audio/audios/lich/lich_bolt_swoop.wav — Lavf59.27.100
+audio/audios/lich/lich_column_decay.wav — sem tag de autoria identificada
+audio/audios/lich/lich_column_eruption.wav — sem tag de autoria identificada
+audio/audios/lich/lich_column_warn.wav — sem tag de autoria identificada
+audio/audios/lich/lich_contact.wav — sem tag de autoria identificada
+audio/audios/lich/lich_dash_brake.wav — sem tag de autoria identificada
+audio/audios/lich/lich_dash_charge.wav — sem tag de autoria identificada
+audio/audios/lich/lich_dash_charge_short.wav — sem tag de autoria identificada
+audio/audios/lich/lich_dash_cross.wav — sem tag de autoria identificada
+audio/audios/lich/lich_death.wav — sem tag de autoria identificada
+audio/audios/lich/lich_eclipse_birth.wav — sem tag de autoria identificada
+audio/audios/lich/lich_eclipse_implosion.wav — sem tag de autoria identificada
+audio/audios/lich/lich_eclipse_pull.wav — sem tag de autoria identificada
+audio/audios/lich/lich_exhausted.wav — Lavf59.27.100
+audio/audios/lich/lich_hand_fade.wav — sem tag de autoria identificada
+audio/audios/lich/lich_hand_portal.wav — sem tag de autoria identificada
+audio/audios/lich/lich_hand_strike.wav — sem tag de autoria identificada
+audio/audios/lich/lich_hurt.wav — sem tag de autoria identificada
+audio/audios/lich/lich_legion_minion.wav — sem tag de autoria identificada
+audio/audios/lich/lich_legion_portal_close.wav — sem tag de autoria identificada
+audio/audios/lich/lich_legion_portal_open.wav — sem tag de autoria identificada
+audio/audios/lich/lich_ritual_blast.wav — sem tag de autoria identificada
+audio/audios/lich/lich_ritual_blast_charge.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_charge.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_eclipse_large.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_eclipse_small.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_first_blast.wav — sem tag de autoria identificada
+audio/audios/lich/lich_ritual_first_implosion.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_glide.wav — Lavf59.27.100
+audio/audios/lich/lich_ritual_repulsion.wav — Lavf59.27.100
+audio/audios/lich/lich_ruin_hit.wav — sem tag de autoria identificada
+audio/audios/lich/lich_ruin_slash.wav — Lavf59.27.100
+audio/audios/lich/lich_ruin_warn.wav — sem tag de autoria identificada
+audio/audios/lich/lich_shield_drop.wav — Lavf59.27.100
+audio/audios/lich/lich_shield_form.wav — Lavf59.27.100
+audio/audios/lich/lich_staff_charge.wav — sem tag de autoria identificada
+audio/audios/lich/lich_staff_hit.wav — sem tag de autoria identificada
+audio/audios/lich/lich_staff_sweep.wav — sem tag de autoria identificada
+audio/audios/lich/lich_stage2_release.wav — Lavf59.27.100
+audio/audios/lich/lich_stage2_ritual.wav — Lavf59.27.100
+audio/audios/lich/lich_stage3_chains.wav — sem tag de autoria identificada
+audio/audios/lich/lich_stage3_chains_voice_v56.wav — sem tag de autoria identificada
+audio/audios/lich/lich_stage3_necro.wav — Lavf59.27.100
+audio/audios/lich/lich_stage3_vortex.wav — Lavf59.27.100
+audio/audios/lich/lich_sword_fall.wav — sem tag de autoria identificada
+audio/audios/lich/lich_sword_impact.wav — sem tag de autoria identificada
+audio/audios/lich/lich_sword_materialize.wav — sem tag de autoria identificada
+audio/audios/lich/lich_teleport_in.wav — sem tag de autoria identificada
+audio/audios/lich/lich_teleport_out.wav — sem tag de autoria identificada
+audio/audios/morph.wav — Michael Games
+audio/audios/morph_out.wav — Michael Games
+audio/audios/slime_death.wav — sem tag de autoria identificada
+audio/audios/slime_hit.wav — sem tag de autoria identificada
+audio/audios/ui_bloop_audio.wav — sem tag de autoria identificada
+audio/audios/ui_error_audio.wav — LMMS (libsndfile-1.0.26pre5)
+audio/audios/ui_select_audio.wav — LMMS (libsndfile-1.0.26pre5)
+audio/audios/ui_success_audio.wav — LMMS (libsndfile-1.0.26pre5)
+audio/audios/ui_woosh.wav — sem tag de autoria identificada
+audio/music/crawller_stage1.ogg — sem tag de autoria identificada
+audio/music/crawller_stage2.ogg — sem tag de autoria identificada
+audio/music/dungeon_01.ogg — ARTIST=Michael Malaska
+audio/music/forest_01.ogg — ARTIST=Michael Malaska
+audio/music/lich/ashes_of_a_king.wav — sem tag de autoria identificada
+audio/music/lich/stage1.wav — sem tag de autoria identificada
+audio/music/lich/stage2.wav — sem tag de autoria identificada
+audio/music/lich/stage3.wav — sem tag de autoria identificada
+audio/music/lich/vigil_breath.wav — sem tag de autoria identificada
+audio/music/lich/vigil_combat.wav — sem tag de autoria identificada
+audio/music/lich/vigil_eclipse.wav — sem tag de autoria identificada
+audio/music/lich/vigil_ritual.wav — sem tag de autoria identificada
+audio/music/soundtrack/01_tela_titulo.wav — Lavf58.76.100
+audio/music/soundtrack/02_terras_abandonadas.wav — Lavf58.76.100
+audio/music/soundtrack/03_dominio_eclipse.wav — Lavf58.76.100
+audio/music/soundtrack/05_santuarios.wav — Lavf58.76.100
+audio/music/soundtrack/06A_despertar_da_chama.wav — sem tag de autoria identificada
+audio/music/soundtrack/06B_ultimo_juramento.wav — sem tag de autoria identificada
+audio/music/title_01.ogg — ARTIST=Michael Malaska
+general/bosses/malgar/audio/01_espada_pesada.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/01_espada_pesada_v2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/01_espada_pesada_v3.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/01_espada_pesada_v4.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/02_espada_rapida.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/02_espada_rapida_v2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/02_espada_rapida_v3.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/02_espada_rapida_v4.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/03_impacto_espada.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/03_impacto_espada_v2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/03_impacto_espada_v3.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/03_impacto_espada_v4.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/04_onda_de_fogo.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/05_acumulo_energia.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/05_acumulo_energia_1100ms.wav — Lavf61.7.103
+general/bosses/malgar/audio/06_explosao_chamas.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/07_malgar_dano.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/07_malgar_dano_v2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/07_malgar_dano_v3.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/07_malgar_dano_v4.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/08_malgar_rugido.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/09_malgar_morte.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/10_malgar_tema_batalha_v2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/11_malgar_transicao_fase2.wav — sem tag de autoria identificada
+general/bosses/malgar/audio/12_malgar_fase2_transicao_e_tema_v2.wav — sem tag de autoria identificada

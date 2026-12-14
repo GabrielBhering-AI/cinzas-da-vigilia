@@ -1,0 +1,422 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tests/original_art_lab/original_art_lab.gd" id="lab"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="PackedScene" path="res://general/enemies/slime/slime.tscn" id="enemy"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/room_04/bg0.png" id="bg0"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/room_04/bg1.png" id="bg1"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/room_04/bg2.png" id="bg2"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/arch.png" id="arch"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/banner.png" id="banner"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/column.png" id="column"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/ledge_carved.png" id="ledge_carved"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/ledge_carved_cap.png" id="ledge_carved_cap"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/ledge_cracked.png" id="ledge_cracked"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/ledge_cracked_cap.png" id="ledge_cracked_cap"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/portal.png" id="portal"]
+[ext_resource type="Texture2D" path="res://tests/original_art_lab/assets/rubble.png" id="rubble"]
+
+[sub_resource type="RectangleShape2D" id="shape0"]
+size = Vector2(326, 115)
+
+[sub_resource type="RectangleShape2D" id="shape1"]
+size = Vector2(132, 24)
+
+[sub_resource type="RectangleShape2D" id="shape2"]
+size = Vector2(335, 106)
+
+[sub_resource type="RectangleShape2D" id="shape3"]
+size = Vector2(120, 22)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(16, 600)
+
+[node name="OriginalArtLab" type="Node2D"]
+script = ExtResource("lab")
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 960
+height = 360
+
+[node name="BackgroundLayers" type="Node2D" parent="."]
+z_index = -20
+
+[node name="Layer0" type="Sprite2D" parent="BackgroundLayers"]
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("bg0")
+metadata/factor = 0.06
+
+[node name="Layer1" type="Sprite2D" parent="BackgroundLayers"]
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("bg1")
+metadata/factor = 0.3
+
+[node name="Layer2" type="Sprite2D" parent="BackgroundLayers"]
+centered = false
+scale = Vector2(0.5, 0.5)
+texture_filter = 2
+texture = ExtResource("bg2")
+metadata/factor = 0.65
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Art0" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(15.97527, 101)
+scale = Vector2(0.50883, 0.50883)
+z_index = -5
+texture_filter = 2
+texture = ExtResource("column")
+flip_h = false
+modulate = Color(1, 1, 1, 0.94)
+
+[node name="Art1" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(202.66316, 87)
+scale = Vector2(0.55439, 0.55439)
+z_index = -5
+texture_filter = 2
+texture = ExtResource("portal")
+flip_h = true
+modulate = Color(1, 1, 1, 0.94)
+
+[node name="Art2" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(743.15217, 84)
+scale = Vector2(0.61594, 0.61594)
+z_index = -5
+texture_filter = 2
+texture = ExtResource("arch")
+flip_h = false
+modulate = Color(1, 1, 1, 0.94)
+
+[node name="Art3" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(484.09371, 220)
+scale = Vector2(0.12367, 0.12367)
+z_index = -4
+texture_filter = 2
+texture = ExtResource("column")
+flip_h = false
+modulate = Color(1, 1, 1, 0.75)
+
+[node name="Art4" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(820.80636, 194)
+scale = Vector2(0.21201, 0.21201)
+z_index = -4
+texture_filter = 2
+texture = ExtResource("column")
+flip_h = false
+modulate = Color(1, 1, 1, 0.75)
+
+[node name="Art5" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(0, 241)
+scale = Vector2(0.58156, 0.58156)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("arch")
+flip_h = false
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art6" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(163, 241)
+scale = Vector2(0.58156, 0.58156)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("arch")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art7" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(625, 250)
+scale = Vector2(0.59752, 0.59752)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("arch")
+flip_h = false
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art8" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(792.5, 250)
+scale = Vector2(0.59752, 0.59752)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("arch")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art9" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(100.72526, 122)
+scale = Vector2(0.19454, 0.19454)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("banner")
+flip_h = true
+modulate = Color(1, 1, 1, 0.9)
+
+[node name="Art10" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(322.72526, 122)
+scale = Vector2(0.19454, 0.19454)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("banner")
+flip_h = false
+modulate = Color(1, 1, 1, 0.9)
+
+[node name="Art11" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(855.72526, 131)
+scale = Vector2(0.19454, 0.19454)
+z_index = -3
+texture_filter = 2
+texture = ExtResource("banner")
+flip_h = true
+modulate = Color(1, 1, 1, 0.9)
+
+[node name="Art12" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(42.57767, 215)
+scale = Vector2(0.15049, 0.15049)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("rubble")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art13" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(252.64078, 222)
+scale = Vector2(0.1165, 0.1165)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("rubble")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art14" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(704.08738, 233)
+scale = Vector2(0.1068, 0.1068)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("rubble")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art15" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(882.64078, 231)
+scale = Vector2(0.1165, 0.1165)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("rubble")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art16" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(27.35484, 150)
+scale = Vector2(0.15054, 0.15054)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("lantern")
+flip_h = false
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art17" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(304.35484, 150)
+scale = Vector2(0.15054, 0.15054)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("lantern")
+flip_h = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art18" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(782.35484, 159)
+scale = Vector2(0.15054, 0.15054)
+z_index = -2
+texture_filter = 2
+texture = ExtResource("lantern")
+flip_h = false
+modulate = Color(1, 1, 1, 1)
+
+[node name="Art19" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-0.5, 237.57143)
+scale = Vector2(0.57143, 0.57143)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_cracked_cap")
+flip_h = false
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art20" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(162.5, 241.02768)
+scale = Vector2(0.56747, 0.56747)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_carved_cap")
+flip_h = true
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art21" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(410, 216.80277)
+scale = Vector2(0.45675, 0.45675)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_carved")
+flip_h = false
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art22" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(624.5, 246.3676)
+scale = Vector2(0.58711, 0.58711)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_cracked_cap")
+flip_h = false
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art23" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(792, 249.91869)
+scale = Vector2(0.58304, 0.58304)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_carved_cap")
+flip_h = true
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art24" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(765, 188.56446)
+scale = Vector2(0.41812, 0.41812)
+z_index = -1
+texture_filter = 2
+texture = ExtResource("ledge_cracked")
+flip_h = false
+modulate = Color(1, 1, 1, 1.0)
+
+[node name="Art25" type="Sprite2D" parent="Lights"]
+centered = false
+position = Vector2(-13, 128)
+scale = Vector2(0.41406, 0.41406)
+z_index = 3
+texture_filter = 2
+texture = ExtResource("glow")
+flip_h = false
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Art26" type="Sprite2D" parent="Lights"]
+centered = false
+position = Vector2(264, 128)
+scale = Vector2(0.41406, 0.41406)
+z_index = 3
+texture_filter = 2
+texture = ExtResource("glow")
+flip_h = false
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Art27" type="Sprite2D" parent="Lights"]
+centered = false
+position = Vector2(742, 137)
+scale = Vector2(0.41406, 0.41406)
+z_index = 3
+texture_filter = 2
+texture = ExtResource("glow")
+flip_h = false
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Art28" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-46.24757, 285)
+scale = Vector2(0.36408, 0.36408)
+z_index = 5
+texture_filter = 2
+texture = ExtResource("rubble")
+flip_h = false
+modulate = Color(1, 1, 1, 0.92)
+
+[node name="Art29" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(895.71378, 230)
+scale = Vector2(0.45936, 0.45936)
+z_index = 5
+texture_filter = 2
+texture = ExtResource("column")
+flip_h = true
+modulate = Color(1, 1, 1, 0.9)
+
+[node name="Solid0" type="StaticBody2D" parent="."]
+position = Vector2(163, 302.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid0"]
+shape = SubResource("shape0")
+
+[node name="Solid1" type="StaticBody2D" parent="."]
+position = Vector2(476, 232)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid1"]
+shape = SubResource("shape1")
+
+[node name="Solid2" type="StaticBody2D" parent="."]
+position = Vector2(792.5, 307)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid2"]
+shape = SubResource("shape2")
+
+[node name="Solid3" type="StaticBody2D" parent="."]
+position = Vector2(825, 205)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Solid3"]
+shape = SubResource("shape3")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-8, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("wall_shape")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(968, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("wall_shape")
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(180, 244)
+
+[node name="Slime0" parent="." instance=ExtResource("enemy")]
+position = Vector2(305, 244)
+max_health = 3.0
+attack_damage = 1.0
+
+[node name="Slime1" parent="." instance=ExtResource("enemy")]
+position = Vector2(735, 253)
+max_health = 3.0
+attack_damage = 1.0
+
+[node name="Slime2" parent="." instance=ExtResource("enemy")]
+position = Vector2(493.16, 219)
+max_health = 3.0
+attack_damage = 1.0

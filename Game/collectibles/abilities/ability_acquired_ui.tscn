@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c7fvrj47vds4f"]
+
+[ext_resource type="Script" uid="uid://b8u5r5b143xft" path="res://collectibles/abilities/ability_acquired_ui.gd" id="1_tj1yn"]
+[ext_resource type="Texture2D" uid="uid://brqsioeng8e4t" path="res://general/sprites/abilities_vigilia_animadas.png" id="2_dcatu"]
+[ext_resource type="FontFile" uid="uid://8t2iq4bi2iko" path="res://general/fonts/alagard.ttf" id="3_ldhpw"]
+
+[node name="AbilityAcquiredUI" type="CanvasLayer" unique_id=281242701]
+process_mode = 3
+layer = 20
+script = ExtResource("1_tj1yn")
+icon_sheet = ExtResource("2_dcatu")
+ui_font = ExtResource("3_ldhpw")

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c0dktves4qib1"]
+
+[ext_resource type="Script" uid="uid://wa608uxodmmj" path="res://general/scripts/breakable.gd" id="1_osbtp"]
+[ext_resource type="AudioStream" uid="uid://c2fidrw5wudq" path="res://audio/audios/break_wood.wav" id="2_84o8o"]
+[ext_resource type="Script" uid="uid://cimu54o1wyfrh" path="res://general/scripts/damage_area.gd" id="3_umsyx"]
+[ext_resource type="AudioStream" uid="uid://d00xfo7ljtj8w" path="res://audio/audios/hit.wav" id="4_xtvsn"]
+[ext_resource type="Texture2D" uid="uid://pnfds1aldphk" path="res://general/sprites/props_destructible.png" id="5_wtko7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ql4l"]
+size = Vector2(36, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsvoc"]
+size = Vector2(36, 35)
+
+[node name="Breakable" type="Node2D" unique_id=783884750]
+script = ExtResource("1_osbtp")
+max_health = 3.0
+break_duration = 0.5
+break_sound = ExtResource("2_84o8o")
+metadata/_custom_type_script = "uid://wa608uxodmmj"
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=26206365]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("3_umsyx")
+audio = ExtResource("4_xtvsn")
+metadata/_custom_type_script = "uid://cimu54o1wyfrh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=825944820]
+shape = SubResource("RectangleShape2D_3ql4l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2024149213]
+scale = Vector2(0.9102564, 1.1)
+texture = ExtResource("5_wtko7")
+region_enabled = true
+region_rect = Rect2(53, 28, 39, 35)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1174915665]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=415386416]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_dsvoc")

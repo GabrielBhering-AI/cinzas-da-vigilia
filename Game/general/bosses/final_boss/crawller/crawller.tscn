@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://general/bosses/final_boss/crawller/crawller.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://general/bosses/final_boss/crawller/crawller_frames.tres" id="2"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(54, 89)
+
+[node name="Crawller" type="CharacterBody2D"]
+z_index = 1
+texture_filter = 1
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+boss_name = "Nihros, o Flagelo das Cinzas"
+presentation_kind = 2
+max_hp = 64.0
+activation_distance = 400.0
+reward_ability = ""
+ui_font = ExtResource("3")
+body_width = 54.0
+body_height = 89.0
+hud_width = 260.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
+scale = Vector2(0.72, 0.72)
+offset = Vector2(0, -128)
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44.5)
+shape = SubResource("Body")
+
+[node name="RewardPoint" type="Marker2D" parent="."]

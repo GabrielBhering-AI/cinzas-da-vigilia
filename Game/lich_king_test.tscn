@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://final_boss_test.tscn" id="1"]
+
+[node name="LichKingTest" instance=ExtResource("1")]
+start_at_lich_for_test = true
