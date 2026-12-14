@@ -159,7 +159,7 @@ func play_intro(ending: bool = false) -> void:
 	elapsed = 0.0
 	closing = false
 	skip_progress = 0.0
-	skip_hint_time = 4.0 if ending else 0.0
+	skip_hint_time = 0.0
 	skip_pressed = false
 	skip_armed = true
 	panel.show()
@@ -445,8 +445,6 @@ func _input(event: InputEvent) -> void:
 	if mode.begins_with("intro"):
 		if event is InputEventKey:
 			var k: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-			if ending_active and mode == "intro" and (k in [KEY_ENTER,KEY_SPACE] or event.is_action_pressed("action")) and event.pressed and not event.echo and elapsed >= 0.4:
-				advance_intro()
 			if mode == "intro" and k == KEY_ESCAPE and not event.echo:
 				if event.pressed:
 					skip_pressed = true

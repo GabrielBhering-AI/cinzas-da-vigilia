@@ -102,7 +102,6 @@ func draw_intro() -> void:
 	var color := RED if manager.page in [2,7] else CREAM
 	if manager.ending_active: color = Color("d4ceca").lerp(Color("ffdda5"),manager.heat)
 	wrap_text(str(manager.narration[manager.page]),Rect2(62,74,356,112),17 if Preferences.values[7] else 15,Color(color,a),true,true)
-	if manager.ending_active: draw_string(TITLE,Vector2(22,250),Preferences.display_text("E  •  AVANÇAR"),HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
 	if manager.skip_hint_time > 0.0:
 		var opacity := clampf(manager.skip_hint_time*2.0,0.0,1.0)
 		var text_color := Color(GOLD,opacity)
