@@ -109,6 +109,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if Preferences.visible:return
 	if Memories.mode != "" or WorldMap.owns_pause or PlayerStatus.opened:
 		return
 	if event.is_action_pressed("pause") and not event.is_echo():
@@ -175,20 +176,15 @@ func resume_game() -> void:
 
 
 func open_options() -> void:
-	if changing_panel:
-		return
-
-	AudioManager.play_ui(AudioManager.ui_confirm)
-
-	update_sliders()
-
-	selector_bar.visible = false
-
-	await _fade_panels(menu_buttons, options_panel)
-
-	back_button.grab_focus()
-
-
+	if changing_panel or Preferences.visible:return
+	selector_bar.hide()
+	menu_buttons.hide()
+	Preferences.open()
+	await Preferences.dismissed
+	menu_buttons.show()
+	selector_bar.show()
+	options_button.grab_focus()
+	_highlight_button(options_button)
 
 func close_options() -> void:
 	if changing_panel:

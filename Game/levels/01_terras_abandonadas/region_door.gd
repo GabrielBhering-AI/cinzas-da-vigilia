@@ -90,7 +90,7 @@ func _process(delta: float) -> void:
 		return
 	prompt.visible = _near(p)
 	if prompt.visible:
-		prompt.text = _blocked_message() if _locked(p) else "[E] " + destination_label
+		prompt.text = _blocked_message() if _locked(p) else Preferences.display_text("[E] ") + destination_label
 
 func _on_interacted(p: Player) -> void:
 	if busy or not is_instance_valid(p) or p.hp <= 0.0 or not _near(p) or SceneManager.is_transitioning or SaveManager.is_loading:

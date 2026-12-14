@@ -56,6 +56,7 @@ func _input(e):
 			JOY_BUTTON_DPAD_UP:buttons[posmod(selected-1,4)].grab_focus()
 			JOY_BUTTON_DPAD_DOWN:buttons[posmod(selected+1,4)].grab_focus()
 		return
+	if Preferences.visible:return
 	if menu_intro_started and not title_transitioning and not layer.visible and e.is_action_pressed("action"):
 		var target=get_viewport().gui_get_focus_owner()
 		if target in buttons:
@@ -98,12 +99,16 @@ func _choose(i):
 		await get_tree().create_timer(.12).timeout
 		get_tree().quit()
 		return
-	layer.open(i)
+	if i==1:
+		Preferences.dismissed.connect(_back,CONNECT_ONE_SHOT)
+		Preferences.open()
+	else:
+		layer.open(i)
 	title_transitioning=false
 
 func _back():
 	title_transitioning=true
-	await create_tween().tween_property(layer,"modulate:a",0.,.18).finished
+	if layer.visible: await create_tween().tween_property(layer,"modulate:a",0.,.18).finished
 	layer.hide()
 	menu_panel.show()
 	for b in buttons:b.disabled=false

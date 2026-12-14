@@ -230,7 +230,7 @@ func _credits() -> void:
 			_caption(row[0],roundi(y),row[1],Color(GOLD if row[1]==12 else IVORY,alpha))
 		y += _spacing(row[1])
 	if credit_time<5:
-		_caption("Segure E para acelerar",258,10,Color(GOLD,fade*(1.0-smoothstep(4,5,credit_time))))
+		_caption(Preferences.display_text("Segure E para acelerar"),258,10,Color(GOLD,fade*(1.0-smoothstep(4,5,credit_time))))
 
 func _draw() -> void:
 	draw_texture_rect(HALL,Rect2(0,0,480,228),false)
@@ -256,9 +256,9 @@ func _draw() -> void:
 		draw_rect(Rect2(0,0,480,270),NIGHT)
 		_credits()
 	elif elapsed<0:
-		_caption("EPÍLOGO",24,11,GOLD)
-		_caption("A primeira manhã",48,20,IVORY)
-		_caption("[E]  Honrar os caídos" if x>=SHRINE-79 else "A / D    •    Aproxime-se da chama",255,13,GOLD)
+
+
+		_caption(Preferences.display_text("[E]  Honrar os caídos" if x>=SHRINE-79 else "A / D    •    Aproxime-se da chama"),255,13,GOLD)
 	else:
 		var dark := smoothstep(CREDITS_START-6,CREDITS_START-4,elapsed)
 		draw_rect(Rect2(0,0,480,270),Color(NIGHT,dark))
@@ -321,26 +321,25 @@ func _summary() -> void:
 		if data.get(key,false): skills += 1
 	var upgrades := 0
 	for level in data.get("upgrade_levels",{}).values(): upgrades += int(level)
-	var gates := _count_flags(["switch:atalho_eclipse_17","switch:atalho_eclipse_18","switch:atalho_eclipse_19"])
-	var seals := _count_flags(["passage:ecos","passage:cinzas"])
+
+
 	var guardians := _count_flags(["guardian:nightborne","guardian:archdemon","guardian:morph_eclipse","guardian:malgar_eclipse"])
 	var rooms: int = WorldMap.known.size()
 	var total: int = WorldMap.rooms.size()
 	var rows := [
 		["Chefes derrotados",guardians+2*int(SaveManager.persistent_data.get("guardian:ultima_vigilia",false)),6], ["Habilidades",skills,4],
 		["Melhorias",upgrades,14], ["Salas exploradas",rooms,total],
-		["Atalhos do Eclipse",gates,3], ["Atalhos secretos",shortcuts,2],
-		["Passagens secretas",seals,2], ["Vestígios",Memories.found_count(),14],
+		["Atalhos secretos",shortcuts,2], ["Vestígios",Memories.found_count(),14],
 		["Lembranças",memories,6], ["Exploração do reino",roundi(100.0*rooms/maxi(1,total)),100]
 	]
 	draw_line(Vector2(25,64),Vector2(455,64),Color("674536"))
 	draw_line(Vector2(240,73),Vector2(240,196),Color("674536"))
 	for i in range(rows.size()):
 		var row: Array = rows[i]
-		var pos := Vector2(29+228*(i%2),88+25*(i/2))
+		var pos := Vector2(29+228*(i%2),91+31*(i/2))
 		var done: bool = row[1]>=row[2]
 		draw_string(FONT,pos,row[0],HORIZONTAL_ALIGNMENT_LEFT,145,13,IVORY)
-		draw_string(FONT,pos+Vector2(143,0),("%d%%" % row[1]) if i==9 else "%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
+		draw_string(FONT,pos+Vector2(143,0),("%d%%" % row[1]) if i==7 else "%d/%d" % [row[1],row[2]],HORIZONTAL_ALIGNMENT_RIGHT,50,13,GOLD if done else Color("c3a7aa"))
 	draw_line(Vector2(25,200),Vector2(455,200),Color("674536"))
 	var footer := "JURAMENTO CUMPRIDO" if complete else "O reino foi libertado"
 	_caption(footer if saved else "Falha ao gravar a vitória",219,12,GOLD)

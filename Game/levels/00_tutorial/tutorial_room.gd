@@ -69,13 +69,13 @@ func _guide_label(top: float, height: float, font_size: int, tint: Color, gothic
 	return label
 
 func _show_station(index: int) -> void:
-	if active_station == index: return
+	if active_station == index and guide_keys.text==Preferences.display_text(STATIONS[index]["keys"]): return
 	active_station = index
 	var entry: Dictionary = STATIONS[index]
 	guide_time = 6.0
 	guide_title.text = entry["title"]
-	guide_keys.text = entry["keys"]
-	guide_body.text = entry["body"]
+	guide_keys.text = Preferences.display_text(entry["keys"])
+	guide_body.text = Preferences.display_text(entry["body"])
 
 func _process(_delta: float) -> void:
 	var p := get_tree().get_first_node_in_group("Player") as Player

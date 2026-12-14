@@ -2,6 +2,7 @@
 class_name AttackArea extends Area2D
 
 @export var damage : float = 1
+var struck: Dictionary = {}
 var activation_id: int = 0
 var essence_targets: Dictionary = {}
 # Training props use the full visible sword arc, independently of enemy damage.
@@ -27,6 +28,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if not monitoring or (get_parent() is Player and get_parent().hp <= 0.0): return
 	if body is DamageArea:
 		var damage_area := body as DamageArea
 		# Player sword handles training props separately, once per combo strike.
@@ -34,6 +36,9 @@ func _on_body_entered(body: Node2D) -> void:
 			return
 		if not _can_hit_damage_area(damage_area):
 			return
+		if get_parent() is Player:
+			if struck.has(body.get_instance_id()): return
+			struck[body.get_instance_id()]=true
 		damage_area.take_damage(self)
 		pass
 	pass
@@ -77,6 +82,7 @@ func activate(duration: float = 0.1) -> void:
 
 func set_activate(value: bool = true) -> void:
 	if value:
+		struck.clear()
 		activation_id += 1
 		essence_targets.clear()
 	monitoring = value

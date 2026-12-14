@@ -12,6 +12,8 @@ func _ready() -> void:
 		echo.position = Vector2(320,304)
 		add_child(echo)
 		return
+	if OS.has_feature("editor") and SaveManager.has_node("Review"):
+		start_at_lich_for_test=SaveManager.get_node("Review").stage>0
 	super._ready()
 	SceneManager.new_scene_ready.connect(_arrive)
 	final_boss_defeated.connect(_record_victory)

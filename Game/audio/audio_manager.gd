@@ -75,6 +75,7 @@ const BUS_NAMES: Array[StringName] = [
 func _ready() -> void:
 	music_player.bus = &"Music"
 	load_volume_settings()
+	SceneManager.load_scene_started.connect(clear_world_sounds)
 
 
 # ==================================
@@ -133,7 +134,12 @@ func play_world(
 # REPRODUZIR SOM DE INTERFACE
 # ==================================
 
+var last_hover_ms := -100
 func play_ui(stream: AudioStream) -> void:
+	if stream == ui_hover:
+		var now := Time.get_ticks_msec()
+		if now-last_hover_ms<70:return
+		last_hover_ms=now
 	if stream == null:
 		return
 
@@ -141,6 +147,7 @@ func play_ui(stream: AudioStream) -> void:
 
 	sound.stream = stream
 	sound.bus = &"UI"
+	if stream==ui_hover:sound.volume_db=-5.0
 
 	add_child(sound)
 
@@ -235,3 +242,9 @@ func load_volume_settings() -> void:
 				bus_index,
 				linear_to_db(value)
 			)
+
+func clear_world_sounds() -> void:
+	for voice in get_children():
+		if voice is AudioStreamPlayer2D and voice.bus==&"SFX":
+			voice.stop()
+			voice.queue_free()

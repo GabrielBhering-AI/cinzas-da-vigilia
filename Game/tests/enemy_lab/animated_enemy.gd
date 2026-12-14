@@ -533,6 +533,7 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	if is_dead or hit.damage <= 0.0 or not _arena_active(): return
 	var old := health
 	health = maxf(0.0, health - hit.damage)
+	if is_zero_approx(health): health=0.0
 	hit.confirm_enemy_damage(self, old - health)
 	flash_time = 0.17
 	animated.self_modulate = Color(1.0,0.30,0.30)

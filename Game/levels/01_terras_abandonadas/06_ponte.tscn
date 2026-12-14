@@ -42,7 +42,7 @@ gradient = SubResource("mist_gradient")
 width = 256
 height = 128
 fill_from = Vector2(0, 0)
-fill_to = Vector2(0, 1)
+fill_to = Vector2(0, 0.510638)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7jd6w"]
 blend_mode = 1
@@ -143,8 +143,8 @@ texture_filter = 1
 
 [node name="ForestMist" type="Sprite2D" parent="."]
 z_index = -5
-position = Vector2(768, 216)
-scale = Vector2(6.0, 1.5)
+position = Vector2(768, 308.0)
+scale = Vector2(6.0625, 2.9375)
 texture = SubResource("mist")
 
 [node name="LightShaft0" type="Sprite2D" parent="."]
@@ -290,7 +290,9 @@ patrol_speed = 20.0
 chase_speed = 72.0
 
 [node name="Enemy1" parent="." instance=ExtResource("enemy")]
-position = Vector2(592, 261)
+position = Vector2(560, 261)
+patrol_min_x = 548.0
+patrol_max_x = 614.0
 max_health = 2.4
 attack_damage = 1.25
 patrol_speed = 25.0
@@ -322,7 +324,7 @@ campaign_region = 1
 position = Vector2(240, 262)
 
 [node name="Prop1" parent="." instance=ExtResource("plant")]
-position = Vector2(528, 262)
+position = Vector2(512, 262)
 
 [node name="Prop2" parent="." instance=ExtResource("plant")]
 position = Vector2(1040, 262)
@@ -374,7 +376,7 @@ process_material = SubResource("ParticleProcessMaterial_3ql4l")
 
 
 [node name="ExtraSpikes1" parent="." instance=ExtResource("hazard")]
-position = Vector2(528, 262)
+position = Vector2(640, 262)
 damage = 2.0
 
 [node name="ExtraSpikes2" parent="." instance=ExtResource("hazard")]

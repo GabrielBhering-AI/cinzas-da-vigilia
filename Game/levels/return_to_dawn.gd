@@ -17,6 +17,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	var font := preload("res://general/fonts/alagard.ttf")
-	var text := "[R] Rever o epílogo"
+	var text := "[R] Rever encerramento"
 	draw_string_outline(font,Vector2(-84,-90),text,HORIZONTAL_ALIGNMENT_CENTER,168,12,3,Color("150f1b"))
 	draw_string(font,Vector2(-84,-90),text,HORIZONTAL_ALIGNMENT_CENTER,168,12,Color("ffe4aa"))

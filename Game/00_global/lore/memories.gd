@@ -138,8 +138,8 @@ func variant_id() -> int:
 	return 2 if count==6 else int(count>0)
 
 func page_length() -> float:
-	if not ending_active: return 5.5
-	return clampf(1.65+str(narration[page]).length()*0.054,5.5,8.5)
+	if not ending_active: return 5.5*Preferences.duration
+	return clampf(1.65+str(narration[page]).length()*0.054,5.5,8.5)*Preferences.duration
 
 var ending_active := false
 var ash_time := 0.0
@@ -297,7 +297,7 @@ func recover_at_sanctuary(origin: Node2D, player: Node2D) -> void:
 		clear_remembrance()
 		remembrance_id = id
 		remembrance_delay = 0.0
-		remembrance_time = float(REMEMBRANCES[id][3])
+		remembrance_time = float(REMEMBRANCES[id][3])*Preferences.duration
 		remembrance_origin = origin
 		remembrance_player = player
 		remembrance_slot = SaveManager.current_slot
@@ -431,10 +431,11 @@ func _notification(what: int) -> void:
 		skip_progress = 0.0
 
 func _input(event: InputEvent) -> void:
+	if Preferences.visible:return
 	if mode.begins_with("intro"):
 		if event is InputEventKey:
 			var k: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-			if mode == "intro" and k in [KEY_E,KEY_ENTER,KEY_SPACE] and event.pressed and not event.echo and elapsed >= 0.4:
+			if mode == "intro" and (k in [KEY_ENTER,KEY_SPACE] or event.is_action_pressed("action")) and event.pressed and not event.echo and elapsed >= 0.4:
 				advance_intro()
 			if mode == "intro" and k == KEY_ESCAPE and not event.echo:
 				if event.pressed:
@@ -451,13 +452,13 @@ func _input(event: InputEvent) -> void:
 			var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 			get_viewport().set_input_as_handled()
 			if mode == "reading":
-				if key in [KEY_E, KEY_ENTER, KEY_SPACE, KEY_ESCAPE]: close_overlay()
+				if key in [KEY_ENTER, KEY_SPACE, KEY_ESCAPE] or event.is_action_pressed("action"): close_overlay()
 			elif mode == "journal":
-				if key in [KEY_ESCAPE, KEY_BACKSPACE, KEY_J]: close_overlay()
-				elif key == KEY_I:
+				if key in [KEY_ESCAPE, KEY_BACKSPACE] or event.is_action_pressed("journal"): close_overlay()
+				elif event.is_action_pressed("inventory"):
 					close_overlay()
 					PlayerStatus._open()
-				elif key == KEY_M:
+				elif event.is_action_pressed("map"):
 					close_overlay()
 					WorldMap._open()
 				elif key == KEY_UP: journal_move(-1)
@@ -489,7 +490,7 @@ func _input(event: InputEvent) -> void:
 			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN: journal_move(1)
 			get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_J or event.keycode == KEY_J):
+	if event is InputEventKey and event.pressed and not event.echo and (event.is_action_pressed("journal")):
 		if WorldMap.owns_pause:
 			WorldMap._close(false)
 		elif PlayerStatus.opened:

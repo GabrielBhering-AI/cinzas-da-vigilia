@@ -547,6 +547,7 @@ func take_damage(
 	source_position: Vector2 = Vector2.ZERO
 ) -> bool:
 
+	if OS.has_feature("editor") and SaveManager.laboratory and has_meta("lab_safe"): return false
 	# Impede dano invalido ou repetido
 	if amount <= 0.0:
 		return false
@@ -635,6 +636,7 @@ func die() -> void:
 	if current_state == death_state:
 		return
 
+	attack_area.set_deferred("monitoring",false)
 	# Zera a vida
 	hp = 0.0
 

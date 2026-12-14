@@ -404,7 +404,7 @@ var layout_id := 4
 var light_id := 2
 
 func slot_path(i:int) -> String:
-	var prefix := "lab81_" if laboratory else ("narrative_lab_" if narrative_lab_mode else "")
+	var prefix := "review82_" if has_meta("review") else "lab81_" if laboratory else ("narrative_lab_" if narrative_lab_mode else "")
 	return "user://" + prefix + SLOTS[i] + ".sav"
 
 func inspect_slot(i:int) -> Dictionary:
@@ -439,3 +439,19 @@ func duration(data:Dictionary) -> String:
 	if not data.has("journey_seconds"): return "Sem registro"
 	var t := int(data.journey_seconds)
 	return ("Parcial " if data.get("partial_time",false) else "") + "%02d:%02d:%02d" % [t/3600,t/60%60,t%60]
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not OS.has_feature("editor") or not OS.is_debug_build(): return
+	if not event is InputEventKey or event.keycode!=KEY_F10 or not event.pressed or event.echo: return
+	if get_node_or_null("Review") or is_loading or SceneManager.is_transitioning: return
+	var scene := get_tree().current_scene
+	if not scene or not scene.scene_file_path in ["res://tile_screen/title_screen.tscn","res://tests/jornadas/lab.tscn"]: return
+	if scene.get("layer") is Control and scene.layer.visible:return
+	get_viewport().set_input_as_handled()
+	laboratory=true
+	select_slot(3)
+	set_meta("review",true)
+	if await start_new_game(DEFAULT_LEVEL):
+		var tool=load("res://tests/jornadas/review.gd").new()
+		tool.name="Review"
+		add_child(tool)

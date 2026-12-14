@@ -337,11 +337,11 @@ position = Vector2(164, 262)
 
 
 [node name="Enemy0" parent="." instance=ExtResource("enemy")]
-position = Vector2(299, 325)
+position = Vector2(352, 325)
 kind = "skeleton"
 max_health = 5.62
 attack_damage = 2.0
-patrol_min_x = 276
+patrol_min_x = 322
 patrol_max_x = 396
 
 [node name="Enemy1" parent="." instance=ExtResource("enemy")]

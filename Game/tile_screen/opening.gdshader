@@ -5,8 +5,11 @@ void fragment(){
 	vec2 p=UV*vec2(480.,270.);
 	float t=progress;
 	float sky=smoothstep(.12,.47,t);
-	float logo=smoothstep(.41,.77,t);
-	float mask=1.-smoothstep(.76,1.,length((p-vec2(240.,74.))/vec2(148.,104.)));
+	float logo=smoothstep(.27,.76,t);
+	// The artwork includes the letters. Fade warm pigments over the original cool shadows.
+	float band = smoothstep(110.,147.,p.x)*(1.-smoothstep(333.,370.,p.x))*(1.-smoothstep(120.,145.,p.y));
+	float pigment = smoothstep(.015,.16,COLOR.r-COLOR.b*.68);
+	float mask = band*pigment;
 	float altar=distance(p,vec2(416.,208.));
 	if(style==2){
 		sky=max(smoothstep(.08,.25,t)*(1.-smoothstep(14.,57.,altar)),smoothstep(.08,.4,t-altar*.00059));
@@ -20,5 +23,6 @@ void fragment(){
 		COLOR.rgb=mix(vec3(dot(COLOR.rgb,vec3(.21,.72,.07)))*.52,COLOR.rgb,smoothstep(.36,.7,t));
 	}
 	if(style==5){sky=smoothstep(.0,.53,t);logo=smoothstep(.09,.64,t);}
-	COLOR.rgb*=mix(sky,logo,mask);
+	vec3 backdrop = min(COLOR.rgb,vec3(.045,.069,.087)) + COLOR.rgb*.065;
+	COLOR.rgb = mix(COLOR.rgb*sky, backdrop*sky + (COLOR.rgb-backdrop)*logo,mask);
 }

@@ -43,7 +43,7 @@ func _process(dt):
 	if not visible:return
 	clock+=dt
 	for i in range(rows.size()):
-		amount[i]=move_toward(amount[i],float(i==sel and focus<4),dt*6)
+		amount[i]=move_toward(amount[i],float(i==sel),dt*6)
 	queue_redraw()
 
 func slot(i:int)->Rect2:
@@ -55,14 +55,19 @@ func box(i:int)->Rect2:
 	match mode:
 		0:
 			if i<4:return slot(i)
-			return Rect2(44 if i==4 else 298,236,138,25)
+			if i==7:return Rect2(174,235,132,26)
+			return Rect2(24+(i-4)*147,235,139,26)
 		1:return Rect2(115,61+i*28,250,22)
 		2:return Rect2(165,234,150,26)
 		_:return Rect2(116+i*131,155,117,26)
 
 func active()->Array:
 	match mode:
-		0:return [0,1,2,3,4,5] if not rows[sel].data.is_empty() or rows[sel].bad else [0,1,2,3,4]
+		0:
+			if focus<4: return [0,1,2,3,7]
+			if rows[sel].bad: return [5,6]
+			if rows[sel].data.is_empty(): return [4,5]
+			return [4,5,6]
 		1:return [0,1,2,3,4,5]
 		2:return [0]
 		_:return [0,1]
@@ -76,7 +81,7 @@ func point(i):
 	AudioManager.play_ui(AudioManager.ui_hover)
 
 func cancel():
-	if mode==3:
+	if mode==3 or (mode==0 and focus>=4 and focus!=7):
 		mode=0
 		focus=sel
 	else:
@@ -90,16 +95,20 @@ func accept():
 			notice="Jornada excluída." if SaveManager.erase_slot(sel) else "Não foi possível excluir."
 			refresh()
 		cancel()
-	elif mode==0 and focus==5:
-		mode=3
-		focus=0
-	elif mode==0 and focus<4:
-		if rows[sel].bad:
-			notice="Sem cópia válida."
-			return
-		locked=true
-		launch.emit(sel,rows[sel].data.is_empty())
-	elif mode!=1 or focus==5:cancel()
+	elif mode==0:
+		match focus:
+			4:
+				locked=true
+				launch.emit(sel,rows[sel].data.is_empty())
+			5,7:
+				cancel()
+			6:
+				mode=3
+				focus=0
+			_:
+				focus=5 if rows[sel].bad else 4
+	else:
+		cancel()
 
 func _input(e):
 	if not visible or locked or e.is_echo():return
@@ -112,6 +121,13 @@ func _input(e):
 		e=mapped
 	var choices:=active()
 	if e is InputEventMouseMotion or e is InputEventMouseButton:
+		if mode==0 and focus>=4 and focus!=7 and e is InputEventMouseButton and e.pressed and e.button_index==1:
+			for index in range(4):
+				if slot(index).has_point(e.position):
+					point(index)
+					accept()
+					get_viewport().set_input_as_handled()
+					return
 		for i in choices:
 			if not box(i).has_point(e.position):continue
 			point(i)
@@ -132,8 +148,8 @@ func _input(e):
 	elif dx or dy:
 		if mode==0 and SaveManager.layout_id==6 and focus<4 and dy and focus+dy*2 in range(4):point(focus+dy*2)
 		else:point(choices[posmod(choices.find(focus)+dx+dy,choices.size())])
-	elif mode==0 and e is InputEventKey and e.pressed and e.keycode==KEY_DELETE and 5 in choices:
-		focus=5
+	elif mode==0 and e is InputEventKey and e.pressed and e.keycode==KEY_DELETE and 6 in choices:
+		focus=6
 		accept()
 	else:return
 	get_viewport().set_input_as_handled()
@@ -191,12 +207,14 @@ func _draw():
 	rule(center+90,20,64)
 	label("Suas Jornadas",center-90,27,180,21,GOLD)
 	for i in range(rows.size()):card(i,style)
-	action(4,"Voltar")
-	if 5 in active():action(5,"Excluir jornada")
-	var msg=notice
-	if msg=="":
-		msg="Sem recuperação" if rows[sel].bad else ("Iniciar" if rows[sel].data.is_empty() else "Continuar")
-	label(msg,160,253,160,11,GOLD)
+	if focus<4 or focus==7:
+		action(7,"Voltar")
+	else:
+		if not rows[sel].bad:
+			action(4,"Iniciar jornada" if rows[sel].data.is_empty() else "Jogar")
+		action(5,"Voltar")
+		if 6 in active(): action(6,"Excluir jornada")
+	if notice!="": label(notice,15,253,154,11,GOLD)
 
 func card(i,style):
 	var r:=slot(i)

@@ -42,7 +42,7 @@ gradient = SubResource("mist_gradient")
 width = 256
 height = 128
 fill_from = Vector2(0, 0)
-fill_to = Vector2(0, 1)
+fill_to = Vector2(0, 0.558140)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7jd6w"]
 blend_mode = 1
@@ -143,8 +143,8 @@ texture_filter = 1
 
 [node name="ForestMist" type="Sprite2D" parent="."]
 z_index = -5
-position = Vector2(672, 216)
-scale = Vector2(5.25, 1.5)
+position = Vector2(672, 292.0)
+scale = Vector2(5.3125, 2.6875)
 texture = SubResource("mist")
 
 [node name="LightShaft0" type="Sprite2D" parent="."]

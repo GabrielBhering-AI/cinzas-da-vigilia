@@ -246,6 +246,7 @@ func _ready() -> void:
 	phase_fx = PHASE_FX.new()
 	add_child(phase_fx)
 	phase_fx.bind_skin(sprite)
+	phase_fx.prepare_king()
 	phase_fx.center = Vector2((combat_wall_left+combat_wall_right)*.5,ground_y)
 	phase_fx.floor_y = ground_y
 	soul_fx = PHASE_FX.new()
@@ -1126,6 +1127,7 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	var multiplier := 1.0 if vulnerable else armor_multiplier
 	var essence_old_hp := hp
 	hp = maxf(0.0, hp - maxf(hit.damage, 0.0) * multiplier)
+	if is_zero_approx(hp): hp = 0.0
 	# A very large hit cannot skip an entire phase. Normal hits keep their overflow.
 	if announced_stage == 1 and hp <= max_hp * STAGE_3_THRESHOLD:
 		hp = max_hp * STAGE_2_THRESHOLD
@@ -2082,7 +2084,7 @@ func _draw_final_blast(at: Vector2, a: float) -> void:
 	# A white-hot central burst, capped to the dangerous area.
 	var burst_size := Vector2(minf(rect.size.x,196.0),minf(rect.size.y,184.0))
 	var burst_at := Vector2(rect.get_center().x,clampf(at.y,rect.position.y+burst_size.y*0.5,rect.end.y-burst_size.y*0.5))
-	_atlas(V14_BLAST,Vector2(128,128),mini(17,int(elapsed_blast*18.0)),Rect2(burst_at-burst_size*0.5,burst_size),Color(1,1,1,fade))
+	_atlas(V14_BLAST,Vector2(128,128),mini(17,int(elapsed_blast*18.0)),Rect2(burst_at-burst_size*0.5,burst_size),Color(1,1,1,fade*Preferences.flash))
 
 func _draw_eclipse(at: Vector2, a: float) -> void:
 	# A rotating, textured accretion disk rather than flat circles and straight spokes.
@@ -2107,7 +2109,7 @@ func _draw_eclipse(at: Vector2, a: float) -> void:
 		var u: float = smoothstep(0.0,0.22,t)
 		var fade: float = 1.0-smoothstep(0.12,0.60,t)
 		var size_fx := lerpf(25.0,176.0,u)
-		_atlas(V14_IMPLOSION,Vector2(128,128),mini(20,int(t/0.6*21)),Rect2(at-Vector2.ONE*size_fx*0.5,Vector2.ONE*size_fx),Color(1,1,1,fade))
+		_atlas(V14_IMPLOSION,Vector2(128,128),mini(20,int(t/0.6*21)),Rect2(at-Vector2.ONE*size_fx*0.5,Vector2.ONE*size_fx),Color(1,1,1,fade*Preferences.flash))
 		for j in range(36):
 			var angle := j*2.399
 			var v := Vector2.from_angle(angle)

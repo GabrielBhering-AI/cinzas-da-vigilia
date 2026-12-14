@@ -84,17 +84,18 @@ func can_open() -> bool:
 	return is_instance_valid(p) and p.hp > 0.0 and not p.is_boss_transition_locked() and not is_instance_valid(p.game_over_instance)
 
 func _input(event: InputEvent) -> void:
+	if Preferences.visible:return
 	if PlayerStatus.opened: return
-	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_J or event.keycode == KEY_J):
+	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.is_action_pressed("journal")):
 		get_viewport().set_input_as_handled()
 		show_memories()
 		return
-	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_I or event.keycode == KEY_I):
+	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.is_action_pressed("inventory")):
 		get_viewport().set_input_as_handled()
 		show_status()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_M or event.keycode == KEY_M:
+		if event.is_action_pressed("map"):
 			if owns_pause:
 				get_viewport().set_input_as_handled()
 				_close(true)

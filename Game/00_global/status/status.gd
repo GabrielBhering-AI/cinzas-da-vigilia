@@ -11,6 +11,7 @@ func _ready() -> void:
 	panel.hide()
 	SceneManager.load_scene_started.connect(_transition)
 func _input(event: InputEvent) -> void:
+	if Preferences.visible:return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and opened:
 		var p: Vector2 = event.position * Vector2(480,270) / panel.size
 		if Rect2(341,43,124,24).has_point(p):
@@ -24,15 +25,15 @@ func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo: return
 	var key: int = event.physical_keycode if event.physical_keycode!=0 else event.keycode
 	if opened:
-		if key == KEY_J:
+		if event.is_action_pressed("journal"):
 			get_viewport().set_input_as_handled()
 			_close(false)
 			Memories.open_journal()
 			return
 		get_viewport().set_input_as_handled()
-		if key == KEY_M: _show_map()
-		elif key in [KEY_I,KEY_ESCAPE]: _close(true)
-	elif key==KEY_I and WorldMap.can_open():
+		if event.is_action_pressed("map"): _show_map()
+		elif event.is_action_pressed("inventory") or key==KEY_ESCAPE: _close(true)
+	elif event.is_action_pressed("inventory") and WorldMap.can_open():
 		get_viewport().set_input_as_handled()
 		_open()
 func _open() -> void:

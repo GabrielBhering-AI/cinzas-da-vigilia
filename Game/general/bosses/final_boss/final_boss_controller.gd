@@ -220,7 +220,7 @@ func _process(delta: float) -> void:
 	else:
 		shake_phase += delta
 		var envelope := minf(1.0, shake_left / minf(0.65,shake_duration))
-		shake_camera.offset = saved_offset + Vector2(sin(shake_phase * 107.0), cos(shake_phase * 83.0)) * shake_strength * envelope
+		shake_camera.offset = saved_offset + Vector2(sin(shake_phase * 107.0), cos(shake_phase * 83.0)) * shake_strength * envelope * Preferences.shake
 
 func _play_throne_cues(previous: float, current: float) -> void:
 	# Same clock as the visual effects; no separate approximate audio timers.

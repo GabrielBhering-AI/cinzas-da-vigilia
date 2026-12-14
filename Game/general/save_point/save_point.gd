@@ -11,12 +11,14 @@ func _ready() -> void:
 
 
 func _on_player_entered(_n: Node2D) -> void:
+	if not _n is Player: return
 	if Messages.player_interacted.is_connected(_on_player_interacted): return
 	Messages.player_interacted.connect(_on_player_interacted)
 	Messages.input_hint_changed.emit("interact")
 
 
 func _on_player_exited(_n: Node2D) -> void:
+	if not _n is Player: return
 	if not Messages.player_interacted.is_connected(_on_player_interacted): return
 	Messages.player_interacted.disconnect(_on_player_interacted)
 	Messages.input_hint_changed.emit("")
@@ -24,6 +26,8 @@ func _on_player_exited(_n: Node2D) -> void:
 
 func _on_player_interacted(_player: Player) -> void:
 
+	if _player.hp<=0 or not area_2d.overlaps_body(_player) or SceneManager.is_transitioning: return
+	if animation_player.is_playing() and animation_player.current_animation=="game_saved":return
 	# Recupera a vida primeiro
 	Messages.player_healed.emit(999)
 	_player.refill_heals()

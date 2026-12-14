@@ -255,7 +255,7 @@ func _update_shake(delta: float) -> void:
 	# Preserva o offset original da camera.
 	base_offset = camera.offset
 
-	applied_offset = sample_offset * strength
+	applied_offset = sample_offset * strength * Preferences.shake
 
 	camera.offset = base_offset + applied_offset
 

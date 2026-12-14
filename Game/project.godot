@@ -29,6 +29,7 @@ WorldMap="*res://00_global/world_map/world_map.gd"
 PlayerStatus="*res://00_global/status/status.gd"
 Memories="*res://00_global/lore/memories.gd"
 CursorPolicy="*res://00_global/cursor_policy.gd"
+Preferences="*res://00_global/preferences.gd"
 
 [display]
 
@@ -38,7 +39,6 @@ window/size/mode=3
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"
-window/stretch/aspect="ignore"
 
 [global_group]
 

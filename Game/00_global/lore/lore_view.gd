@@ -101,8 +101,8 @@ func draw_intro() -> void:
 	var a := clampf(manager.elapsed/0.65,0,1) * clampf((manager.page_length()-manager.elapsed)/0.65,0,1)
 	var color := RED if manager.page in [2,7] else CREAM
 	if manager.ending_active: color = Color("d4ceca").lerp(Color("ffdda5"),manager.heat)
-	wrap_text(str(manager.narration[manager.page]),Rect2(62,74,356,112),15,Color(color,a),true,true)
-	draw_string(TITLE,Vector2(22,250),"E  •  AVANÇAR",HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
+	wrap_text(str(manager.narration[manager.page]),Rect2(62,74,356,112),17 if Preferences.values[7] else 15,Color(color,a),true,true)
+	draw_string(TITLE,Vector2(22,250),Preferences.display_text("E  •  AVANÇAR"),HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
 	if manager.skip_hint_time > 0.0:
 		var opacity := clampf(manager.skip_hint_time*2.0,0.0,1.0)
 		var text_color := Color(GOLD,opacity)
@@ -328,7 +328,7 @@ func draw_reading() -> void:
 	ornament(98)
 	wrap_text(str(manager.ENTRIES[manager.selected][4]),Rect2(78,105,324,92),13,CREAM,true,true)
 	center_text("Memórias recuperadas  %02d / 14" % manager.found_count(),204,10,MUTED)
-	center_text("E / ENTER  •  CONTINUAR",226,12,GOLD)
+	center_text(Preferences.display_text("E / ENTER  •  CONTINUAR"),226,12,GOLD)
 
 func draw_journal() -> void:
 	draw_rect(Rect2(0,0,480,270),Color("100e13"))

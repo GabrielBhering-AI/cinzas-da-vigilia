@@ -277,7 +277,7 @@ func _update_lighting(dim: float, flash: float) -> void:
 	lighting_material.set_shader_parameter("radius", maxf(0.01, spotlight_radius))
 	lighting_material.set_shader_parameter("darkness", dim)
 	lighting_rect.visible = dim > 0.001
-	flash_rect.color = Color(1.0, 0.53, 0.17, flash)
+	flash_rect.color = Color(1.0, 0.53, 0.17, flash*Preferences.flash)
 	flash_rect.visible = flash > 0.001
 
 

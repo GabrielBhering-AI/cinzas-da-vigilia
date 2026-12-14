@@ -23,6 +23,7 @@ func _update_cursor() -> void:
 				if is_instance_valid(menu) and menu.visible and not menu.is_queued_for_deletion():
 					show_cursor = true
 					break
+	if Preferences.visible or (SaveManager.has_node("Review") and SaveManager.get_node("Review").panel.visible):show_cursor=true
 	var target := Input.MOUSE_MODE_VISIBLE if show_cursor else Input.MOUSE_MODE_HIDDEN
 	if Input.mouse_mode != target:
 		Input.mouse_mode = target

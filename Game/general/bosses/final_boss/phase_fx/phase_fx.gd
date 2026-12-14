@@ -17,6 +17,42 @@ func _ready() -> void:
 		catalog = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"index.json"))
 		scenarios = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"scenarios.json"))
 
+# Prefetch the original atlases in the background, one request at a time.
+# A phase can still start immediately if a very fast run outruns this queue.
+var pending_keys: Array[String] = []
+var loading_key := ""
+
+func prepare_king() -> void:
+	for group in ["3","4","5"]:
+		for spec in scenarios[group].fx:
+			var layers: Array = spec.get("parts",["ground","behind","front","glow"]) if spec.layer else ["combined"]
+			for part in layers:
+				var key := String(spec.n)+"_"+String(part)
+				if catalog.has(key) and not textures.has(key) and not pending_keys.has(key):
+					pending_keys.append(key)
+	set_process(true)
+
+func _process(_delta: float) -> void:
+	if not loading_key.is_empty():
+		var path := ROOT+loading_key+".png"
+		var state := ResourceLoader.load_threaded_get_status(path)
+		if state == ResourceLoader.THREAD_LOAD_IN_PROGRESS: return
+		if state == ResourceLoader.THREAD_LOAD_LOADED:
+			textures[loading_key]=ResourceLoader.load_threaded_get(path)
+		loading_key=""
+	while not pending_keys.is_empty():
+		var key: String = pending_keys.pop_front()
+		if textures.has(key): continue
+		if ResourceLoader.load_threaded_request(ROOT+key+".png","Texture2D")==OK:
+			loading_key=key
+			return
+	set_process(false)
+
+func _exit_tree() -> void:
+	if not loading_key.is_empty():
+		ResourceLoader.load_threaded_get(ROOT+loading_key+".png")
+		loading_key=""
+
 func bind_skin(sprite: CanvasItem) -> void:
 	finish_material = ShaderMaterial.new()
 	finish_material.shader = FINISH
@@ -118,6 +154,6 @@ func tick(t: float, at_boss: Vector2) -> void:
 		node.global_position = at+Vector2(float(spec.x),float(spec.y))
 		var alpha: float = float(spec.a)*smoothstep(0.0,.13,local)*smoothstep(0.0,.33,dur-local)
 		if spec.get("hold",false): alpha = float(spec.a)*smoothstep(0.0,.35,local)
-		if item.part == "glow": alpha *= .48
-		if item.part == "front": alpha *= .86
+		if item.part == "glow": alpha *= .48 * Preferences.flash
+		if item.part == "front": alpha *= .86 * lerpf(.55,1.0,Preferences.flash)
 		node.modulate.a = alpha

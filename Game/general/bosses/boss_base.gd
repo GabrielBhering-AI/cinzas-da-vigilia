@@ -215,6 +215,7 @@ func _on_damage_taken(hit: AttackArea) -> void:
 		0.0,
 		hp - maxf(0.0, hit.damage)
 	)
+	if is_zero_approx(hp): hp = 0.0
 	hit.confirm_enemy_damage(self, essence_old_hp - hp)
 
 	health_bar.value = hp

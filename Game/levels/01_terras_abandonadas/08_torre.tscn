@@ -135,7 +135,7 @@ position = Vector2(1412, 101)
 [node name="Enemy0" parent="." unique_id=1341905580 instance=ExtResource("enemy")]
 position = Vector2(336, 389)
 kind = "hound"
-patrol_min_x = 270.0
+patrol_min_x = 303.0
 guardian_id = ""
 max_health = 2.4
 attack_damage = 1.25

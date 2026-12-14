@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(p) and message_time <= 0.0:
 		var near := absf(p.global_position.x - global_position.x) < 28.0 and absf(p.global_position.y - global_position.y) < 38.0
 		prompt.visible = near
-		prompt.text = ("[E] " if near and not active else "") + ("Ativada" if active else lever_name)
+		prompt.text = (Preferences.display_text("[E] ") if near and not active else "") + ("Ativada" if active else lever_name)
 	queue_redraw()
 
 func _draw() -> void:

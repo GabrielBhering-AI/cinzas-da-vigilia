@@ -133,7 +133,7 @@ func _draw_prompt() -> void:
 	var known: bool = manager.found(memory_id)
 	var style: int = clampi(manager.marker_style, 1, MARKERS.size())
 	var height: float = 42.0 if style == 41 else float(MARKERS[style-1].get_height())
-	var msg := "E  •  " + ("Reler memória" if known else "Ler vestígio")
+	var msg := str(Preferences.display_text("E  •  ")) + ("Reler memória" if known else "Ler vestígio")
 	var w := FONT.get_string_size(msg,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x
 	var y := -maxf(height+19.0,58.0)
 	var bounds := Rect2(-w/2-5,y-2,w+10,14)

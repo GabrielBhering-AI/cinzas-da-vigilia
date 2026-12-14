@@ -177,7 +177,7 @@ func _process(delta: float) -> void:
 	ornaments.queue_redraw()
 	if elapsed >= 0.7:
 		can_close = true
-		continue_label.text = "[E]  CONTINUAR"
+		continue_label.text = Preferences.display_text("[E]  CONTINUAR")
 
 func _input(event: InputEvent) -> void:
 	if root == null or not root.visible: return
