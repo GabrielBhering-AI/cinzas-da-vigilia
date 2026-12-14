@@ -1,0 +1,352 @@
+[gd_scene format=4 uid="uid://cvl5t6axrvl71"]
+
+[ext_resource type="Script" uid="uid://dncm1bg2vgv7o" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="Script" uid="uid://dbdx2xfj0jnk4" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://tests/enemy_lab/animated_enemy.tscn" id="enemy"]
+[ext_resource type="FontFile" uid="uid://8t2iq4bi2iko" path="res://general/fonts/alagard.ttf" id="font"]
+[ext_resource type="AudioStream" uid="uid://1q463o5r16l6" path="res://audio/music/forest_01.ogg" id="forest"]
+[ext_resource type="PackedScene" uid="uid://bgwyguonabnc3" path="res://levels/props/hazard_area.tscn" id="hazard"]
+[ext_resource type="Texture2D" uid="uid://clnfwb1s4xlt4" path="res://levels/tilesets/sprites/light_stream.jpg" id="light"]
+[ext_resource type="Script" uid="uid://emo5v6ssqb01" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="PackedScene" uid="uid://28f38bmicoga" path="res://levels/props/plant.tscn" id="plant"]
+[ext_resource type="Script" uid="uid://bgcae7ognd62c" path="res://levels/01_terras_abandonadas/region_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/slime_carmesim.tscn" id="slime"]
+[ext_resource type="PackedScene" uid="uid://do3jc5t4ms0qe" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="TileSet" uid="uid://c0vw70vbgxd6o" path="res://levels/tilesets/forgotten_forest_editavel.tres" id="tile"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="Texture2D" uid="uid://c25qd6h5vi35s" path="res://levels/01_terras_abandonadas/art/v71/03_trilha_sky.png" id="v71sky"]
+[ext_resource type="Texture2D" uid="uid://b8q8dpjw4tkbt" path="res://levels/01_terras_abandonadas/art/v71/03_trilha_trees0.png" id="v71tree0"]
+[ext_resource type="Texture2D" uid="uid://d2qujmnq2hcww" path="res://levels/01_terras_abandonadas/art/v71/03_trilha_trees1.png" id="v71tree1"]
+[ext_resource type="Texture2D" uid="uid://cufjqqekulusw" path="res://levels/01_terras_abandonadas/art/v71/03_trilha_trees2.png" id="v71tree2"]
+[ext_resource type="Texture2D" uid="uid://b6emqtdkphmr4" path="res://levels/01_terras_abandonadas/art/v71/03_trilha_trees3.png" id="v71tree3"]
+[ext_resource type="Texture2D" uid="uid://dn1erifpfnnn4" path="res://levels/01_terras_abandonadas/art/v72/stone_door.png" id="v74door"]
+
+[sub_resource type="Gradient" id="mist_gradient"]
+colors = PackedColorArray(0.3, 0.48, 0.5, 0, 0.3, 0.48, 0.5, 0.36)
+
+[sub_resource type="GradientTexture2D" id="mist"]
+gradient = SubResource("mist_gradient")
+width = 256
+height = 128
+fill_to = Vector2(0, 0.558140)
+
+[sub_resource type="CanvasItemMaterial" id="shafts"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7jd6w"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_08onm"]
+colors = PackedColorArray(0.68, 0.87, 0.67, 0.55, 0.72156864, 1, 0.53333336, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dsvoc"]
+gradient = SubResource("Gradient_08onm")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_8sv46"]
+offsets = PackedFloat32Array(0, 0.3618421, 0.6513158, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_72pnk"]
+gradient = SubResource("Gradient_8sv46")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3ql4l"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(688, 224, 1)
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 24.0
+gravity = Vector3(0, -1.5, 0)
+scale_min = 0.2
+scale_max = 0.45
+color_ramp = SubResource("GradientTexture1D_72pnk")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+turbulence_enabled = true
+turbulence_influence_max = 0.19000001
+
+[node name="ForestRoom" type="Node2D" unique_id=712722235]
+script = ExtResource("room")
+room_title = "Trilha dos Espinhos"
+room_subtitle = "Terras Abandonadas"
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=1254923655]
+z_index = 25
+script = ExtResource("bounds")
+width = 1376
+height = 448
+
+[node name="Sky" type="Parallax2D" parent="." unique_id=208235823]
+z_index = -30
+scroll_scale = Vector2(0, 1)
+
+[node name="SkyArt" type="Sprite2D" parent="Sky" unique_id=432739191]
+texture_filter = 1
+position = Vector2(-512, -256)
+texture = ExtResource("v71sky")
+centered = false
+
+[node name="Trees0" type="Parallax2D" parent="." unique_id=1819269646]
+z_index = -25
+scroll_scale = Vector2(0.16, 1)
+
+[node name="TreesArt" type="Sprite2D" parent="Trees0" unique_id=933417950]
+texture_filter = 1
+position = Vector2(-512, -256)
+texture = ExtResource("v71tree0")
+centered = false
+
+[node name="Trees1" type="Parallax2D" parent="." unique_id=1485385666]
+z_index = -24
+scroll_scale = Vector2(0.3, 1)
+
+[node name="TreesArt" type="Sprite2D" parent="Trees1" unique_id=254513928]
+texture_filter = 1
+position = Vector2(-512, -256)
+texture = ExtResource("v71tree1")
+centered = false
+
+[node name="Trees2" type="Parallax2D" parent="." unique_id=1345836644]
+z_index = -23
+scroll_scale = Vector2(0.46, 1)
+
+[node name="TreesArt" type="Sprite2D" parent="Trees2" unique_id=1934216895]
+texture_filter = 1
+position = Vector2(-512, -256)
+texture = ExtResource("v71tree2")
+centered = false
+
+[node name="Trees3" type="Parallax2D" parent="." unique_id=529221982]
+z_index = -22
+scroll_scale = Vector2(0.62, 1)
+
+[node name="TreesArt" type="Sprite2D" parent="Trees3" unique_id=455830792]
+texture_filter = 1
+position = Vector2(-512, -256)
+texture = ExtResource("v71tree3")
+centered = false
+
+[node name="ForestMist" type="Sprite2D" parent="." unique_id=979956845]
+z_index = -5
+position = Vector2(688, 292.0)
+scale = Vector2(5.4375, 2.6875)
+texture = SubResource("mist")
+
+[node name="LightShaft0" type="Sprite2D" parent="." unique_id=842866578]
+modulate = Color(0.62, 0.78, 0.72, 0.13)
+z_index = 3
+material = SubResource("shafts")
+position = Vector2(192, -64)
+rotation = 0.36
+scale = Vector2(0.34, 0.86)
+texture = ExtResource("light")
+offset = Vector2(0, 256)
+
+[node name="LightShaft1" type="Sprite2D" parent="." unique_id=197136293]
+modulate = Color(0.62, 0.78, 0.72, 0.13)
+z_index = 3
+material = SubResource("shafts")
+position = Vector2(640, -64)
+rotation = 0.36
+scale = Vector2(0.34, 0.86)
+texture = ExtResource("light")
+offset = Vector2(0, 256)
+
+[node name="LightShaft2" type="Sprite2D" parent="." unique_id=1691860362]
+modulate = Color(0.62, 0.78, 0.72, 0.13)
+z_index = 3
+material = SubResource("shafts")
+position = Vector2(1088, -64)
+rotation = 0.36
+scale = Vector2(0.34, 0.86)
+texture = ExtResource("light")
+offset = Vector2(0, 256)
+
+[node name="LevelTileMaps" type="Node2D" parent="." unique_id=268130033]
+
+[node name="TileMapLayer_Preenchimento" type="TileMapLayer" parent="LevelTileMaps" unique_id=1360795328]
+tile_map_data = PackedByteArray("AAAgAAcAAAACAAEAAAAhAAcAAAADAAEAAAAiAAcAAAABAAEAAAAKAAgAAAADAAEAAAALAAgAAAABAAEAAAAMAAgAAAACAAEAAAAYAAgAAAACAAEAAAAZAAgAAAADAAEAAAAaAAgAAAABAAEAAAAbAAgAAAACAAEAAAAgAAgAAAABAAIAAAAhAAgAAAACAAIAAAAiAAgAAAADAAIAAAAnAAgAAAACAAEAAAAoAAgAAAADAAEAAAApAAgAAAABAAEAAAAqAAgAAAACAAEAAAAAAAkAAAABAAEAAAABAAkAAAACAAEAAAACAAkAAAADAAEAAAADAAkAAAABAAEAAAAEAAkAAAACAAEAAAAFAAkAAAADAAEAAAAGAAkAAQAEAAEAAAAJAAkAAQAAAAIAAAAKAAkAAAACAAIAAAALAAkAAAADAAIAAAAMAAkAAAABAAIAAAANAAkAAQAEAAIAAAAQAAkAAQAAAAEAAAARAAkAAAADAAEAAAASAAkAAAABAAEAAAATAAkAAAACAAEAAAAUAAkAAQAEAAEAAAAXAAkAAQAAAAIAAAAYAAkAAAABAAIAAAAZAAkAAAACAAIAAAAaAAkAAAADAAIAAAAbAAkAAAABAAIAAAAcAAkAAQAEAAIAAAAfAAkAAQAAAAIAAAAgAAkAAAADAAIAAAAhAAkAAAABAAIAAAAiAAkAAAACAAIAAAAjAAkAAQAEAAIAAAAmAAkAAQAAAAIAAAAnAAkAAAABAAIAAAAoAAkAAAACAAIAAAApAAkAAAADAAIAAAAqAAkAAAABAAIAAAAAAAoAAAADAAIAAAABAAoAAAABAAIAAAACAAoAAAACAAIAAAADAAoAAAADAAIAAAAEAAoAAAABAAIAAAAFAAoAAAACAAIAAAAKAAoAAAABAAIAAAALAAoAAAACAAIAAAAMAAoAAAADAAIAAAARAAoAAAACAAIAAAASAAoAAAADAAIAAAATAAoAAAABAAIAAAAYAAoAAAADAAIAAAAZAAoAAAABAAIAAAAaAAoAAAACAAIAAAAbAAoAAAADAAIAAAAgAAoAAAACAAIAAAAhAAoAAAADAAIAAAAiAAoAAAABAAIAAAAnAAoAAAADAAIAAAAoAAoAAAABAAIAAAApAAoAAAACAAIAAAAqAAoAAAADAAIAAAAAAAsAAAACAAIAAAABAAsAAAADAAIAAAACAAsAAAABAAIAAAADAAsAAAACAAIAAAAEAAsAAAADAAIAAAAFAAsAAAABAAIAAAAKAAsAAAADAAIAAAALAAsAAAABAAIAAAAMAAsAAAACAAIAAAARAAsAAAABAAIAAAASAAsAAAACAAIAAAATAAsAAAADAAIAAAAYAAsAAAACAAIAAAAZAAsAAAADAAIAAAAaAAsAAAABAAIAAAAbAAsAAAACAAIAAAAgAAsAAAABAAIAAAAhAAsAAAACAAIAAAAiAAsAAAADAAIAAAAnAAsAAAACAAIAAAAoAAsAAAADAAIAAAApAAsAAAABAAIAAAAqAAsAAAACAAIAAAAAAAwAAAABAAIAAAABAAwAAAACAAIAAAACAAwAAAADAAIAAAADAAwAAAABAAIAAAAEAAwAAAACAAIAAAAFAAwAAAADAAIAAAAKAAwAAAACAAIAAAALAAwAAAADAAIAAAAMAAwAAAABAAIAAAARAAwAAAADAAIAAAASAAwAAAABAAIAAAATAAwAAAACAAIAAAAYAAwAAAABAAIAAAAZAAwAAAACAAIAAAAaAAwAAAADAAIAAAAbAAwAAAABAAIAAAAgAAwAAAADAAIAAAAhAAwAAAABAAIAAAAiAAwAAAACAAIAAAAnAAwAAAABAAIAAAAoAAwAAAACAAIAAAApAAwAAAADAAIAAAAqAAwAAAABAAIAAAAAAA0AAAADAAIAAAABAA0AAAABAAIAAAACAA0AAAACAAIAAAADAA0AAAADAAIAAAAEAA0AAAABAAIAAAAFAA0AAAACAAIAAAAKAA0AAAABAAIAAAALAA0AAAACAAIAAAAMAA0AAAADAAIAAAARAA0AAAACAAIAAAASAA0AAAADAAIAAAATAA0AAAABAAIAAAAYAA0AAAADAAIAAAAZAA0AAAABAAIAAAAaAA0AAAACAAIAAAAbAA0AAAADAAIAAAAgAA0AAAACAAIAAAAhAA0AAAADAAIAAAAiAA0AAAABAAIAAAAnAA0AAAADAAIAAAAoAA0AAAABAAIAAAApAA0AAAACAAIAAAAqAA0AAAADAAIAAAA=")
+tile_set = ExtResource("tile")
+
+[node name="TileMapLayer_Piso" type="TileMapLayer" parent="LevelTileMaps" unique_id=883397657]
+tile_map_data = PackedByteArray("AAAAAAgAAAABAAAAAAABAAgAAAACAAAAAAACAAgAAAADAAAAAAADAAgAAAABAAAAAAAEAAgAAAACAAAAAAAFAAgAAAADAAAAAAAGAAgAAAAEAAAAAAAGAAoAAAAEAAIAAAAGAAsAAAAEAAIAAAAGAAwAAAAEAAIAAAAGAA0AAAAEAAIAAAAHAAkAAAATAA0AAAAIAAkAAAAWAA0AAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAEAAAAJAAoAAAAAAAIAAAAJAAsAAAAAAAIAAAAJAAwAAAAAAAIAAAAJAA0AAAAAAAIAAAAKAAcAAAACAAAAAAALAAcAAAADAAAAAAAMAAcAAAABAAAAAAANAAcAAAAEAAAAAAANAAgAAAAEAAEAAAANAAoAAAAEAAIAAAANAAsAAAAEAAIAAAANAAwAAAAEAAIAAAANAA0AAAAEAAIAAAAOAAkAAAATAA0AAAAPAAkAAAAWAA0AAAAQAAgAAAAAAAAAAAAQAAoAAAAAAAIAAAAQAAsAAAAAAAIAAAAQAAwAAAAAAAIAAAAQAA0AAAAAAAIAAAARAAgAAAADAAAAAAASAAgAAAABAAAAAAATAAgAAAACAAAAAAAUAAgAAAAEAAAAAAAUAAoAAAAEAAIAAAAUAAsAAAAEAAIAAAAUAAwAAAAEAAIAAAAUAA0AAAAEAAIAAAAVAAkAAAATAA0AAAAWAAkAAAAWAA0AAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAEAAAAXAAoAAAAAAAIAAAAXAAsAAAAAAAIAAAAXAAwAAAAAAAIAAAAXAA0AAAAAAAIAAAAYAAcAAAABAAAAAAAZAAcAAAACAAAAAAAaAAcAAAADAAAAAAAbAAcAAAABAAAAAAAcAAcAAAAEAAAAAAAcAAgAAAAEAAEAAAAcAAoAAAAEAAIAAAAcAAsAAAAEAAIAAAAcAAwAAAAEAAIAAAAcAA0AAAAEAAIAAAAdAAkAAAATAA0AAAAeAAkAAAAWAA0AAAAfAAYAAAAAAAAAAAAfAAcAAAAAAAEAAAAfAAgAAAAAAAIAAAAfAAoAAAAAAAIAAAAfAAsAAAAAAAIAAAAfAAwAAAAAAAIAAAAfAA0AAAAAAAIAAAAgAAYAAAADAAAAAAAhAAYAAAABAAAAAAAiAAYAAAACAAAAAAAjAAYAAAAEAAAAAAAjAAcAAAAEAAEAAAAjAAgAAAAEAAIAAAAjAAoAAAAEAAIAAAAjAAsAAAAEAAIAAAAjAAwAAAAEAAIAAAAjAA0AAAAEAAIAAAAkAAkAAAATAA0AAAAlAAkAAAAWAA0AAAAmAAcAAAAAAAAAAAAmAAgAAAAAAAEAAAAmAAoAAAAAAAIAAAAmAAsAAAAAAAIAAAAmAAwAAAAAAAIAAAAmAA0AAAAAAAIAAAAnAAcAAAABAAAAAAAoAAcAAAACAAAAAAApAAcAAAADAAAAAAAqAAcAAAABAAAAAAA=")
+tile_set = ExtResource("tile")
+
+[node name="TileMapLayer_Detalhes" type="TileMapLayer" parent="LevelTileMaps" unique_id=2041355567]
+tile_set = ExtResource("tile")
+collision_enabled = false
+
+[node name="TileMapLayer_LimitesInvisiveis" type="TileMapLayer" parent="LevelTileMaps" unique_id=1779205158]
+visible = false
+tile_map_data = PackedByteArray("AAD///3/AAAEAAEAAAD///7/AAAEAAEAAAD/////AAAEAAEAAAD//wAAAAAEAAEAAAD//wEAAAAEAAEAAAD//wIAAAAEAAEAAAD//wMAAAAEAAEAAAD//wQAAAAEAAEAAAD//wUAAAAEAAEAAAD//wYAAAAEAAEAAAD//wcAAAAEAAEAAAD//wgAAAAEAAMAAAD//wkAAAAAAAEAAAD//woAAAAAAAEAAAD//wsAAAAAAAEAAAD//wwAAAAAAAEAAAD//w0AAAAAAAEAAAD//w4AAAAAAAEAAAD//w8AAAAAAAEAAAD//xAAAAAAAAEAAAAAAA4AAAABAAIAAAAAAA8AAAABAAIAAAAAABAAAAABAAIAAAABAA4AAAABAAIAAAABAA8AAAABAAIAAAABABAAAAABAAIAAAACAA4AAAABAAIAAAACAA8AAAABAAIAAAACABAAAAABAAIAAAADAA4AAAABAAIAAAADAA8AAAABAAIAAAADABAAAAABAAIAAAAEAA4AAAABAAIAAAAEAA8AAAABAAIAAAAEABAAAAABAAIAAAAFAA4AAAABAAIAAAAFAA8AAAABAAIAAAAFABAAAAABAAIAAAAGAA4AAAAEAAIAAAAGAA8AAAAEAAIAAAAGABAAAAAEAAIAAAAJAA4AAAAAAAIAAAAJAA8AAAAAAAIAAAAJABAAAAAAAAIAAAAKAA4AAAABAAIAAAAKAA8AAAABAAIAAAAKABAAAAABAAIAAAALAA4AAAABAAIAAAALAA8AAAABAAIAAAALABAAAAABAAIAAAAMAA4AAAABAAIAAAAMAA8AAAABAAIAAAAMABAAAAABAAIAAAANAA4AAAAEAAIAAAANAA8AAAAEAAIAAAANABAAAAAEAAIAAAAQAA4AAAAAAAIAAAAQAA8AAAAAAAIAAAAQABAAAAAAAAIAAAARAA4AAAABAAIAAAARAA8AAAABAAIAAAARABAAAAABAAIAAAASAA4AAAABAAIAAAASAA8AAAABAAIAAAASABAAAAABAAIAAAATAA4AAAABAAIAAAATAA8AAAABAAIAAAATABAAAAABAAIAAAAUAA4AAAAEAAIAAAAUAA8AAAAEAAIAAAAUABAAAAAEAAIAAAAXAA4AAAAAAAIAAAAXAA8AAAAAAAIAAAAXABAAAAAAAAIAAAAYAA4AAAABAAIAAAAYAA8AAAABAAIAAAAYABAAAAABAAIAAAAZAA4AAAABAAIAAAAZAA8AAAABAAIAAAAZABAAAAABAAIAAAAaAA4AAAABAAIAAAAaAA8AAAABAAIAAAAaABAAAAABAAIAAAAbAA4AAAABAAIAAAAbAA8AAAABAAIAAAAbABAAAAABAAIAAAAcAA4AAAAEAAIAAAAcAA8AAAAEAAIAAAAcABAAAAAEAAIAAAAfAA4AAAAAAAIAAAAfAA8AAAAAAAIAAAAfABAAAAAAAAIAAAAgAA4AAAABAAIAAAAgAA8AAAABAAIAAAAgABAAAAABAAIAAAAhAA4AAAABAAIAAAAhAA8AAAABAAIAAAAhABAAAAABAAIAAAAiAA4AAAABAAIAAAAiAA8AAAABAAIAAAAiABAAAAABAAIAAAAjAA4AAAAEAAIAAAAjAA8AAAAEAAIAAAAjABAAAAAEAAIAAAAmAA4AAAAAAAIAAAAmAA8AAAAAAAIAAAAmABAAAAAAAAIAAAAnAA4AAAABAAIAAAAnAA8AAAABAAIAAAAnABAAAAABAAIAAAAoAA4AAAABAAIAAAAoAA8AAAABAAIAAAAoABAAAAABAAIAAAApAA4AAAABAAIAAAApAA8AAAABAAIAAAApABAAAAABAAIAAAAqAA4AAAABAAIAAAAqAA8AAAABAAIAAAAqABAAAAABAAIAAAArAP3/AAAEAAEAAAArAP7/AAAEAAEAAAArAP//AAAEAAEAAAArAAAAAAAEAAEAAAArAAEAAAAEAAEAAAArAAIAAAAEAAEAAAArAAMAAAAEAAEAAAArAAQAAAAEAAEAAAArAAUAAAAEAAEAAAArAAYAAAAEAAEAAAArAAcAAAAAAAMAAAArAAgAAAAEAAEAAAArAAkAAAAEAAEAAAArAAoAAAAEAAEAAAArAAsAAAAEAAEAAAArAAwAAAAEAAEAAAArAA0AAAAEAAEAAAArAA4AAAAEAAEAAAArAA8AAAAEAAEAAAArABAAAAAEAAEAAAA=")
+tile_set = ExtResource("tile")
+
+[node name="PlayerSpawn" parent="." unique_id=1393262242 instance=ExtResource("spawn")]
+position = Vector2(48, 262)
+
+[node name="Door0" type="Node2D" parent="." unique_id=617233901]
+z_index = -3
+position = Vector2(48, 262)
+script = ExtResource("door")
+destination = "res://levels/01_terras_abandonadas/02_bosque.tscn"
+arrival_marker = "From_03_trilha"
+destination_label = "Bosque dos Ecos"
+blocked_label = "Bloqueada."
+
+[node name="DoorArt" type="Sprite2D" parent="Door0" unique_id=2067522851]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(-48, -96)
+texture = ExtResource("v74door")
+centered = false
+
+[node name="Prompt" type="Label" parent="Door0" unique_id=1428630558]
+z_index = 20
+offset_left = -95.0
+offset_top = -94.0
+offset_right = 95.0
+offset_bottom = -46.0
+theme_override_colors/font_color = Color(0.94, 0.88, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.05, 0.05, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="From_02_bosque" type="Marker2D" parent="." unique_id=1475540501]
+position = Vector2(60, 261)
+
+[node name="Enemy0" parent="." unique_id=1676613062 instance=ExtResource("enemy")]
+position = Vector2(368, 229)
+kind = "hound"
+guardian_id = ""
+patrol_min_x = -1.0
+death_blast_damage = 2.0
+max_health = 2.4
+attack_damage = 1.25
+chase_speed = 88.0
+
+[node name="Enemy1" parent="." unique_id=1846616817 instance=ExtResource("slime")]
+position = Vector2(592, 261)
+patrol_min_x = -1.0
+aggro_min_x = -1.0
+max_health = 1.8
+attack_damage = 1.0
+patrol_speed = 20.0
+chase_speed = 72.0
+
+[node name="Enemy2" parent="." unique_id=265752195 instance=ExtResource("slime")]
+position = Vector2(816, 229)
+patrol_min_x = -1.0
+aggro_min_x = -1.0
+max_health = 1.8
+attack_damage = 1.0
+patrol_speed = 26.0
+chase_speed = 72.0
+
+[node name="Enemy3" parent="." unique_id=625259837 instance=ExtResource("enemy")]
+position = Vector2(1296, 229)
+kind = "hound"
+guardian_id = ""
+patrol_min_x = -1.0
+death_blast_damage = 2.0
+max_health = 2.4
+attack_damage = 1.25
+chase_speed = 88.0
+
+[node name="Upgrade0" parent="." unique_id=1469842783 instance=ExtResource("upgrade")]
+position = Vector2(1328, 204)
+stat_kind = "damage"
+pickup_id = "v62_damage_02"
+campaign_region = 1
+
+[node name="Hazard0" parent="." unique_id=985917923 instance=ExtResource("hazard")]
+position = Vector2(264, 296)
+damage = 2.0
+
+[node name="Hazard7" parent="." unique_id=247717587 instance=ExtResource("hazard")]
+position = Vector2(896, 232)
+damage = 2.0
+
+[node name="Hazard8" parent="." unique_id=272328736 instance=ExtResource("hazard")]
+position = Vector2(640, 264)
+damage = 2.0
+
+[node name="Hazard9" parent="." unique_id=539620902 instance=ExtResource("hazard")]
+position = Vector2(416, 232)
+damage = 2.0
+
+[node name="Hazard11" parent="." unique_id=499026611 instance=ExtResource("hazard")]
+position = Vector2(488, 296)
+damage = 2.0
+
+[node name="Hazard10" parent="." unique_id=408028901 instance=ExtResource("hazard")]
+position = Vector2(176, 264)
+damage = 2.0
+
+[node name="Hazard1" parent="." unique_id=810819670 instance=ExtResource("hazard")]
+position = Vector2(1120, 200)
+damage = 2.0
+
+[node name="Hazard2" parent="." unique_id=771585283 instance=ExtResource("hazard")]
+position = Vector2(712, 296)
+damage = 2.0
+
+[node name="Hazard3" parent="." unique_id=391410094 instance=ExtResource("hazard")]
+position = Vector2(968, 296)
+damage = 2.0
+
+[node name="Hazard4" parent="." unique_id=1578522254 instance=ExtResource("hazard")]
+position = Vector2(1192, 296)
+damage = 2.0
+
+[node name="Prop1" parent="." unique_id=265849708 instance=ExtResource("plant")]
+position = Vector2(880, 230)
+
+[node name="Prop2" parent="." unique_id=1847330783 instance=ExtResource("plant")]
+position = Vector2(1040, 198)
+
+[node name="SceneMusic" type="Node" parent="." unique_id=563298621]
+script = ExtResource("music_script")
+music = ExtResource("forest")
+
+[node name="RoomBanner" type="CanvasLayer" parent="." unique_id=844930017]
+layer = 8
+
+[node name="Title" type="Label" parent="RoomBanner" unique_id=161859759]
+offset_left = 40.0
+offset_top = 45.0
+offset_right = 440.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="RoomBanner" unique_id=2051331375]
+offset_left = 40.0
+offset_top = 65.0
+offset_right = 440.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.85, 0.86, 0.77, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="ForestParticles" type="GPUParticles2D" parent="." unique_id=630647176]
+z_index = 3
+material = SubResource("CanvasItemMaterial_7jd6w")
+position = Vector2(688, 224)
+amount = 105
+texture = SubResource("GradientTexture2D_dsvoc")
+lifetime = 9.0
+preprocess = 7.0
+randomness = 0.83
+visibility_rect = Rect2(-788, -324, 1576, 648)
+process_material = SubResource("ParticleProcessMaterial_3ql4l")

@@ -1,0 +1,254 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/campaign_room.gd" id="room"]
+[ext_resource type="Script" path="res://general/scripts/level_bounds.gd" id="bounds"]
+[ext_resource type="PackedScene" path="res://general/player_spawn/player_spawn.tscn" id="spawn"]
+[ext_resource type="Script" path="res://levels/01_terras_abandonadas/region_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://general/save_point/save_point.tscn" id="save"]
+[ext_resource type="PackedScene" path="res://tests/enemy_lab/animated_enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://collectibles/progression/stat_upgrade_pickup.tscn" id="upgrade"]
+[ext_resource type="PackedScene" path="res://collectibles/abilities/ability_pickup.tscn" id="ability"]
+[ext_resource type="Script" path="res://audio/scene_music.gd" id="music_script"]
+[ext_resource type="AudioStream" path="res://audio/music/dungeon_01.ogg" id="dungeon"]
+[ext_resource type="FontFile" path="res://general/fonts/alagard.ttf" id="font"]
+[ext_resource type="TileSet" path="res://levels/02_dominio_do_eclipse/aqueduct_tiles_threshold.tres" id="tile"]
+[ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_lever.tscn" id="lever"]
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/aqueduct_spikes.gd" id="spikes_script"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_door.png" id="v74door"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_banner.png" id="banner"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_fern.png" id="fern"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_vine.png" id="vine"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_bridge.png" id="bridge"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/aqueduct_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/inferno_spike_native.png" id="spikes"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/barrel.png" id="barrel"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/crate.png" id="crate"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/bones.png" id="bones"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/wood_support.png" id="support"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/chain.png" id="chain"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/corrupt_veins.png" id="vein"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_inferno_184_184.png" id="arch_184"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/arch_inferno_168_168.png" id="arch_168"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_0.png" id="forest_bg_0"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_mountains.png" id="forest_bg_1"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_1.png" id="forest_bg_2"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_2.png" id="forest_bg_3"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_3.png" id="forest_bg_4"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_4.png" id="forest_bg_5"]
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/preview_fundos/10_mist.png" id="forest_bg_6"]
+
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/decoracoes/vitral_violeta.png" id="arena_glass"]
+
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/decoracoes/coluna_violeta.png" id="arena_column"]
+
+[ext_resource type="Texture2D" path="res://environment/salao_trono_carmesim/decoracoes/braseiro_violeta.png" id="arena_brazier"]
+
+[ext_resource type="Script" path="res://levels/02_dominio_do_eclipse/forge_ambient.gd" id="forge_fx"]
+
+[ext_resource type="Texture2D" path="res://levels/02_dominio_do_eclipse/art/vitral_embutido_violeta.png" id="glass_embedded"]
+
+[ext_resource type="Script" path="res://tests/eclipse_lab/eclipse_lab.gd" id="lab"]
+
+[sub_resource type="CanvasItemMaterial" id="CV_Motes_CanvasItemMaterial_7jd6w"]
+blend_mode = 1
+light_mode = 1
+
+
+[sub_resource type="Gradient" id="CV_Motes_Gradient_08onm"]
+colors = PackedColorArray(0.68, 0.48, 0.96, 0.6, 0.44, 0.21, 0.87, 0)
+
+
+[sub_resource type="GradientTexture2D" id="CV_Motes_GradientTexture2D_dsvoc"]
+gradient = SubResource("CV_Motes_Gradient_08onm")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+
+[sub_resource type="Gradient" id="CV_Motes_Gradient_8sv46"]
+offsets = PackedFloat32Array(0, 0.3618421, 0.6513158, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+
+[sub_resource type="GradientTexture1D" id="CV_Motes_GradientTexture1D_72pnk"]
+gradient = SubResource("CV_Motes_Gradient_8sv46")
+
+
+[sub_resource type="ParticleProcessMaterial" id="CV_Motes_ParticleProcessMaterial_3ql4l"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(384.0, 176.0, 1)
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 24.0
+gravity = Vector3(0, -1.5, 0)
+scale_min = 0.2
+scale_max = 0.45
+color_ramp = SubResource("CV_Motes_GradientTexture1D_72pnk")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+turbulence_enabled = true
+turbulence_influence_max = 0.19000001
+
+
+[node name="EclipseRoom" type="Node2D"]
+script = ExtResource("lab")
+texture_filter = 1
+
+[node name="LevelBounds" type="Node2D" parent="."]
+script = ExtResource("bounds")
+width = 768
+height = 352
+
+[node name="Parallax0" type="Parallax2D" parent="."]
+z_index = -30
+scroll_scale = Vector2(0, 0)
+texture_filter = 1
+
+[node name="Art" type="Sprite2D" parent="Parallax0"]
+position = Vector2(-80, -100)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_0")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax1" type="Parallax2D" parent="."]
+z_index = -29
+scroll_scale = Vector2(0.08, 0.025)
+texture_filter = 1
+repeat_size = Vector2(2100, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax1"]
+position = Vector2(0, 32)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_1")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax2" type="Parallax2D" parent="."]
+z_index = -28
+scroll_scale = Vector2(0.15, 0.055)
+texture_filter = 1
+repeat_size = Vector2(3174, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax2"]
+position = Vector2(0, -70)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_2")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax3" type="Parallax2D" parent="."]
+z_index = -27
+scroll_scale = Vector2(0.3, 0.09)
+texture_filter = 1
+repeat_size = Vector2(3890, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax3"]
+position = Vector2(0, -235)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_3")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax4" type="Parallax2D" parent="."]
+z_index = -26
+scroll_scale = Vector2(0.45, 0.125)
+texture_filter = 1
+repeat_size = Vector2(4300, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax4"]
+position = Vector2(0, -345)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_4")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax5" type="Parallax2D" parent="."]
+z_index = -25
+scroll_scale = Vector2(0.6, 0.16)
+texture_filter = 1
+repeat_size = Vector2(4760, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax5"]
+position = Vector2(0, -460)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_5")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="Parallax6" type="Parallax2D" parent="."]
+z_index = -24
+scroll_scale = Vector2(0.55, 0.075)
+texture_filter = 1
+repeat_size = Vector2(1920, 0)
+repeat_times = 2
+
+[node name="Art" type="Sprite2D" parent="Parallax6"]
+position = Vector2(0, -38)
+scale = Vector2(1, 1)
+texture = ExtResource("forest_bg_6")
+centered = false
+texture_filter = 1
+modulate = Color(0.82,0.76,1,1)
+
+[node name="LevelTileMaps" type="Node2D" parent="."]
+
+
+[node name="TileMapLayer_Preenchimento" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAkAAgAAAAAAAAAAAAoAAgABAAAAAAABAAkAAgAGAAEAAAABAAoAAgAKAAAAAAACAAkAAgAJAAMAAAACAAoAAgAEAAAAAAADAAkAAgAEAAEAAAADAAoAAgAHAAAAAAAEAAkAAgAGAAEAAAAEAAoAAgAKAAAAAAAFAAkAAgAJAAMAAAAFAAoAAgAEAAAAAAAGAAkAAgAEAAEAAAAGAAoAAgAHAAAAAAAHAAkAAgAGAAEAAAAHAAoAAgAKAAAAAAAIAAkAAgAJAAMAAAAIAAoAAgAEAAAAAAAJAAkAAgAEAAEAAAAJAAoAAgAHAAAAAAAKAAkAAgAGAAEAAAAKAAoAAgAKAAAAAAALAAkAAgAJAAMAAAALAAoAAgAEAAAAAAAMAAkAAgAEAAEAAAAMAAoAAgAHAAAAAAANAAkAAgAGAAEAAAANAAoAAgAKAAAAAAAOAAkAAgAJAAMAAAAOAAoAAgAEAAAAAAAPAAkAAgAEAAEAAAAPAAoAAgAHAAAAAAAQAAkAAgAGAAEAAAAQAAoAAgAKAAAAAAARAAkAAgAJAAMAAAARAAoAAgAEAAAAAAASAAkAAgAEAAEAAAASAAoAAgAHAAAAAAATAAkAAgAGAAEAAAATAAoAAgAKAAAAAAAUAAkAAgAJAAMAAAAUAAoAAgAEAAAAAAAVAAkAAgAEAAEAAAAVAAoAAgAHAAAAAAAWAAkAAgAGAAEAAAAWAAoAAgAKAAAAAAAXAAkAAgAOAAEAAAAXAAoAAgAPAAEAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Piso" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAAAAAgAAgADAAIAAAABAAgAAgAEAAIAAAACAAgAAgAFAAIAAAADAAgAAgAGAAIAAAAEAAgAAgAEAAIAAAAFAAgAAgAFAAIAAAAGAAgAAgAGAAIAAAAHAAgAAgAEAAIAAAAIAAgAAgAFAAIAAAAJAAgAAgAGAAIAAAAKAAgAAgAEAAIAAAALAAgAAgAFAAIAAAAMAAgAAgAGAAIAAAANAAgAAgAEAAIAAAAOAAgAAgAFAAIAAAAPAAgAAgAGAAIAAAAQAAgAAgAEAAIAAAARAAgAAgAFAAIAAAASAAgAAgAGAAIAAAATAAgAAgAEAAIAAAAUAAgAAgAFAAIAAAAVAAgAAgAGAAIAAAAWAAgAAgAEAAIAAAAXAAgAAgAHAAIAAAA=")
+collision_enabled = true
+
+[node name="TileMapLayer_Detalhes" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = true
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAA=")
+collision_enabled = false
+
+[node name="TileMapLayer_LimitesInvisiveis" type="TileMapLayer" parent="LevelTileMaps"]
+z_index = 0
+visible = false
+tile_set = ExtResource("tile")
+tile_map_data = PackedByteArray("AAD///7/AAAAAAkAAAD/////AAAAAAkAAAD//wAAAAAAAAkAAAD//wEAAAAAAAkAAAD//wIAAAAAAAkAAAD//wMAAAAAAAkAAAD//wQAAAAAAAkAAAD//wUAAAAAAAkAAAD//wYAAAAAAAkAAAD//wcAAAAAAAkAAAD//wgAAAAAAAkAAAD//wkAAAAAAAkAAAD//woAAAAAAAkAAAD//wsAAAAAAAkAAAAYAP7/AAAAAAkAAAAYAP//AAAAAAkAAAAYAAAAAAAAAAkAAAAYAAEAAAAAAAkAAAAYAAIAAAAAAAkAAAAYAAMAAAAAAAkAAAAYAAQAAAAAAAkAAAAYAAUAAAAAAAkAAAAYAAYAAAAAAAkAAAAYAAcAAAAAAAkAAAAYAAgAAAAAAAkAAAAYAAkAAAAAAAkAAAAYAAoAAAAAAAkAAAAYAAsAAAAAAAkAAAA=")
+collision_enabled = true
+
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(104, 261)
+
+
+[node name="ForestParticlesCarmesim" type="GPUParticles2D" parent="."]
+z_index = 3
+material = SubResource("CV_Motes_CanvasItemMaterial_7jd6w")
+position = Vector2(384.0, 176.0)
+amount = 39
+texture = SubResource("CV_Motes_GradientTexture2D_dsvoc")
+lifetime = 9.0
+preprocess = 7.0
+randomness = 0.83
+visibility_rect = Rect2(-484.0, -276.0, 968, 552)
+process_material = SubResource("CV_Motes_ParticleProcessMaterial_3ql4l")
+

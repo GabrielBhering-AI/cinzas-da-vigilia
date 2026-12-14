@@ -1,0 +1,267 @@
+{
+  "animations": {
+    "nightborne": {
+      "idle": {
+        "frames": 9,
+        "dt": 0.09
+      },
+      "move": {
+        "frames": 6,
+        "dt": 0.08
+      },
+      "attack": {
+        "frames": 12,
+        "dt": 0.09
+      },
+      "hurt": {
+        "frames": 5,
+        "dt": 0.07
+      },
+      "death": {
+        "frames": 23,
+        "dt": 0.07
+      }
+    },
+    "skeleton": {
+      "idle": {
+        "frames": 8,
+        "dt": 0.15
+      },
+      "move": {
+        "frames": 10,
+        "dt": 0.1
+      },
+      "attack": {
+        "frames": 23,
+        "dt": 0.065
+      },
+      "hurt": {
+        "frames": 3,
+        "dt": 0.1
+      },
+      "death": {
+        "frames": 24,
+        "dt": 0.1
+      }
+    },
+    "demonkin": {
+      "idle": {
+        "frames": 6,
+        "dt": 0.1
+      },
+      "move": {
+        "frames": 8,
+        "dt": 0.1
+      },
+      "attack": {
+        "frames": 12,
+        "dt": 0.09
+      },
+      "hurt": {
+        "frames": 4,
+        "dt": 0.1
+      },
+      "death": {
+        "frames": 8,
+        "dt": 0.1
+      }
+    },
+    "archdemon": {
+      "idle": {
+        "frames": 6,
+        "dt": 0.1
+      },
+      "attack": {
+        "frames": 15,
+        "dt": 0.1
+      },
+      "hurt": {
+        "frames": 4,
+        "dt": 0.1
+      },
+      "death": {
+        "frames": 8,
+        "dt": 0.1
+      }
+    },
+    "hound": {
+      "idle": {
+        "frames": 11,
+        "dt": 0.1
+      },
+      "move": {
+        "frames": 5,
+        "dt": 0.1
+      },
+      "attack": {
+        "frames": 6,
+        "dt": 0.09
+      }
+    }
+  },
+  "scales": {
+    "skeleton": 1.5,
+    "hound": 1.4,
+    "demonkin": 1.25,
+    "nightborne": 2.0,
+    "archdemon": 1.55
+  },
+  "cases": [
+    [
+      "01_esqueleto",
+      "01_vila",
+      [
+        345,
+        292
+      ],
+      [
+        [
+          "skeleton",
+          510,
+          292
+        ]
+      ],
+      [
+        25,
+        24
+      ]
+    ],
+    [
+      "02_hell_hound",
+      "02_bosque",
+      [
+        795,
+        292
+      ],
+      [
+        [
+          "hound",
+          985,
+          292
+        ]
+      ],
+      [
+        680,
+        24
+      ]
+    ],
+    [
+      "03_demonkin",
+      "04_patio",
+      [
+        710,
+        292
+      ],
+      [
+        [
+          "demonkin",
+          815,
+          292
+        ]
+      ],
+      [
+        390,
+        24
+      ]
+    ],
+    [
+      "04_nightborne_dash",
+      "05_santuario",
+      [
+        800,
+        292
+      ],
+      [
+        [
+          "nightborne",
+          990,
+          292
+        ]
+      ],
+      [
+        680,
+        24
+      ]
+    ],
+    [
+      "05_archdemon_double_jump",
+      "08_torre",
+      [
+        1297,
+        151
+      ],
+      [
+        [
+          "archdemon",
+          1380,
+          151
+        ]
+      ],
+      [
+        960,
+        20
+      ]
+    ],
+    [
+      "06_combate_misto",
+      "09_cripta",
+      [
+        680,
+        292
+      ],
+      [
+        [
+          "skeleton",
+          835,
+          292
+        ],
+        [
+          "hound",
+          930,
+          292
+        ],
+        [
+          "demonkin",
+          1030,
+          292
+        ]
+      ],
+      [
+        620,
+        24
+      ]
+    ]
+  ],
+  "stats": {
+    "skeleton": [
+      3,
+      2,
+      22,
+      42
+    ],
+    "hound": [
+      2.4,
+      2,
+      30,
+      92
+    ],
+    "demonkin": [
+      4,
+      2,
+      25,
+      53
+    ],
+    "nightborne": [
+      15,
+      2,
+      30,
+      83
+    ],
+    "archdemon": [
+      22,
+      3,
+      0,
+      0
+    ]
+  }
+}

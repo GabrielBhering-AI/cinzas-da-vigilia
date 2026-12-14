@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bkhsewndpiuyn"]
+
+[ext_resource type="Script" uid="uid://dncm1bg2vgv7o" path="res://general/scripts/level_bounds.gd" id="1_8oga1"]
+[ext_resource type="PackedScene" path="res://environment/salao_trono_carmesim/final_boss_arena.tscn" id="3_rxbr0"]
+[ext_resource type="PackedScene" path="res://general/bosses/final_boss/crawller/crawller.tscn" id="4_qli8c"]
+[ext_resource type="PackedScene" uid="uid://do3jc5t4ms0qe" path="res://general/player_spawn/player_spawn.tscn" id="6_17h3e"]
+[ext_resource type="Script" uid="uid://cojdphhf8jkbk" path="res://general/bosses/final_boss/final_boss_controller.gd" id="7_controller"]
+
+[ext_resource type="PackedScene" path="res://general/bosses/final_boss/lich_king/lich_king.tscn" id="8_lich"]
+
+[node name="FinalBossTest" type="Node2D" unique_id=2113724823]
+script = ExtResource("7_controller")
+enable_abilities_for_test = true
+enable_upgrades_for_test = false
+retry_in_room_for_test = true
+lich_scene = ExtResource("8_lich")
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=1661806075]
+z_index = 25
+script = ExtResource("1_8oga1")
+width = 640
+height = 360
+metadata/_custom_type_script = "uid://dncm1bg2vgv7o"
+
+[node name="PlayerSpawn" parent="." unique_id=34578319 instance=ExtResource("6_17h3e")]
+position = Vector2(96, 304)
+
+[node name="FinalBossArena" parent="." unique_id=106224918 instance=ExtResource("3_rxbr0")]
+
+[node name="ArenaCamera" type="Camera2D" parent="." unique_id=1922336178]
+position = Vector2(320, 180)
+zoom = Vector2(0.75, 0.75)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+
+[node name="Crawller" parent="." unique_id=310040270 instance=ExtResource("4_qli8c")]
+position = Vector2(435, 304)

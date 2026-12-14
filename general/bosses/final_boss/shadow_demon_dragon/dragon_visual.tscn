@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://general/bosses/final_boss/shadow_demon_dragon/sprites/dragon_frames.tres" id="1"]
+
+[node name="ShadowDemonDragon" type="Node2D"]
+texture_filter = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+sprite_frames = ExtResource("1")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -161)
+flip_h = true

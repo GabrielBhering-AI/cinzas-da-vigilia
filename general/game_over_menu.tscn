@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://vw4f411mtuhr"]
+
+[ext_resource type="Script" uid="uid://dwd6lbhe0q5fq" path="res://general/game_over_menu.gd" id="1_g5tjf"]
+[ext_resource type="AudioStream" uid="uid://o8bc6xkiccdu" path="res://audio/audios/ui_select_audio.wav" id="2_ihdvv"]
+[ext_resource type="Shader" uid="uid://ctd74qeteghag" path="res://downloads/game_over_forge_glow.gdshader" id="3_al8m1"]
+[ext_resource type="Shader" uid="uid://x7u8dao5nnrn" path="res://downloads/game_over_vignette.gdshader" id="3_gdasm"]
+[ext_resource type="Script" uid="uid://bow3w41dgb57h" path="res://downloads/game_over_embers.gd" id="4_k5ugr"]
+[ext_resource type="Script" uid="uid://cmad1vcsjqgqu" path="res://downloads/game_over_visual_director.gd" id="5_k5ugr"]
+[ext_resource type="AudioStream" uid="uid://chiubbmq7i7tf" path="res://audio/audios/ui_bloop_audio.wav" id="6_d7cov"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dsvoc"]
+shader = ExtResource("3_al8m1")
+shader_parameter/intensity = 1.0
+shader_parameter/speed = 0.65
+shader_parameter/flame_strength = 0.95
+shader_parameter/smoke_strength = 0.75
+shader_parameter/texture_strength = 0.65
+shader_parameter/show_flames = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ql4l"]
+shader = ExtResource("3_gdasm")
+shader_parameter/vignette_strength = 0.78
+shader_parameter/vignette_radius = 0.4
+shader_parameter/edge_color = Color(0.025, 0.003, 0.002, 1)
+
+[node name="GameOverMenu" type="CanvasLayer" unique_id=1875868172]
+process_mode = 3
+layer = 100
+script = ExtResource("1_g5tjf")
+title_scene = "uid://cs38omed071b"
+first_level_scene = "res://levels/00_tutorial/00_limiar.tscn"
+click_sound = ExtResource("2_ihdvv")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1419468478]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03137255, 0.011764706, 0.011764706, 0.9411765)
+
+[node name="ForgeGlow" type="ColorRect" parent="Overlay" unique_id=1326771047]
+material = SubResource("ShaderMaterial_dsvoc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="Overlay" unique_id=1400468127]
+material = SubResource("ShaderMaterial_3ql4l")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Embers" type="Control" parent="Overlay" unique_id=467042067]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_k5ugr")
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1834157239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=1183592538]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=171757213]
+layout_mode = 2
+text = "A VIGÍLIA TERMINOU"
+
+[node name="SubtitleLabel" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=993721508]
+layout_mode = 2
+
+[node name="RetryButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=2076140355]
+layout_mode = 2
+text = "TENTAR NOVAMENTE
+"
+
+[node name="MenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1214834275]
+layout_mode = 2
+text = "MENU PRINCIPAL
+"
+
+[node name="VisualDirector" type="Node" parent="." unique_id=1700059186]
+script = ExtResource("5_k5ugr")
+hover_sound = ExtResource("6_d7cov")

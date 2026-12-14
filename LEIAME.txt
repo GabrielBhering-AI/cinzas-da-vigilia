@@ -1,0 +1,53 @@
+JOGO: Cinzas da Vigília
+EQUIPE: Gabriel Oliveira Bhering
+DISCIPLINA: Design e Desenvolvimento de Jogos — 2º período
+Classificação indicativa sugerida pelo autor: 12 anos (violência fantasiosa e aparência assustadora de alguns inimigos).
+INSTITUIÇÃO: Universidade Federal de Ouro Preto (UFOP)
+
+== DOWNLOAD E INSTALAÇÃO ==
+Link para download: https://drive.google.com/drive/folders/1WcnieINQmAeQaH_eWja41Ixlw9Uxp_M8
+GitHub do projeto: https://github.com/GabrielBhering-AI/cinzas-da-vigilia
+Perfil do autor: https://github.com/GabrielBhering-AI
+Plataforma: Windows 64 bits.
+Requisitos: teclado e placa gráfica compatível com o renderizador Compatibility (OpenGL 3.3) do Godot. Recomenda-se Windows 10 ou 11 atualizado, drivers gráficos recentes e 1 GB livre para baixar e extrair. Configuração mínima não aferida.
+
+1. Baixe o arquivo Cinzas da Vigília.zip.
+2. Clique com o botão direito no ZIP, selecione “Extrair tudo” e escolha a pasta de destino.
+3. Abra a pasta extraída e execute Cinzas da Vigília.exe. Não é necessário instalar o Godot.
+4. Escolha um espaço de jornada vazio e confirme para começar. Para retomar, escolha uma jornada salva.
+
+== COMO JOGAR ==
+Objetivo: explorar duas regiões interligadas, recuperar habilidades e lembranças, superar os guardiões e enfrentar Nethram para encerrar a maldição do reino.
+
+Controles padrão:
+- A / D — mover para a esquerda ou direita.
+- S — agachar. S + Espaço permite descer de plataformas atravessáveis.
+- Espaço — saltar. Pressione novamente no ar após liberar o salto duplo.
+- X ou botão esquerdo do mouse — atacar.
+- Shift — usar a investida após desbloqueá-la.
+- Q — entrar ou sair do rolamento após desbloqueá-lo.
+- F — consumir uma carga de cura.
+- E — interagir com portas, alavancas, vestígios e santuários.
+- M — mapa. I — inventário. J — diário de memórias.
+- Esc — pausar ou voltar. Setas e Enter — navegar e confirmar nos menus.
+- As teclas podem ser alteradas em Configurações.
+
+Dicas para o testador:
+- Comece em O Limiar das Cinzas. Siga para a direita e acompanhe as instruções do tutorial. Pratique o ataque no boneco, quebre a caixa e avance até a chama.
+- Pressione E junto à chama para salvar e recuperar os recursos. Use E na porta para seguir até a floresta.
+- No Bosque dos Ecos, explore os caminhos laterais e procure alavancas. Derrote os guardiões para obter habilidades e retornar a caminhos antes inacessíveis.
+- No Baluarte dos Sentinelas, entre pela porta central e acione a alavanca antes do túnel. Volte para atravessar a porta da direita.
+- Para concluir a campanha, atravesse o Domínio do Eclipse e vença o confronto no Salão do Trono. A homenagem e os créditos avançam automaticamente.
+
+== VÍDEOS ==
+Vídeo do jogo / gameplay no YouTube: [INSERIR URL DO YOUTUBE]
+Vídeo original: [INSERIR URL DO GOOGLE DRIVE PARA GAMEPLAY.MP4]
+
+== INFORMAÇÕES COMPLEMENTARES ==
+Versão final para avaliação acadêmica. Jogo de ação e exploração 2D para um jogador, desenvolvido em Godot 4.7.2. Há quatro espaços de salvamento local. A campanha inclui 38 salas, 14 melhorias, 6 lembranças e 2 passagens secretas. As lembranças influenciam a homenagem final. Os créditos aparecem no encerramento.
+
+== CONTATO ==
+Gabriel Oliveira Bhering — gabriel.bhering@aluno.ufop.edu.br
+
+Créditos e condições de uso em CREDITOS_E_LICENCAS.txt, GODOT_COPYRIGHT.txt e Licencas. Versão para avaliação acadêmica. Não redistribuir os recursos separadamente.
+

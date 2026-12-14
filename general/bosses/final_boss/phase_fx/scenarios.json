@@ -1,0 +1,945 @@
+{
+  "1": {
+    "group": 1,
+    "letter": "1G",
+    "title": "TEMPESTADE DAS ASAS — RUPTURA",
+    "desc": "Mesma transformação, descarga mais intensa e energia nas asas",
+    "fx": [
+      {
+        "n": "lightning_bolt",
+        "t": 0.95,
+        "d": 1.0,
+        "s": [
+          1.95,
+          1.95
+        ],
+        "x": -58,
+        "y": -62,
+        "z": 3,
+        "c": "e1c1ff",
+        "a": 0.9,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "lightning_bolt",
+        "t": 1.15,
+        "d": 1.0,
+        "s": [
+          1.95,
+          1.95
+        ],
+        "x": 54,
+        "y": -79,
+        "z": 3,
+        "c": "b98bff",
+        "a": 0.93,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "prism_burst",
+        "t": 2.6,
+        "d": 1.25,
+        "s": [
+          1.9,
+          1.9
+        ],
+        "x": 0,
+        "y": -36,
+        "z": 0,
+        "c": "e5c6ff",
+        "a": 0.75,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "ground_quake",
+        "t": 4.38,
+        "d": 0.9,
+        "s": [
+          2.0,
+          1.2
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 1,
+        "c": "c9a1ff",
+        "a": 0.83,
+        "target": "floor_craw",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_void",
+        "t": 4.42,
+        "d": 0.85,
+        "s": [
+          2.2,
+          0.8
+        ],
+        "x": 0,
+        "y": -3,
+        "z": 1,
+        "c": "d29aff",
+        "a": 0.72,
+        "target": "floor_craw",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "lightning_bolt",
+        "t": 2.05,
+        "d": 1.1,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": -70,
+        "y": -55,
+        "z": 3,
+        "c": "e5c5ff",
+        "a": 0.88,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "lightning_bolt",
+        "t": 2.22,
+        "d": 1.1,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": 65,
+        "y": -75,
+        "z": 3,
+        "c": "d6a5ff",
+        "a": 0.88,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_shadow_burst",
+        "t": 2.75,
+        "d": 1.1,
+        "s": [
+          2.4,
+          2.2
+        ],
+        "x": 0,
+        "y": -55,
+        "z": 3,
+        "c": "bc8aff",
+        "a": 0.78,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "landing_dust",
+        "t": 4.4,
+        "d": 0.85,
+        "s": [
+          2.3,
+          1.3
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 2,
+        "c": "bba0db",
+        "a": 0.8,
+        "target": "floor_craw",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_dark_mist",
+        "t": 4.35,
+        "d": 1.6,
+        "s": [
+          1.9,
+          0.8
+        ],
+        "x": 0,
+        "y": -4,
+        "z": 0,
+        "c": "a48acc",
+        "a": 0.58,
+        "target": "floor_craw",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "demon_wings_burst",
+        "t": 1.35,
+        "d": 2.2,
+        "s": [
+          2,
+          2
+        ],
+        "x": 0,
+        "y": -4,
+        "z": 0,
+        "c": "b38be8",
+        "a": 0.77,
+        "target": "boss",
+        "loop": false,
+        "layer": true,
+        "hold": false,
+        "parts": [
+          "behind",
+          "front",
+          "glow"
+        ]
+      },
+      {
+        "n": "sparks_burst",
+        "t": 2.85,
+        "d": 1.0,
+        "s": [
+          2,
+          2
+        ],
+        "x": 0,
+        "y": -62,
+        "z": 3,
+        "c": "e8bbff",
+        "a": 0.88,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      }
+    ],
+    "anim": "takeoff",
+    "accent": "d6c4ff",
+    "duration": 11.2,
+    "style": 1,
+    "detail": "Asas escurecidas e marcas incandescentes"
+  },
+  "2": {
+    "group": 2,
+    "letter": "C",
+    "title": "ECLIPSE DO TRONO",
+    "desc": "Eclipse e desdobramento ritual",
+    "fx": [
+      {
+        "n": "pv_shadow_burst",
+        "t": 0.7,
+        "d": 1.2,
+        "s": [
+          1.8,
+          1.8
+        ],
+        "x": 0,
+        "y": -65,
+        "z": 0,
+        "c": "c9a0ff",
+        "a": 0.85,
+        "target": "craw",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "circle_ember_pyre_floor",
+        "t": 6.35,
+        "d": 4.1,
+        "s": [
+          2.5,
+          0.9
+        ],
+        "x": 0,
+        "y": -4,
+        "z": 0,
+        "c": "ff7777",
+        "a": 0.85,
+        "target": "center",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "crimson_eclipse",
+        "t": 6.75,
+        "d": 3.4,
+        "s": [
+          2.0,
+          2.0
+        ],
+        "x": -13,
+        "y": -82,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.84,
+        "target": "center",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "crimson_lotus_bloom",
+        "t": 8.2,
+        "d": 2.55,
+        "s": [
+          2.4,
+          2.4
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.88,
+        "target": "center",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "blood_mist_teleport",
+        "t": 8.6,
+        "d": 2.15,
+        "s": [
+          1.8,
+          1.8
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.75,
+        "target": "center",
+        "loop": false,
+        "layer": true
+      }
+    ],
+    "anim": "death",
+    "accent": "e93c59",
+    "duration": 13.5,
+    "style": 0,
+    "detail": "Textura original, sem efeitos permanentes"
+  },
+  "3": {
+    "group": 3,
+    "letter": "C",
+    "title": "COROA DA MALDICAO",
+    "desc": "Glifo, espinhos e fumaça",
+    "fx": [
+      {
+        "n": "pv_hex_sigil",
+        "t": 0.45,
+        "d": 1.85,
+        "s": [
+          1.65,
+          1.65
+        ],
+        "x": 0,
+        "y": -90,
+        "z": 0,
+        "c": "ff6a80",
+        "a": 0.8,
+        "target": "boss",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "blood_thorn_cocoon",
+        "t": 0.6,
+        "d": 2.7,
+        "s": [
+          2.05,
+          2.05
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.8,
+        "target": "boss",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "pv_shadow_burst",
+        "t": 1.85,
+        "d": 1.25,
+        "s": [
+          1.8,
+          1.8
+        ],
+        "x": 0,
+        "y": -60,
+        "z": 0,
+        "c": "ff5775",
+        "a": 0.82,
+        "target": "boss",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "grave_mist_engulf",
+        "t": 2.0,
+        "d": 2.8,
+        "s": [
+          1.8,
+          1.8
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "c": "ff8a9e",
+        "a": 0.52,
+        "target": "boss",
+        "loop": false,
+        "layer": true
+      }
+    ],
+    "anim": "Summon",
+    "accent": "ec5473",
+    "duration": 7.5,
+    "style": 4,
+    "detail": "Cajado rubi / aura residual carmesim do Eclipse do Trono"
+  },
+  "4": {
+    "group": 4,
+    "letter": "C",
+    "title": "MALDICAO REAL",
+    "desc": "Necromancia + correntes de energia",
+    "fx": [
+      {
+        "n": "blood_ritual_circle",
+        "t": 0.45,
+        "d": 3.35,
+        "s": [
+          2.05,
+          2.05
+        ],
+        "x": 0,
+        "y": -3,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.73,
+        "target": "boss",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "infernal_chains",
+        "t": 0.75,
+        "d": 2.1,
+        "s": [
+          2.1,
+          2.1
+        ],
+        "x": 0,
+        "y": -7,
+        "z": 0,
+        "c": "f2a2c5",
+        "a": 0.88,
+        "target": "boss",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "necro4",
+        "t": 1.35,
+        "d": 1.45,
+        "s": [
+          1.8,
+          1.8
+        ],
+        "x": 0,
+        "y": -4,
+        "z": 0,
+        "c": "c4a4ff",
+        "a": 0.84,
+        "target": "boss",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "pv_curse",
+        "t": 1.7,
+        "d": 2.2,
+        "s": [
+          1.9,
+          1.9
+        ],
+        "x": 0,
+        "y": -50,
+        "z": 0,
+        "c": "ff99c0",
+        "a": 0.8,
+        "target": "boss",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "sanguine_vortex",
+        "t": 2.75,
+        "d": 2.05,
+        "s": [
+          2.0,
+          2.0
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.72,
+        "target": "boss",
+        "loop": true,
+        "layer": true
+      },
+      {
+        "n": "soul_wisps",
+        "t": 3.0,
+        "d": 6,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": 0,
+        "y": -20,
+        "z": 0,
+        "c": "e9b4de",
+        "a": 0.6,
+        "target": "boss",
+        "loop": true,
+        "layer": true,
+        "hold": true,
+        "parts": [
+          "behind",
+          "front"
+        ]
+      }
+    ],
+    "anim": "Cast",
+    "accent": "f399bf",
+    "duration": 7.5,
+    "style": 6,
+    "detail": "Manto negro / almas orbitais, sem coroa"
+  },
+  "5": {
+    "group": 5,
+    "letter": "F",
+    "title": "ECLIPSE DAS ALMAS",
+    "desc": "Eclipse das Almas / ondas originais / explosão final do Eclipse Total",
+    "fx": [
+      {
+        "n": "blood4",
+        "t": 0.3,
+        "d": 1.4,
+        "s": [
+          1.0,
+          1.0
+        ],
+        "x": -20,
+        "y": -95,
+        "z": 4,
+        "c": "ffffff",
+        "a": 0.8,
+        "target": "boss",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "pv_void",
+        "t": 0.75,
+        "d": 1.25,
+        "s": [
+          3.3,
+          1.25
+        ],
+        "x": 0,
+        "y": -4,
+        "z": 0,
+        "c": "ff748a",
+        "a": 0.9,
+        "target": "origin",
+        "loop": false,
+        "layer": false
+      },
+      {
+        "n": "crimson_eclipse",
+        "t": 5.2,
+        "d": 2.35,
+        "s": [
+          2.0,
+          2.0
+        ],
+        "x": -13,
+        "y": -82,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.84,
+        "target": "center",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "blood_ritual_circle",
+        "t": 5.265000000000001,
+        "d": 2.3,
+        "s": [
+          2.6,
+          2.6
+        ],
+        "x": 0,
+        "y": -2,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.9,
+        "target": "center",
+        "loop": false,
+        "layer": true
+      },
+      {
+        "n": "crimson_shield",
+        "t": 5.8175,
+        "d": 5.15,
+        "s": [
+          2.7,
+          2.5
+        ],
+        "x": 0,
+        "y": -2,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.52,
+        "target": "center",
+        "loop": true,
+        "layer": true
+      },
+      {
+        "n": "soul_wisps",
+        "t": 0,
+        "d": 2.85,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": 0,
+        "y": -20,
+        "z": 0,
+        "c": "e9b4de",
+        "a": 0.6,
+        "target": "boss",
+        "loop": true,
+        "layer": true,
+        "hold": true,
+        "parts": [
+          "behind",
+          "front"
+        ]
+      },
+      {
+        "n": "crimson_eclipse",
+        "t": 7.7,
+        "d": 3.0,
+        "s": [
+          2.8,
+          2.8
+        ],
+        "x": 0,
+        "y": -78,
+        "z": 0,
+        "c": "ff96c7",
+        "a": 0.92,
+        "target": "boss",
+        "loop": false,
+        "layer": true,
+        "hold": false,
+        "parts": [
+          "behind",
+          "glow"
+        ]
+      },
+      {
+        "n": "phantom_choir_circle",
+        "t": 7.95,
+        "d": 2.65,
+        "s": [
+          2.45,
+          2.45
+        ],
+        "x": 0,
+        "y": -2,
+        "z": 0,
+        "c": "dfb1ec",
+        "a": 0.78,
+        "target": "boss",
+        "loop": false,
+        "layer": true,
+        "hold": false
+      },
+      {
+        "n": "necro4",
+        "t": 8.9,
+        "d": 1.65,
+        "s": [
+          2.5,
+          2.5
+        ],
+        "x": 0,
+        "y": -20,
+        "z": 1,
+        "c": "ffaccb",
+        "a": 0.85,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_void_implosion",
+        "t": 9.8,
+        "d": 0.9,
+        "s": [
+          2.25,
+          2.25
+        ],
+        "x": 0,
+        "y": -67,
+        "z": 3,
+        "c": "f0c4ff",
+        "a": 0.9,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_shadow_burst",
+        "t": 10.72,
+        "d": 0.85,
+        "s": [
+          2.6,
+          2.6
+        ],
+        "x": 0,
+        "y": -73,
+        "z": 3,
+        "c": "ffc1e5",
+        "a": 0.94,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "vigil_blast",
+        "t": 10.75,
+        "d": 1.35,
+        "s": [
+          1.07,
+          1
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 3,
+        "c": "ff9ac5",
+        "a": 0.9,
+        "target": "center",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_void",
+        "t": 10.72,
+        "d": 0.85,
+        "s": [
+          4.25,
+          1.7
+        ],
+        "x": 0,
+        "y": -25,
+        "z": 4,
+        "c": "eea7da",
+        "a": 0.8,
+        "target": "center",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "crimson_eclipse",
+        "t": 43.3,
+        "d": 3.0,
+        "s": [
+          3.0,
+          3.0
+        ],
+        "x": 0,
+        "y": -74,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.95,
+        "target": "boss",
+        "loop": false,
+        "layer": true,
+        "hold": false,
+        "parts": [
+          "behind",
+          "glow"
+        ]
+      },
+      {
+        "n": "sanguine_vortex",
+        "t": 43.6,
+        "d": 2.7,
+        "s": [
+          2.4,
+          2.0
+        ],
+        "x": 0,
+        "y": -5,
+        "z": 0,
+        "c": "ffffff",
+        "a": 0.68,
+        "target": "boss",
+        "loop": false,
+        "layer": true,
+        "hold": false,
+        "parts": [
+          "behind",
+          "front"
+        ]
+      },
+      {
+        "n": "pv_void_implosion",
+        "t": 45.2,
+        "d": 1.1,
+        "s": [
+          2.3,
+          2.3
+        ],
+        "x": 0,
+        "y": -72,
+        "z": 3,
+        "c": "ff7c96",
+        "a": 0.9,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_shadow_burst",
+        "t": 46.35,
+        "d": 0.75,
+        "s": [
+          2.4,
+          2.4
+        ],
+        "x": 0,
+        "y": -70,
+        "z": 4,
+        "c": "ffaeae",
+        "a": 0.92,
+        "target": "boss",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "vigil_blast",
+        "t": 46.35,
+        "d": 1.35,
+        "s": [
+          1.07,
+          1
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 3,
+        "c": "ffffff",
+        "a": 0.9,
+        "target": "center",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "pv_void",
+        "t": 46.32,
+        "d": 0.85,
+        "s": [
+          4.25,
+          1.7
+        ],
+        "x": 0,
+        "y": -25,
+        "z": 4,
+        "c": "ff849d",
+        "a": 0.8,
+        "target": "center",
+        "loop": false,
+        "layer": false,
+        "hold": false
+      },
+      {
+        "n": "soul_wisps",
+        "t": 47.55,
+        "d": 6,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": 0,
+        "y": -20,
+        "z": 0,
+        "c": "eea7da",
+        "a": 0.6,
+        "target": "boss",
+        "loop": true,
+        "layer": true,
+        "hold": true,
+        "parts": [
+          "behind",
+          "front"
+        ]
+      },
+      {
+        "n": "soul_wisps",
+        "t": 9.5,
+        "d": 34.0,
+        "s": [
+          1.7,
+          1.7
+        ],
+        "x": 0,
+        "y": -20,
+        "z": 0,
+        "c": "e9b4de",
+        "a": 0.6,
+        "target": "boss",
+        "loop": true,
+        "layer": true,
+        "hold": true,
+        "parts": [
+          "behind",
+          "front"
+        ]
+      }
+    ],
+    "anim": "Taunt",
+    "accent": "eea7da",
+    "duration": 51.1,
+    "style": 9,
+    "detail": "Tecido vinho profundo / almas palidas, sem coroa"
+  }
+}

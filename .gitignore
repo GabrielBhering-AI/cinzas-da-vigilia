@@ -1,16 +1,18 @@
-# Godot 4+ specific ignores
 .godot/
-.nomedia
-
-# Godot-specific ignores
 .import/
-export.cfg
+downloads/
 export_credentials.cfg
-
-# Imported translations (automatically generated from CSV files)
-*.translation
-
-# Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
+.env*
+*.sav*
+*.exe
+*.pck
+*.zip
+*.png
+*.jpg
+*.webp
+*.wav
+*.ogg
+*.mp3
+*.mp4
+*.ttf
+*.import

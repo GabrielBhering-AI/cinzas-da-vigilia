@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bdmh6adganvdl"]
+
+[ext_resource type="Script" uid="uid://eqxsyjtklbn3" path="res://audio/audio_manager.gd" id="1_5jhky"]
+[ext_resource type="AudioStream" path="res://audio/music/soundtrack/01_tela_titulo.wav" id="2_0xv67"]
+[ext_resource type="AudioStream" path="res://audio/music/soundtrack/02_terras_abandonadas.wav" id="3_oyqdx"]
+[ext_resource type="AudioStream" uid="uid://b6vxs4yok47ui" path="res://audio/audios/jump.wav" id="4_tmngx"]
+[ext_resource type="AudioStream" uid="uid://bcdepfbqou5an" path="res://audio/audios/land.wav" id="5_h3g62"]
+[ext_resource type="AudioStream" uid="uid://ciqc4hlsje652" path="res://audio/audios/dash.wav" id="6_gnfy0"]
+[ext_resource type="AudioStream" uid="uid://crb1rt8e7o4d7" path="res://audio/audios/attack.wav" id="7_pyj8m"]
+[ext_resource type="AudioStream" uid="uid://cbtmhd2ugudt" path="res://audio/audios/aargh.wav" id="8_ji21h"]
+[ext_resource type="AudioStream" uid="uid://chiubbmq7i7tf" path="res://audio/audios/ui_bloop_audio.wav" id="9_sgp2o"]
+[ext_resource type="AudioStream" uid="uid://o8bc6xkiccdu" path="res://audio/audios/ui_select_audio.wav" id="10_qus7j"]
+
+[node name="AudioManager" type="Node" unique_id=1972654872]
+script = ExtResource("1_5jhky")
+music_menu = ExtResource("2_0xv67")
+music_exploration = ExtResource("3_oyqdx")
+jump = ExtResource("4_tmngx")
+land = ExtResource("5_h3g62")
+dash = ExtResource("6_gnfy0")
+attack_1 = ExtResource("7_pyj8m")
+attack_2 = ExtResource("7_pyj8m")
+player_hurt = ExtResource("8_ji21h")
+ui_hover = ExtResource("9_sgp2o")
+ui_confirm = ExtResource("10_qus7j")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1203901560]
+bus = &"Music"

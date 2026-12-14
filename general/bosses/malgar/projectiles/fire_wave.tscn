@@ -1,0 +1,367 @@
+[gd_scene format=3 uid="uid://b6qhbk06667h7"]
+
+[ext_resource type="Script" uid="uid://cn7c6w2j4rt2x" path="res://general/bosses/malgar/projectiles/fire_wave.gd" id="1_6mpmp"]
+[ext_resource type="Shader" uid="uid://btx37w0ci20qm" path="res://general/bosses/malgar/projectiles/fire_wave.gdshader" id="2_1m6o1"]
+[ext_resource type="Texture2D" uid="uid://ce27rwqx6srhx" path="res://general/bosses/malgar/effects/flames/png/png_00.png" id="2_qj3t5"]
+[ext_resource type="Texture2D" uid="uid://xp4t7omaclqb" path="res://general/bosses/malgar/effects/flames/png/png_01.png" id="3_1m6o1"]
+[ext_resource type="Texture2D" uid="uid://cnko2tr77smef" path="res://general/bosses/malgar/effects/flames/png/png_02.png" id="4_rnjdo"]
+[ext_resource type="Texture2D" uid="uid://c3pgh6bcapseq" path="res://general/bosses/malgar/effects/flames/png/png_03.png" id="5_ns8si"]
+[ext_resource type="Texture2D" uid="uid://ytirwgar4o60" path="res://general/bosses/malgar/effects/flames/png/png_04.png" id="6_xuufq"]
+[ext_resource type="Texture2D" uid="uid://bnuqbaom1rxmn" path="res://general/bosses/malgar/effects/flames/png/png_05.png" id="7_0gtp0"]
+[ext_resource type="Texture2D" uid="uid://d3ewh15jxiu2w" path="res://general/bosses/malgar/effects/flames/png/png_06.png" id="8_hffow"]
+[ext_resource type="Texture2D" uid="uid://ch4sllo0tmxqk" path="res://general/bosses/malgar/effects/flames/png/png_07.png" id="9_johdv"]
+[ext_resource type="Texture2D" uid="uid://cicgsvdm5715c" path="res://general/bosses/malgar/effects/flames/png/png_08.png" id="10_jhxhk"]
+[ext_resource type="Texture2D" uid="uid://cgxdi6oef3rm1" path="res://general/bosses/malgar/effects/flames/png/png_09.png" id="11_iqluu"]
+[ext_resource type="Texture2D" uid="uid://6d4qh6glsn5x" path="res://general/bosses/malgar/effects/flames/png/png_10.png" id="12_vyjgl"]
+[ext_resource type="Texture2D" uid="uid://csrwk5diielf6" path="res://general/bosses/malgar/effects/flames/png/png_11.png" id="13_yfa53"]
+[ext_resource type="Texture2D" uid="uid://ghoiejvgt2px" path="res://general/bosses/malgar/effects/flames/png/png_12.png" id="14_r26h4"]
+[ext_resource type="Texture2D" uid="uid://dtbkwky7ktlgt" path="res://general/bosses/malgar/effects/flames/png/png_13.png" id="15_p0n5d"]
+[ext_resource type="Texture2D" uid="uid://d3u0vvulon2m0" path="res://general/bosses/malgar/effects/flames/png/png_14.png" id="16_d406i"]
+[ext_resource type="Texture2D" uid="uid://cqbck32kyhmkb" path="res://general/bosses/malgar/effects/flames/png/png_15.png" id="17_eghlb"]
+[ext_resource type="Texture2D" uid="uid://chmr10f2x1ykk" path="res://general/bosses/malgar/effects/flames/png/png_16.png" id="18_xssph"]
+[ext_resource type="Texture2D" uid="uid://5keg5bvpo3gn" path="res://general/bosses/malgar/effects/flames/png/png_17.png" id="19_6islh"]
+[ext_resource type="Texture2D" uid="uid://wcynsgdxc2sp" path="res://general/bosses/malgar/effects/flames/png/png_18.png" id="20_m6ixl"]
+[ext_resource type="Texture2D" uid="uid://dvtn3ngesvx2v" path="res://general/bosses/malgar/effects/flames/png/png_19.png" id="21_s2p28"]
+[ext_resource type="Texture2D" uid="uid://ca7nt5mo42usb" path="res://general/bosses/malgar/effects/flames/png/png_20.png" id="22_47jwf"]
+[ext_resource type="Texture2D" uid="uid://ossixut2nk08" path="res://general/bosses/malgar/effects/flames/png/png_21.png" id="23_v6xdv"]
+[ext_resource type="Texture2D" uid="uid://bd450wwxp874a" path="res://general/bosses/malgar/effects/flames/png/png_22.png" id="24_wea5v"]
+[ext_resource type="Texture2D" uid="uid://cltucw85427rd" path="res://general/bosses/malgar/effects/flames/png/png_23.png" id="25_rdn1v"]
+[ext_resource type="Texture2D" uid="uid://cws0yv1wnlxaa" path="res://general/bosses/malgar/effects/flames/png/png_24.png" id="26_tspw4"]
+[ext_resource type="Texture2D" uid="uid://boulte7xf6n27" path="res://general/bosses/malgar/effects/flames/png/png_25.png" id="27_jxxi1"]
+[ext_resource type="Texture2D" uid="uid://cc76ylybqyoh8" path="res://general/bosses/malgar/effects/flames/png/png_26.png" id="28_a4r8y"]
+[ext_resource type="Texture2D" uid="uid://btld1aqk58cn1" path="res://general/bosses/malgar/effects/flames/png/png_27.png" id="29_oxcha"]
+[ext_resource type="Texture2D" uid="uid://71ot1kaxm4eg" path="res://general/bosses/malgar/effects/flames/png/png_28.png" id="30_klhw6"]
+[ext_resource type="Texture2D" uid="uid://cqxr0ap2c1x6o" path="res://general/bosses/malgar/effects/flames/png/png_29.png" id="31_mm5ek"]
+[ext_resource type="Texture2D" uid="uid://30ki1ohwjddu" path="res://general/bosses/malgar/effects/flames/png/png_30.png" id="32_ag75v"]
+[ext_resource type="Texture2D" uid="uid://dr8c8iar8uwfr" path="res://general/bosses/malgar/effects/flames/png/png_31.png" id="33_jjs4c"]
+[ext_resource type="Texture2D" uid="uid://mpj48kh1u4v" path="res://general/bosses/malgar/effects/flames/png/png_32.png" id="34_2kqya"]
+[ext_resource type="Texture2D" uid="uid://iy52qm7a8tbf" path="res://general/bosses/malgar/effects/flames/png/png_33.png" id="35_vbd5c"]
+[ext_resource type="Texture2D" uid="uid://b8q8srbu3er5a" path="res://general/bosses/malgar/effects/flames/png/png_34.png" id="36_k2kas"]
+[ext_resource type="Texture2D" uid="uid://bmwapvx4acifl" path="res://general/bosses/malgar/effects/flames/png/png_35.png" id="37_oenrf"]
+[ext_resource type="Texture2D" uid="uid://dqt1bte8us718" path="res://general/bosses/malgar/effects/flames/png/png_36.png" id="38_doqiv"]
+[ext_resource type="Texture2D" uid="uid://deefjbf5u4mr5" path="res://general/bosses/malgar/effects/flames/png/png_37.png" id="39_fr70w"]
+[ext_resource type="Texture2D" uid="uid://ddlw86taetdy7" path="res://general/bosses/malgar/effects/flames/png/png_38.png" id="40_tioqw"]
+[ext_resource type="Texture2D" uid="uid://cbtx7g8k2fxj3" path="res://general/bosses/malgar/effects/flames/png/png_39.png" id="41_vn2kb"]
+[ext_resource type="Texture2D" uid="uid://dj6rf8so6qem2" path="res://general/bosses/malgar/effects/flames/png/png_40.png" id="42_lspal"]
+[ext_resource type="Texture2D" uid="uid://kgae0dgkmikb" path="res://general/bosses/malgar/effects/flames/png/png_41.png" id="43_7t0dg"]
+[ext_resource type="Texture2D" uid="uid://cc8puxxyc4o5a" path="res://general/bosses/malgar/effects/flames/png/png_42.png" id="44_f46i6"]
+[ext_resource type="Texture2D" uid="uid://c6hcurobt4tl" path="res://general/bosses/malgar/effects/flames/png/png_43.png" id="45_sy2v2"]
+[ext_resource type="Texture2D" uid="uid://c080461v3538r" path="res://general/bosses/malgar/effects/flames/png/png_44.png" id="46_durws"]
+[ext_resource type="Texture2D" uid="uid://b88xlwato8vi8" path="res://general/bosses/malgar/effects/flames/png/png_45.png" id="47_lbvye"]
+[ext_resource type="Texture2D" uid="uid://d30jgvib6itqe" path="res://general/bosses/malgar/effects/flames/png/png_46.png" id="48_3c2yi"]
+[ext_resource type="Texture2D" uid="uid://bbm0kwxesjpv5" path="res://general/bosses/malgar/effects/flames/png/png_47.png" id="49_ehr3v"]
+[ext_resource type="Texture2D" uid="uid://htadd4tatxpi" path="res://general/bosses/malgar/effects/flames/png/png_48.png" id="50_awatu"]
+[ext_resource type="Texture2D" uid="uid://c3qgk0t8jxkio" path="res://general/bosses/malgar/effects/flames/png/png_49.png" id="51_2xw8p"]
+[ext_resource type="Texture2D" uid="uid://unlx10qlt0sq" path="res://general/bosses/malgar/effects/flames/png/png_50.png" id="52_g8pdr"]
+[ext_resource type="Texture2D" uid="uid://bb0sk4ira1k7s" path="res://general/bosses/malgar/effects/flames/png/png_51.png" id="53_y0po5"]
+[ext_resource type="Texture2D" uid="uid://bme58ls6ro3be" path="res://general/bosses/malgar/effects/flames/png/png_52.png" id="54_4yyak"]
+[ext_resource type="Texture2D" uid="uid://cf8s5bmqtqnjo" path="res://general/bosses/malgar/effects/flames/png/png_53.png" id="55_g7dqk"]
+[ext_resource type="Texture2D" uid="uid://m7vvovqhm64r" path="res://general/bosses/malgar/effects/flames/png/png_54.png" id="56_a8xor"]
+[ext_resource type="Texture2D" uid="uid://blf1sf1tku4hb" path="res://general/bosses/malgar/effects/flames/png/png_55.png" id="57_lsulk"]
+[ext_resource type="Texture2D" uid="uid://ci7jnkn6v480j" path="res://general/bosses/malgar/effects/flames/png/png_56.png" id="58_uwpr2"]
+[ext_resource type="Texture2D" uid="uid://dquaehtl4gyqe" path="res://general/bosses/malgar/effects/flames/png/png_57.png" id="59_ymhv4"]
+[ext_resource type="Texture2D" uid="uid://bux5k6yg4s4q2" path="res://general/bosses/malgar/effects/flames/png/png_58.png" id="60_aeckt"]
+[ext_resource type="Texture2D" uid="uid://dn6qbd3uxdtxa" path="res://general/bosses/malgar/effects/flames/png/png_59.png" id="61_2rd02"]
+[ext_resource type="Texture2D" uid="uid://br4m7dv2n7kfh" path="res://general/bosses/malgar/effects/flames/png/png_60.png" id="62_raohh"]
+[ext_resource type="Texture2D" uid="uid://pii7l3ftrcu8" path="res://general/bosses/malgar/effects/flames/png/png_61.png" id="63_oad3l"]
+[ext_resource type="Texture2D" uid="uid://d0irka76y7ov0" path="res://general/bosses/malgar/effects/flames/png/png_62.png" id="64_yd7xv"]
+[ext_resource type="Texture2D" uid="uid://rvyuwt75fi7" path="res://general/bosses/malgar/effects/flames/png/png_63.png" id="65_rlli4"]
+[ext_resource type="Texture2D" uid="uid://l6xromqh23y1" path="res://general/bosses/malgar/effects/flames/png/png_64.png" id="66_kcvxb"]
+[ext_resource type="Texture2D" uid="uid://qhsurudxonu0" path="res://general/bosses/malgar/effects/flames/png/png_65.png" id="67_030md"]
+[ext_resource type="Texture2D" uid="uid://2jn8kyjjfv6j" path="res://general/bosses/malgar/effects/flames/png/png_66.png" id="68_p7r08"]
+[ext_resource type="Texture2D" uid="uid://pwu16cws11mw" path="res://general/bosses/malgar/effects/flames/png/png_67.png" id="69_kygbr"]
+[ext_resource type="Texture2D" uid="uid://bcnjy88u4dqnc" path="res://general/bosses/malgar/effects/flames/png/png_68.png" id="70_qmxbj"]
+[ext_resource type="Texture2D" uid="uid://degfpmlcdh3u8" path="res://general/bosses/malgar/effects/flames/png/png_69.png" id="71_ktpjv"]
+[ext_resource type="Texture2D" uid="uid://db55l0ohqj5xn" path="res://general/bosses/malgar/effects/flames/png/png_70.png" id="72_ogdkc"]
+[ext_resource type="Texture2D" uid="uid://dcfv2g5ghadmn" path="res://general/bosses/malgar/effects/flames/png/png_71.png" id="73_j3ris"]
+[ext_resource type="Texture2D" uid="uid://dv5k1j0wnys08" path="res://general/bosses/malgar/effects/flames/png/png_72.png" id="74_h0pe8"]
+[ext_resource type="Texture2D" uid="uid://brh0good1bof1" path="res://general/bosses/malgar/effects/flames/png/png_73.png" id="75_y1271"]
+[ext_resource type="Texture2D" uid="uid://c0sdy3dypi13l" path="res://general/bosses/malgar/effects/flames/png/png_74.png" id="76_shvk5"]
+[ext_resource type="Texture2D" uid="uid://3o11s17jt61x" path="res://general/bosses/malgar/effects/flames/png/png_75.png" id="77_cbnol"]
+[ext_resource type="Texture2D" uid="uid://c3smhm4sfwnbt" path="res://general/bosses/malgar/effects/flames/png/png_76.png" id="78_455bw"]
+[ext_resource type="Texture2D" uid="uid://dtj4cwll7v6na" path="res://general/bosses/malgar/effects/flames/png/png_77.png" id="79_jcuux"]
+[ext_resource type="Texture2D" uid="uid://b0m87edu17gpq" path="res://general/bosses/malgar/effects/flames/png/png_78.png" id="80_75sad"]
+[ext_resource type="Texture2D" uid="uid://b41q2tfpfs6gw" path="res://general/bosses/malgar/effects/flames/png/png_79.png" id="81_87jyw"]
+[ext_resource type="Texture2D" uid="uid://drebhl7o8ead6" path="res://general/bosses/malgar/effects/flames/png/png_80.png" id="82_34r3q"]
+[ext_resource type="Texture2D" uid="uid://blthjnbi1xcc1" path="res://general/bosses/malgar/effects/flames/png/png_81.png" id="83_st7vb"]
+[ext_resource type="Texture2D" uid="uid://brr1hr4qdb1qr" path="res://general/bosses/malgar/effects/flames/png/png_82.png" id="84_gkd6y"]
+[ext_resource type="Texture2D" uid="uid://wcd3jxkixjl0" path="res://general/bosses/malgar/effects/flames/png/png_83.png" id="85_jdmvf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6q0k"]
+shader = ExtResource("2_1m6o1")
+shader_parameter/pixel_size = 5.0
+shader_parameter/color_steps = 8.0
+shader_parameter/alpha_cutoff = 0.15
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ql4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qj3t5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1m6o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rnjdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ns8si")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xuufq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0gtp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hffow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_johdv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jhxhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_iqluu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vyjgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_yfa53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_r26h4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_p0n5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d406i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_eghlb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_xssph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_6islh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_m6ixl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_s2p28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_47jwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_v6xdv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_wea5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_rdn1v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_tspw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_jxxi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_a4r8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_oxcha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_klhw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_mm5ek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_ag75v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_jjs4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_2kqya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_vbd5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_k2kas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_oenrf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_doqiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_fr70w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_tioqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_vn2kb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_lspal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_7t0dg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_f46i6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_sy2v2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_durws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_lbvye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_3c2yi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_ehr3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_awatu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_2xw8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_g8pdr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_y0po5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_4yyak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_g7dqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_a8xor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_lsulk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_uwpr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ymhv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_aeckt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_2rd02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_raohh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_oad3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_yd7xv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_rlli4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_kcvxb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_030md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_p7r08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_kygbr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_qmxbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_ktpjv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_ogdkc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_j3ris")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_h0pe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_y1271")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_shvk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_cbnol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_455bw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_jcuux")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_75sad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_87jyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_34r3q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_st7vb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_gkd6y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_jdmvf")
+}],
+"loop": 0,
+"name": &"fire",
+"speed": 30.0
+}]
+
+[node name="FireWave" type="Node2D" unique_id=154791579]
+script = ExtResource("1_6mpmp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=340329995]
+texture_filter = 1
+material = SubResource("ShaderMaterial_o6q0k")
+position = Vector2(9, -9)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_3ql4l")
+animation = &"fire"
+frame = 83
+frame_progress = 1.0
