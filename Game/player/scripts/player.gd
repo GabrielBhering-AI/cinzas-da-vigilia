@@ -69,7 +69,7 @@ var max_heal_charges: int = 1
 var heal_amount: float = 5.0
 @export_range(0.25, 2.0, 0.05) var heal_cast_time: float = 0.85
 var heal_charges: int = 1
-const hits_per_heal: int = 5
+const hits_per_heal: int = 10
 var essence_hits: int = 0
 var essence_refill_serial: int = 0
 var essence_hit_serial: int = 0
@@ -638,7 +638,7 @@ func die() -> void:
 
 
 func show_game_over(allow_room_retry: bool = true) -> void:
-	if game_over_instance != null or test_room_retry_pending:
+	if is_instance_valid(game_over_instance) or test_room_retry_pending:
 		return
 	# Temporary arena retry. The Player persists outside the current scene.
 	# Reload the entire room instead of partially restoring a dead boss.

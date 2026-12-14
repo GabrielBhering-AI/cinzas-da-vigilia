@@ -128,7 +128,7 @@ func _process(delta: float) -> void:
 		return
 	# Reavalia a coleta se a habilidade basica for adquirida
 	# enquanto o jogador ainda estiver dentro da area.
-	if ability_name in ["dash_upgrade", "double_jump_upgrade"] and monitoring and not SaveManager.is_loading:
+	if monitoring and not SaveManager.is_loading and not SceneManager.is_transitioning:
 		for body in get_overlapping_bodies():
 			_on_body_entered(body)
 			if collected or is_queued_for_deletion():

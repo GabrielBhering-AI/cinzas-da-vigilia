@@ -1,7 +1,7 @@
 extends Node
 
 const SLOTS: Array[String] = ["save_01", "save_02", "save_03"]
-const DEFAULT_LEVEL: String = "uid://cilmdg5tpbdkk"
+const DEFAULT_LEVEL: String = "res://levels/01_terras_abandonadas/01_vila.tscn"
 
 var current_slot: int = 0
 var save_data: Dictionary

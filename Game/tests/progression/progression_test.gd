@@ -22,11 +22,11 @@ func run() -> void:
 	check(p.upgrade_stat("health") and p.hp == 12 and p.max_hp == 15, "health upgrade adds only capacity")
 	check(is_equal_approx(p.attack_area.damage,0.60), "independent upgrades")
 	p.heal_charges = 0
-	for i in range(4):
+	for i in range(9):
 		check(p.gain_heal_essence(), "accepted hit")
-	check(p.heal_charges == 0 and p.essence_hits == 4, "four hits insufficient")
+	check(p.heal_charges == 0 and p.essence_hits == 9, "nine hits insufficient")
 	p.gain_heal_essence()
-	check(p.heal_charges == 1 and p.essence_hits == 0, "fifth hit restores flask")
+	check(p.heal_charges == 1 and p.essence_hits == 0, "tenth hit restores flask")
 	check(not p.gain_heal_essence(), "full capacity does not charge")
 	for key in Player.MAX_UPGRADE_LEVELS:
 		while p.can_upgrade_stat(key):

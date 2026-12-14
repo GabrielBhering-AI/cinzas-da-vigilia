@@ -1,15 +1,15 @@
 @tool
 extends Area2D
-## V60: instance this scene and select one independent attribute in the Inspector.
+## V62: instance this scene and select one independent attribute in the Inspector.
 @export_enum("health", "damage", "speed", "healing", "flasks") var stat_kind: String = "health":
 	set(value):
 		stat_kind = value
 		queue_redraw()
-## Set a unique stable ID in the campaign; if empty, scene path + node path is used.
 @export var pickup_id: String = ""
 @export var acquire_sound: AudioStream
 const NAMES := {"health": "Vitalidade", "damage": "Afiação", "speed": "Agilidade", "healing": "Essência", "flasks": "Frasco"}
 const COLORS := {"health": Color("d56369"), "damage": Color("d8ae72"), "speed": Color("a9c9e0"), "healing": Color("8fbda0"), "flasks": Color("e5aa58")}
+const UPGRADE_UI := preload("res://collectibles/progression/stat_upgrade_ui.tscn")
 var collected := false
 var clock := 0.0
 
@@ -40,7 +40,6 @@ func _process(delta: float) -> void:
 	if is_instance_valid(p) and not p.progression_test_mode and _already_collected():
 		queue_free()
 		return
-	# If entered during a scene fade, retry once control is restored.
 	for body in get_overlapping_bodies():
 		_on_body_entered(body)
 		if collected:
@@ -63,10 +62,19 @@ func _on_body_entered(body: Node2D) -> void:
 	set_deferred("monitoring", false)
 	if acquire_sound != null:
 		AudioManager.play_world(acquire_sound, global_position)
-	var tween := create_tween().set_parallel(true)
-	tween.tween_property(self, "scale", Vector2(1.5, 1.5), 0.25)
-	tween.tween_property(self, "modulate:a", 0.0, 0.25)
-	tween.chain().tween_callback(queue_free)
+	_show_ui(p)
+	queue_free()
+
+func _show_ui(p: Player) -> void:
+	var ui: Node = p.get_node_or_null("StatUpgradeUI")
+	if ui == null:
+		ui = get_tree().get_first_node_in_group("StatUpgradeUI")
+	if ui == null:
+		ui = UPGRADE_UI.instantiate()
+		ui.name = "StatUpgradeUI"
+		p.add_child(ui)
+	if ui.has_method("show_upgrade"):
+		ui.call_deferred("show_upgrade", stat_kind, int(p.upgrade_levels.get(stat_kind, 0)))
 
 func _draw() -> void:
 	var tint: Color = COLORS.get(stat_kind, Color.WHITE)

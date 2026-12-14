@@ -214,30 +214,8 @@ func _on_retry_pressed() -> void:
 		await SaveManager.load_game()
 
 	else:
-		# Reinicia a partida desde o comeco
-		SaveManager.prepare_new_game(first_level_scene)
-
-		await SceneManager.transition_scene(
-			first_level_scene,
-			"",
-			Vector2.ZERO,
-			"up"
-		)
-
-		# Posiciona o Player no inicio da primeira fase
-		if is_instance_valid(player) and tree.current_scene != null:
-			var spawn: Node2D = tree.current_scene.find_child(
-				"PlayerSpawn",
-				true,
-				false
-			) as Node2D
-
-			if spawn != null:
-				player.global_position = spawn.global_position
-			else:
-				push_warning("PlayerSpawn nao encontrado!")
-
-			player.velocity = Vector2.ZERO
+		# Restart with the actual initial progression and abilities.
+		await SaveManager.start_new_game(first_level_scene)
 
 	# Encerra o Game Over
 	queue_free()

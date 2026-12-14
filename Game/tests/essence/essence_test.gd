@@ -48,19 +48,19 @@ func run() -> void:
 	boss._on_damage_taken(attack)
 	check(p.essence_hits==1,"zero damage does not add essence")
 	attack.damage=old_damage
-	for i in range(3):
+	for i in range(8):
 		attack.set_activate(false)
 		boss._on_damage_taken(attack)
-	check(p.essence_hits==4 and p.heal_charges==2, "four hits do not fill flask")
+	check(p.essence_hits==9 and p.heal_charges==2, "nine hits do not fill flask")
 	attack.set_activate(false)
 	boss._on_damage_taken(attack)
-	check(p.essence_hits==0 and p.heal_charges==3, "fifth hit transfers exactly one full flask")
+	check(p.essence_hits==0 and p.heal_charges==3, "tenth hit transfers exactly one full flask")
 	for i in range(3):
 		attack.set_activate(false)
 		boss._on_damage_taken(attack)
 	check(p.essence_hits==0 and p.heal_charges==3, "no fourth flask or hidden essence")
 	p.heal_charges=1
-	for i in range(7):
+	for i in range(12):
 		attack.set_activate(false)
 		boss._on_damage_taken(attack)
 	check(p.heal_charges==2 and p.essence_hits==2,"continues collecting if another flask is empty")
