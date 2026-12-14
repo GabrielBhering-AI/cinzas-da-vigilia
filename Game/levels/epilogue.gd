@@ -20,10 +20,34 @@ var saved := false
 var leaving := false
 var memories := 0
 var shortcuts := 0
-var story: Array[String] = []
+const STONE := preload("res://00_global/lore/memorial_v3/05.png")
+const FLAMES := [
+	preload("res://levels/aurora_0.png"), preload("res://levels/aurora_1.png"),
+	preload("res://levels/aurora_2.png"), preload("res://levels/aurora_3.png")
+]
+const GRAVES := [132,348,80,400,28,452]
+const CREDITS_START := 19.0
+const SCROLL_SPEED := 21.0
+const CREDITS := [
+	["CINZAS DA VIGÍLIA",21],
+	["Criação e direção",12],
+	["Gabriel Oliveira Bhering",19],
+	["Arte de Nethram",12],
+	["artistworld",16],
+	["Efeitos visuais",12],
+	["Frakassets   ·   Willosuna",16],
+	["NogitsuneGurl   ·   Versaforge",16],
+	["PVFX Foundry",16],
+	["Motor de jogo",12],
+	["Godot Engine",16],
+	["A todos que caminharam conosco",12],
+	["Obrigado por jogar",19]
+]
 var back := Button.new()
-var flame := ColorRect.new()
-var fire := ShaderMaterial.new()
+var hall_light := ShaderMaterial.new()
+var credit_time := 0.0
+var credits_height := 0.0
+var halo := GradientTexture2D.new()
 
 func _ready() -> void:
 	var p := get_tree().get_first_node_in_group("Player")
@@ -36,21 +60,17 @@ func _ready() -> void:
 	saved = bool(SaveManager.read_save_data().get("persistent_data",{}).get("guardian:ultima_vigilia",false))
 	for key in ["ecos","cinzas"]:
 		if SaveManager.persistent_data.get("switch:"+key,false): shortcuts += 1
-	story.append("A chama pulsava no ritmo do meu coração.")
-	story.append("Por um instante, senti o peso da coroa.")
-	if complete:
-		story.append("E ouvi seis vozes repetirem meu juramento.")
-		story.append("Desta vez, pude me despedir.")
-	else:
-		story.append("Senti o ferro ceder sob os dedos.")
-	story.append("Deixei que a chama seguisse seu caminho.")
-	story.append("Pelas frestas do salão, entrou a manhã.")
-	fire.shader = preload("res://levels/eternal_fire.gdshader")
-	flame.material = fire
-	flame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	flame.size = Vector2(178,190)
-	flame.position = Vector2(SHRINE-89,40)
-	add_child(flame)
+	hall_light.shader = preload("res://levels/aurora.gdshader")
+	material = hall_light
+	halo.gradient = Gradient.new()
+	halo.gradient.colors = PackedColorArray([Color.WHITE, Color(1,1,1,0)])
+	halo.width = 128
+	halo.height = 128
+	halo.fill = GradientTexture2D.FILL_RADIAL
+	halo.fill_from = Vector2(0.5,0.5)
+	halo.fill_to = Vector2(1.0,0.5)
+	for row in CREDITS:
+		credits_height += _spacing(row[1])
 	back.text = "Voltar ao menu"
 	back.position = Vector2(161,231)
 	back.size = Vector2(158,26)
@@ -79,38 +99,36 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if finished:
 		_return_to_title()
-	elif elapsed < 0 and absf(x-SHRINE) < 80:
+	elif elapsed < 0 and x >= SHRINE-79:
 		walking = false
 		elapsed = 0.0
 		facing = 1
 		AudioManager.play_ui(Memories.DISCOVERY_SOUND)
-	elif elapsed >= 0 and fmod(elapsed,4.5)>0.45:
-		elapsed = (floorf(elapsed/4.5)+1.0)*4.5
 
 func _process(delta: float) -> void:
 	if SceneManager.is_transitioning or leaving: return
 	clock += delta
-	fire.set_shader_parameter("age",clock)
-	fire.set_shader_parameter("freedom",_release())
-	flame.position.y = 40.0-24.0*_release()+sin(clock*1.7)*2.0
-	if Memories.mode != "":
-		queue_redraw()
-		return
+	queue_redraw()
+	var dawn := smoothstep(1.0,11.5,elapsed)
+	hall_light.set_shader_parameter("dawn",dawn)
+	hall_light.set_shader_parameter("heat",(0.86+0.05*sin(clock*5.4))*(1.0-smoothstep(7,12.5,elapsed)))
+	if Memories.mode != "": return
 	if elapsed < 0:
 		var direction := Input.get_axis("left","right")
 		if direction == 0: direction = Input.get_axis("ui_left","ui_right")
-		walking = absf(direction)>0.05 and (direction<0 and x>24 or direction>0 and x<SHRINE-62)
-		if walking:
-			facing = 1 if direction>0 else -1
-			x = clampf(x+direction*delta*86.0,24,SHRINE-62)
+		var next_x := clampf(x+direction*delta*86.0,24,SHRINE-66)
+		walking = not is_equal_approx(next_x,x)
+		if walking: facing = 1 if direction>0 else -1
+		x = next_x
 	elif not finished:
 		elapsed += delta
-		x = move_toward(x,SHRINE-62,32.0*delta)
-		if elapsed >= story.size()*4.5:
-			finished = true
-			back.show()
-			back.grab_focus()
-	queue_redraw()
+		if elapsed >= CREDITS_START:
+			var fast := Input.is_action_pressed("action") or Input.is_action_pressed("ui_accept")
+			credit_time += delta*(4.0 if fast else 1.0)
+			if credit_time*SCROLL_SPEED > credits_height+285:
+				finished = true
+				back.show()
+				back.grab_focus()
 
 func _caption(line: String, y: int, px: int, tint: Color) -> void:
 	var pos := Vector2(0,y)
@@ -123,73 +141,99 @@ func _knight(at: float,frame: int,side: int,tint: Color) -> void:
 	draw_texture_rect_region(HERO,Rect2(-40,-40,80,80),src,tint)
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
-func _release() -> float:
-	var start := (story.size()-2)*4.5
-	return smoothstep(start-1.2,start+3.5,elapsed)
+func _fire(kind: int, at: Vector2, offset: float, scale_factor: float, opacity: float) -> void:
+	if opacity <= 0 or scale_factor < 0.02: return
+	var sheet: Texture2D = FLAMES[kind]
+	var cell := sheet.get_width()/8
+	var frame := floori(clock*16+offset*16)%64
+	var source := Rect2((frame%8)*cell,(frame/8)*cell,cell,cell)
+	var size := roundf(cell*scale_factor)
+	var dest := Rect2(roundf(at.x-size/2),roundf(at.y-size),size,size)
+	var radius := size*0.68
+	var center := at-Vector2(0,size*0.29)
+	draw_texture_rect(halo,Rect2(center-Vector2.ONE*radius,Vector2.ONE*radius*2),false,Color(1,0.64,0.09,0.27*opacity))
+	draw_texture_rect_region(sheet,dest,source,Color(1,1,1,opacity))
+
+func _tribute() -> void:
+	# The outer tongues leave first. The last two embers come from the core.
+	for i in range(6):
+		var target := Vector2(GRAVES[i],180)
+		var rise := smoothstep(0.6+0.45*i,2.6+0.45*i,elapsed)
+		var pixels := floorf(53*rise)
+		if pixels>0:
+			draw_texture_rect_region(STONE,Rect2(target.x-21,228-pixels,42,pixels),Rect2(0,0,42,pixels))
+	for side in [-1,1]:
+		for j in range(2,0,-1):
+			var shrink := smoothstep(4.6+(2-j)*2.1,7.0+(2-j)*2.1,elapsed)
+			_fire(j,Vector2(240+side*13*j,224),side*j+3,1.0-shrink*0.78,1.0-shrink)
+	var last := smoothstep(8.9,12.1,elapsed)
+	_fire(0,Vector2(240,224),3,1.0-last,1.0-last)
+	for i in range(6):
+		var start := 4.3+i*1.12
+		if elapsed<start: continue
+		var flight := smoothstep(start,start+2.65,elapsed)
+		var launch := Vector2(240,154+6*i)
+		var target := Vector2(GRAVES[i],180)
+		var pos := launch.lerp(target,flight)
+		pos.y -= (63+6*i)*sin(PI*flight)
+		var glow := smoothstep(start,start+0.4,elapsed)
+		for j in range(1,12):
+			var part := maxf(0,flight-j*0.011)
+			var spark := launch.lerp(target,part)
+			spark.y -= (63+6*i)*sin(PI*part)
+			draw_circle(spark,1.5,Color(1,0.73,0.15,(1.0-j/12.0)*glow*sin(PI*flight)))
+		_fire(3,pos,i,1.0+0.28*sin(PI*flight),glow)
+		var warmth := smoothstep(0.78,1,flight)
+		draw_texture_rect(halo,Rect2(target-Vector2(31,22),Vector2(62,66)),false,Color(1,0.53,0.08,warmth*0.24))
+
+func _spacing(px: int) -> float:
+	return 27.0 if px==12 else (74.0 if px>=19 else 39.0)
+
+func _credits() -> void:
+	var fade := smoothstep(0,2.4,elapsed-CREDITS_START)
+	var return_light := smoothstep(credits_height+225,credits_height+285,credit_time*SCROLL_SPEED)
+	draw_rect(Rect2(0,0,480,270),Color(0.035,0.022,0.047,0.93*fade*(1.0-return_light)))
+	var y := 294.0-credit_time*SCROLL_SPEED
+	for row in CREDITS:
+		var alpha := smoothstep(0,35,y)*(1.0-smoothstep(247,277,y))
+		if alpha>0:
+			_caption(row[0],roundi(y),row[1],Color(GOLD if row[1]==12 else IVORY,alpha))
+		y += _spacing(row[1])
+	if credit_time<5:
+		_caption("Segure E para acelerar",258,10,Color(GOLD,fade*(1.0-smoothstep(4,5,credit_time))))
 
 func _draw() -> void:
-	var light := _release()
-	var tint := Color("b2a3b0").lerp(Color("ffdb9c"),light)
-	draw_texture_rect(HALL,Rect2(0,0,480,FLOOR_Y),false,tint)
-	draw_texture_rect(FLOOR_ART,Rect2(0,FLOOR_Y,480,42),false,tint)
-	draw_rect(Rect2(0,0,480,270),Color(0.045,0.018,0.065,0.35-light*0.18))
-	for i in range(12):
-		var left := float(i*51-60)+sin(clock*0.33+i)*6
-		var beam := PackedVector2Array([Vector2(left,0),Vector2(left+10,0),Vector2(left-35,228),Vector2(left-83,228)])
-		draw_colored_polygon(beam,Color(1,0.84,0.44,light*0.1))
-	var origin := Vector2(SHRINE,155-24*light)
-	var gold := Color("ff3d19").lerp(Color("ffdd72"),light)
-	for i in range(16):
-		draw_circle(origin,112-i*6,Color(gold,0.014+0.008*light))
-		draw_rect(Rect2(240-i*4,228+i*2,i*8,2),Color(gold,(1.0-i/16.0)*0.46))
-	for i in range(110):
-		var phase := fposmod(i*0.618+clock*(0.12+0.013*(i%7)),1.0)
-		var drift := sin(i*17.0+phase*3.0+clock*0.4)
-		var width := (15.0+phase*66.0)*(1.0+light*2.2)
-		var at := Vector2(240+drift*width,220-phase*234)
-		draw_line(at,at+Vector2(drift,2+i%3),Color(gold,sin(phase*PI)*0.87),1)
-	for side in [-1,1]:
-		var previous := Vector2(240+side*30,155)
-		for j in range(20):
-			var t := j/19.0
-			var drop := smoothstep(0.0,0.74,light)*pow(1.0-t,2.0)
-			var at := Vector2(240+side*(30+t*124+drop*30),155+t*73+sin(t*PI)*19+drop*86)
-			var angle: float = (at-previous).angle() if j>0 else side*0.8
-			previous = at
-			var opacity := 1.0-smoothstep(0.05,0.8,light)
-			draw_set_transform(at,angle,Vector2(1.0,0.48 if j%2 else 1.0))
-			var link := PackedVector2Array()
-			for k in range(17):
-				var a := k*TAU/16
-				link.append(Vector2(6.6*cos(a),3.3*sin(a)))
-			draw_polyline(link,Color("180e1c",opacity),3.0,true)
-			draw_polyline(link,Color("aa7260",opacity),1.25,true)
-			draw_line(Vector2(-3,-3),Vector2(3,-3),Color("ffe5ad",opacity*0.8),0.9)
-			draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
-		if light>0:
-			for i in range(55):
-				var phase := fposmod(i*0.618+clock*0.16,1.0)
-				var at := Vector2(240+side*(26+phase*170),155-90*phase+sin(phase*5)*25+sin(i*87.1)*phase*48)
-				draw_line(at,at+Vector2(side*3,-2),Color(1,0.86,0.47,light*sin(PI*phase)),1.2)
-	if complete and elapsed >= 7:
-		var alpha := smoothstep(7,10,elapsed)*(1.0-smoothstep(16,20,elapsed))
-		for at in [40,86,133,347,394,440]:
-			_knight(at,0,1 if at<SHRINE else -1,Color(1.0,0.88,0.65,alpha*0.72))
-	_knight(x,12+int(clock*10)%8 if walking else 0,facing,Color.WHITE)
-	draw_rect(Rect2(0,231,480,39),Color(NIGHT,0.68))
+	draw_texture_rect(HALL,Rect2(0,0,480,228),false)
+	draw_texture_rect(FLOOR_ART,Rect2(0,228,480,42),false)
+	var dawn := smoothstep(1,11.5,elapsed)
+	for i in range(14):
+		var x0 := i*39.0+10+sin(clock*0.4+i)*6
+		var ray := PackedVector2Array([Vector2(x0,0),Vector2(x0+8,0),Vector2(x0-15,228),Vector2(x0-80,228)])
+		draw_colored_polygon(ray,Color(1.0,0.74,0.34,dawn*(0.04+i%3*0.044)))
+	for i in range(68):
+		var phase := fposmod(clock*(0.04+(i%11)*0.005)+i*0.618,1.0)
+		var pos := Vector2(fposmod(i*173+sin(clock+i)*12+10,480),229-phase*230)
+		draw_rect(Rect2(pos,Vector2(1,1+i%2)),Color(1,0.76,0.28,0.64*sin(phase*PI)))
+	_tribute()
+	var frame := 12+int(clock*10)%8 if walking else 0
+	if elapsed>=2.6 and elapsed<17.8:
+		frame = 20+clampi(int((elapsed-2.6)*7),0,3)
+	_knight(x,frame,facing,Color.WHITE)
 	if finished:
-		draw_rect(Rect2(0,0,480,82),Color(NIGHT,0.51))
-		_caption("A VIGÍLIA TERMINOU",22,11,GOLD)
-		_caption("Os nomes da Ordem" if complete else "A primeira aurora",50,23,IVORY)
-		_caption("Lembranças  %d / 6      •      Atalhos secretos  %d / 2" % [memories,shortcuts],71,12,GOLD)
-		if not saved: _caption("Não foi possível registrar a vitória.",105,12,IVORY)
-	elif elapsed < 0:
-		_caption("EPÍLOGO",29,12,GOLD)
-		_caption("O último juramento",55,22,IVORY)
-		_caption("[E]  Libertar a chama" if absf(x-SHRINE)<44 else "A / D    •    Aproxime-se da chama",248,13,GOLD)
+		_caption("A VIGÍLIA TERMINOU",39,21,IVORY)
+		_caption("Lembranças  %d / 6      •      Atalhos secretos  %d / 2" % [memories,shortcuts],64,12,GOLD)
+		if not saved: _caption("Não foi possível registrar a vitória.",103,12,IVORY)
+	elif elapsed >= CREDITS_START:
+		_credits()
+	elif elapsed<0:
+		_caption("EPÍLOGO",24,11,GOLD)
+		_caption("A primeira manhã",48,20,IVORY)
+		_caption("[E]  Honrar os caídos" if x>=SHRINE-79 else "A / D    •    Aproxime-se da chama",255,13,GOLD)
 	else:
-		var index := mini(story.size()-1,int(elapsed/4.5))
-		var t := fmod(elapsed,4.5)
-		var alpha := smoothstep(0,0.55,t)*(1.0-smoothstep(4,4.5,t))
-		_caption(story[index],34,15,Color(IVORY,alpha))
-		_caption("E    •    Avançar",248,11,GOLD)
+		var line := "Lembro o juramento de cada um de vocês." if complete else "Vocês guardaram esta chama até o fim."
+		if elapsed>=5: line = "Que a luz que vocês protegeram vele por vocês."
+		if elapsed>=13: line = "Em memória dos que deram a vida pela chama."
+		var begin := 13.0 if elapsed>=13 else (5.0 if elapsed>=5 else 0.0)
+		var end := 18.9 if elapsed>=13 else (13.0 if elapsed>=5 else 5.0)
+		var alpha := smoothstep(begin,begin+0.65,elapsed)*(1.0-smoothstep(end-0.65,end,elapsed))
+		_caption(line,34,15,Color(IVORY,alpha))

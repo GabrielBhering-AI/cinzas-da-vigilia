@@ -108,8 +108,8 @@ const ENDING = [
 	"O último cavaleiro jamais recuperou seu nome.",
 	"Mas, no silêncio do salão, recordou as palavras que pronunciara de joelhos.",
 	"“Juro proteger todos aqueles que vivem sob a luz da chama.”",
-	"Entre as cinzas do rei, a chama ainda ardia. Livre da coroa, procurava outro coração.",
-	"Restava uma escolha. Tomar o lugar do rei ou deixar a chama livre para sempre."
+	"Entre as cinzas de Nethram, a chama ainda ardia. Em sua luz, o cavaleiro reconheceu o lugar onde seus irmãos haviam caído.",
+	"Por toda a vida, eles haviam guardado a chama. Agora era a vez de a chama velar por eles."
 ]
 var ending_active := false
 var ash_time := 0.0
