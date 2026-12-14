@@ -1,0 +1,902 @@
+class_name Player extends CharacterBody2D
+
+signal ability_acquired(ability_name: String)
+
+
+#region /// on ready variables
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var attack_sprite: Sprite2D = %AttackSprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+@onready var one_way_platform_shape_cast: ShapeCast2D = $OneWayPlatformShapeCast
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var attack_area: AttackArea = %AttackArea
+@onready var stun_state: PlayerStateStun = %Stun
+@onready var heal_state: PlayerState = %Heal
+@onready var damage_cooldown: Timer = $DamageCooldown
+@onready var death_state: PlayerStateDeath = %Death
+@onready var dash_state: PlayerState = %Dash
+@onready var ability_visuals: PlayerAbilityVisuals = $AbilityVisuals
+@onready var ground_slam_state: PlayerStateGroundSlam = %GroundSlam
+@onready var slam_attack_area: AttackArea = $SlamAttackArea
+@onready var morph_state: PlayerStateMorphRoll = %MorphRoll
+@onready var collision_morph: CollisionShape2D = $CollisionMorph
+#endregion
+
+
+
+#region /// export variables
+@export var move_speed : float = 150
+@export var max_fall_velocity : float = 600.0
+@export var invulnerability_duration: float = 0.8
+@export var hurt_sound: AudioStream
+var is_invulnerable: bool = false
+@export var blink_interval: float = 0.1
+
+var blink_timer: float = 0.0
+var blink_dimmed: bool = false
+@export_file("*.tscn") var game_over_scene: String
+
+var game_over_instance: CanvasLayer = null
+@export_category("Ability Debug")
+
+@export var unlock_all_abilities_for_testing: bool = false
+@export var test_upgraded_dash: bool = false
+@export var test_upgraded_ground_slam: bool = false
+#endregion
+
+#region /// State Machine Variables
+var states : Array[ PlayerState ]
+var current_state : PlayerState :
+	get : return states.front()
+var previous_state : PlayerState :
+	get : return states[ 1 ]
+#endregion
+
+#region /// player stats
+var hp : float = 20
+var max_hp : float = 20
+@export_category("Cura / Frasco de Cinzas")
+@export_range(1, 9, 1) var max_heal_charges: int = 3
+@export var heal_amount: float = 5.0
+@export_range(0.25, 2.0, 0.05) var heal_cast_time: float = 0.85
+var heal_charges: int = 3
+var heal_progress: float = 0.0
+var heal_casting: bool = false
+var heal_flash: float = 0.0
+var dash : bool = false
+var dash_upgrade: bool = false
+var dash_invulnerable: bool = false
+var double_jump : bool = false
+var ground_slam : bool = false
+var ground_slam_upgrade: bool = false
+var slam_invulnerable: bool = false
+var morph_roll : bool = false
+var morph_active: bool = false
+var air_jump_used: bool = false
+var air_dash_used: bool = false
+var dash_cooldown_remaining: float = 0.0
+var was_on_floor: bool = false
+var floor_initialized: bool = false
+#endregion
+
+#region /// standard variables
+var direction : Vector2 = Vector2.ZERO
+var gravity : float  = 980
+var gravity_multiplier : float = 1.0
+#endregion
+
+
+
+
+func _ready() -> void:
+	if get_tree().get_first_node_in_group("Player") != self:
+		queue_free()
+		return
+
+	heal_charges = max_heal_charges
+	initialize_states()
+
+	call_deferred("reparent", get_tree().root)
+
+	Messages.player_healed.connect(_on_player_healed)
+	damage_cooldown.timeout.connect(_on_damage_cooldown_timeout)
+	pass
+
+
+
+
+
+func _unhandled_input(event: InputEvent) -> void:
+
+	if current_state == death_state:
+		return
+
+	# TESTE TEMPORARIO DE DANO - TECLA K
+	if event is InputEventKey:
+
+		if event.keycode == KEY_K and event.pressed and not event.echo:
+
+			take_damage(5.0)
+
+	if current_state == stun_state:
+		return
+
+	if current_state == death_state:
+		return
+
+	# Cura e um compromisso: sem ataques ou movimento durante o canal.
+	if current_state == heal_state:
+		return
+	if event.is_action_pressed("heal") and not event.is_echo():
+		if can_start_heal():
+			change_state(heal_state)
+		return
+
+	# Bloqueia comandos durante habilidades
+	if current_state == dash_state:
+		return
+
+	if current_state == ground_slam_state:
+		return
+
+	# =====================================
+	# MORPH ROLL
+	# =====================================
+
+	# Quando transformado, somente o estado
+	# MorphRoll controla os comandos
+	if current_state == morph_state:
+
+		change_state(
+			current_state.handle_input(event)
+		)
+
+		return
+
+	# Inicia a transformacao
+	if event.is_action_pressed("morph_roll"):
+
+		if can_morph_roll():
+
+			change_state(morph_state)
+
+			return
+
+	# =====================================
+	# DASH
+	# =====================================
+
+	if event.is_action_pressed("dash"):
+
+		if can_dash():
+
+			if current_state == %Attack:
+
+				var attack_state: PlayerStateAttack = (
+					current_state as PlayerStateAttack
+				)
+
+				attack_state.dash_buffered = true
+
+				return
+
+			update_direction()
+
+			change_state(dash_state)
+
+			return
+
+	# =====================================
+	# GROUND SLAM
+	# =====================================
+
+	if event.is_action_pressed("down"):
+
+		if can_ground_slam():
+
+			change_state(ground_slam_state)
+
+			return
+
+	# Pulo com altura variavel
+	if event.is_action_released("jump") and velocity.y < 0:
+
+		velocity.y *= 0.5
+
+	# Interacao
+	if event.is_action_pressed("action"):
+
+		Messages.player_interacted.emit(self)
+
+	# Maquina de estados
+	change_state(
+		current_state.handle_input(event)
+	)
+
+
+
+
+
+func _process(_delta: float) -> void:
+	if heal_flash > 0.0:
+		heal_flash = maxf(0.0, heal_flash - _delta)
+		queue_redraw()
+
+	# Durante a morte, atualiza somente o Death State
+	if current_state == death_state:
+		change_state(current_state.process(_delta))
+		return
+
+	# Funcionamento normal do jogador
+	update_direction()
+	change_state(current_state.process(_delta))
+
+	# Efeito visual de invulnerabilidade
+	update_invulnerability_blink(_delta)
+
+
+
+
+func _physics_process(_delta: float) -> void:
+
+	if current_state == death_state:
+		return
+
+	# Verifica a forma do jogador ao receber dano
+	if current_state == stun_state:
+
+		if stun_state.resolve_morph_hit():
+
+			return
+
+	# Atualiza o cooldown do Dash
+	dash_cooldown_remaining = maxf(
+		dash_cooldown_remaining - _delta,
+		0.0
+	)
+
+	# Restante do codigo continua igual
+
+	# Aplica a gravidade
+	velocity.y += (
+		gravity * _delta * gravity_multiplier
+	)
+
+	# Define o limite de velocidade vertical
+	var fall_limit: float = max_fall_velocity
+
+	# Permite uma queda mais rapida durante o Slam
+	if current_state == ground_slam_state:
+
+		fall_limit = maxf(
+			max_fall_velocity,
+			ground_slam_state.get_active_slam_speed()
+		)
+
+	velocity.y = clampf(
+		velocity.y,
+		-10000.0,
+		fall_limit
+	)
+
+	move_and_slide()
+
+	# Recupera as habilidades aereas
+	if is_on_floor():
+
+		air_jump_used = false
+		air_dash_used = false
+
+	# Detecta quando o jogador aterrissa
+	if floor_initialized:
+
+		if not was_on_floor and is_on_floor():
+
+			# O Ground Slam possui audio proprio
+			if current_state != ground_slam_state:
+
+				AudioManager.play_world(
+					AudioManager.land,
+					global_position
+				)
+
+	# Atualiza o estado do chao
+	was_on_floor = is_on_floor()
+	floor_initialized = true
+
+	# Atualiza a maquina de estados
+	change_state(
+		current_state.physics_process(_delta)
+	)
+
+
+
+
+
+
+func initialize_states() -> void:
+	states = []
+	
+	for c in $States.get_children():
+		if c is PlayerState:
+			states.append( c )
+			c.player = self
+		pass
+	
+	if states.size() == 0:
+		return
+	
+	for state in states:
+		state.init()
+	
+	change_state( current_state )
+	current_state.enter()
+	$Label.text = current_state.name
+	pass
+
+
+
+
+func change_state(new_state: PlayerState) -> void:
+
+	if new_state == null:
+		return
+
+	# Se recebeu dano enquanto transformado,
+	# retorna ao MorphRoll depois do Stun
+	if current_state == stun_state and morph_active:
+
+		if new_state != death_state and new_state != stun_state:
+
+			new_state = morph_state
+
+	if new_state == current_state:
+		return
+
+	if current_state:
+
+		current_state.exit()
+
+	states.push_front(new_state)
+
+	current_state.enter()
+
+	states.resize(3)
+
+	$Label.text = current_state.name
+
+func update_direction() -> void:
+
+	if current_state == dash_state:
+		return
+
+	if current_state == ground_slam_state:
+		return
+
+	if morph_active:
+		return
+
+	# Restante do codigo permanece igual
+
+	# Restante da funcao permanece igual
+
+	var prev_direction: Vector2 = direction
+
+	var x_axis = Input.get_axis("left", "right")
+	var y_axis = Input.get_axis("up", "down")
+
+	direction = Vector2(x_axis, y_axis)
+
+	if prev_direction.x != direction.x:
+
+		attack_area.flip(direction.x)
+
+		if direction.x < 0:
+
+			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			attack_sprite.position.x = -24
+
+		elif direction.x > 0:
+
+			sprite.flip_h = false
+			attack_sprite.flip_h = false
+			attack_sprite.position.x = 24
+
+
+
+
+func can_start_heal() -> bool:
+	return hp > 0.0 and hp < max_hp and heal_charges > 0 and is_on_floor() and not morph_active and not SaveManager.is_loading and not SceneManager.is_transitioning and (current_state == %Idle or current_state == %Run)
+
+func complete_heal() -> bool:
+	if not heal_casting or heal_charges <= 0 or hp <= 0.0 or hp >= max_hp or heal_progress < 1.0 or SaveManager.is_loading or SceneManager.is_transitioning:
+		return false
+	heal_charges -= 1
+	hp = minf(max_hp, hp + heal_amount)
+	heal_casting = false
+	heal_flash = 0.55
+	queue_redraw()
+	return true
+
+func cancel_heal() -> void:
+	if current_state == heal_state:
+		change_state(%Idle if is_on_floor() else %Fall)
+	heal_casting = false
+	heal_progress = 0.0
+	queue_redraw()
+
+func refill_heals() -> void:
+	cancel_heal()
+	heal_charges = max_heal_charges
+
+func restore_health_and_heals() -> void:
+	# Nao ressuscita o jogador nem altera as habilidades.
+	if hp <= 0.0 or current_state == death_state:
+		return
+	refill_heals()
+	hp = max_hp
+	heal_flash = 0.55
+	queue_redraw()
+
+func _draw() -> void:
+	if heal_casting:
+		var center := Vector2(0, -29)
+		draw_arc(center, 20.0, 0.0, TAU, 40, Color(0.75, 0.55, 0.27, 0.35), 1.0, true)
+		draw_arc(center, 20.0, -PI / 2.0, -PI / 2.0 + TAU * heal_progress, 40, Color(1.0, 0.82, 0.40, 0.95), 2.0, true)
+		for i in range(6):
+			var angle := float(i) * TAU / 6.0 + heal_progress * TAU
+			var pos := center + Vector2(cos(angle), sin(angle)) * (22.0 - 9.0 * heal_progress)
+			draw_circle(pos, 1.5, Color(1.0, 0.83, 0.45, 0.9))
+	if heal_flash > 0.0:
+		var strength := heal_flash / 0.55
+		draw_arc(Vector2(0, -28), 20.0 + 20.0 * (1.0 - strength), 0.0, TAU, 40, Color(1.0, 0.85, 0.5, strength), 2.0, true)
+
+func _on_player_healed(amount: float) -> void:
+	# Nao permite recuperar vida depois de morrer
+	if current_state == death_state:
+		return
+
+	if hp <= 0.0:
+		return
+
+	# Recupera a vida normalmente
+	hp = clampf(hp + amount, 0.0, max_hp)
+
+
+
+
+func take_damage(
+	amount: float,
+	source_position: Vector2 = Vector2.ZERO
+) -> bool:
+
+	# Impede dano invalido ou repetido
+	if amount <= 0.0:
+		return false
+
+	if hp <= 0.0 or is_invulnerable or dash_invulnerable or slam_invulnerable:
+		return false
+
+	
+	# Reduz a vida
+	hp = clampf(hp - amount, 0.0, max_hp)
+
+	# Se o dano for fatal, inicia a morte
+	if hp <= 0.0:
+		die()
+		return true
+
+	# Som normal quando recebe dano
+	if hurt_sound != null:
+		AudioManager.play_world(
+			hurt_sound,
+			global_position
+		)
+
+	# Ativa a invulnerabilidade
+	is_invulnerable = true
+	damage_cooldown.start(invulnerability_duration)
+
+	
+	# Reinicia o efeito de piscar
+	blink_timer = 0.0
+	blink_dimmed = false
+	sprite.self_modulate.a = 1.0
+
+
+	# Define a direcao do empurrao
+	var push_direction: float = 0.0
+
+	if source_position != Vector2.ZERO:
+		push_direction = signf(
+			global_position.x - source_position.x
+		)
+
+	if is_zero_approx(push_direction) and source_position != Vector2.ZERO:
+		push_direction = 1.0 if sprite.flip_h else -1.0
+
+	stun_state.knockback_direction = push_direction
+
+	# Entra no estado de atordoamento
+	change_state(stun_state)
+
+	return true
+
+
+
+
+func _on_damage_cooldown_timeout() -> void:
+	is_invulnerable = false
+
+	blink_timer = 0.0
+	blink_dimmed = false
+
+	sprite.self_modulate.a = 1.0
+
+
+
+func update_invulnerability_blink(delta: float) -> void:
+	if not is_invulnerable:
+		return
+
+	blink_timer += delta
+
+	if blink_timer >= blink_interval:
+		blink_timer = 0.0
+		blink_dimmed = not blink_dimmed
+
+		if blink_dimmed:
+			sprite.self_modulate.a = 0.35
+		else:
+			sprite.self_modulate.a = 1.0
+
+
+func die() -> void:
+	# Impede executar a morte novamente
+	if current_state == death_state:
+		return
+
+	# Zera a vida
+	hp = 0.0
+
+	# Interrompe a invulnerabilidade
+	is_invulnerable = false
+	damage_cooldown.stop()
+
+	# Encerra o efeito de piscar
+	blink_timer = 0.0
+	blink_dimmed = false
+	sprite.self_modulate.a = 1.0
+
+	# Entra no estado de morte
+	change_state(death_state)
+
+
+func show_game_over() -> void:
+	if game_over_instance != null:
+		return
+
+	if game_over_scene.is_empty():
+		push_error("Configure Game Over Scene no Inspector.")
+		return
+
+	var packed_scene: PackedScene = load(game_over_scene) as PackedScene
+
+	if packed_scene == null:
+		push_error("Nao foi possivel carregar a cena de Game Over.")
+		return
+
+	game_over_instance = packed_scene.instantiate() as CanvasLayer
+
+	get_tree().root.add_child(game_over_instance)
+
+
+func reset_after_death() -> void:
+	dash_invulnerable = false
+	slam_invulnerable = false
+	# Restaura a vida e os frascos
+	hp = max_hp
+	heal_charges = max_heal_charges
+	heal_casting = false
+	heal_progress = 0.0
+	heal_flash = 0.0
+	queue_redraw()
+
+	# Cancela a invulnerabilidade antiga
+	is_invulnerable = false
+	damage_cooldown.stop()
+	blink_timer = 0.0
+	blink_dimmed = false
+
+	# Restaura os sprites
+	sprite.visible = true
+	sprite.modulate = Color.WHITE
+	sprite.self_modulate = Color.WHITE
+	sprite.rotation = 0.0
+
+	attack_sprite.modulate = Color.WHITE
+
+	# Interrompe a animacao de morte
+	animation_player.stop()
+
+	# Cancela o movimento
+	velocity = Vector2.ZERO
+	direction = Vector2.ZERO
+	was_on_floor = false
+	floor_initialized = false
+	air_jump_used = false
+	air_dash_used = false
+	dash_cooldown_remaining = 0.0
+
+	# Garante que nao exista ataque ativo
+	attack_area.set_deferred("monitoring", false)
+	slam_attack_area.set_deferred("monitoring", false)
+	
+	ability_visuals.clear_effects()
+
+# Restaura a forma humana ao renascer
+	set_morph_form(false)
+
+	change_state(%Idle)
+
+func can_use_ability(ability_name: String) -> bool:
+
+	if unlock_all_abilities_for_testing:
+		return true
+
+	return has_ability(ability_name)
+
+
+func has_upgraded_dash() -> bool:
+	# O teste do aprimoramento e independente do teste das habilidades basicas.
+	return dash_upgrade or test_upgraded_dash
+
+
+func has_upgraded_ground_slam() -> bool:
+	return ground_slam_upgrade or test_upgraded_ground_slam
+
+
+func can_double_jump() -> bool:
+
+	if not can_use_ability("double_jump"):
+		return false
+
+	if air_jump_used:
+		return false
+
+	if is_on_floor():
+		return false
+
+	if hp <= 0.0:
+		return false
+
+	return true
+
+
+func can_dash() -> bool:
+
+	# Verifica se a habilidade foi desbloqueada
+	if not can_use_ability("dash"):
+		return false
+
+	# Verifica se o jogador esta vivo
+	if hp <= 0.0:
+		return false
+
+	# Verifica o cooldown
+	if dash_cooldown_remaining > 0.0:
+		return false
+
+	# Impede mais de um Dash no ar
+	if not is_on_floor() and air_dash_used:
+		return false
+
+	# Evita cancelar o salto antes de sair do chao
+	if is_on_floor() and velocity.y < 0.0:
+		return false
+
+	# Permite cancelar ataques aereos com o Dash
+	if current_state == %Attack:
+		return true
+
+	# Estados normais que permitem o Dash
+	if current_state in [
+		%Idle,
+		%Run,
+		%Jump,
+		%Fall,
+		%DoubleJump
+	]:
+		return true
+
+	return false
+
+
+func can_ground_slam() -> bool:
+
+	# Verifica se a habilidade foi desbloqueada
+	if not can_use_ability("ground_slam"):
+		return false
+
+	# Impede utilizar depois de morrer
+	if hp <= 0.0:
+		return false
+
+	# Somente permite utilizar no ar
+	if is_on_floor():
+		return false
+
+	# Estados que permitem iniciar o Ground Slam
+	if current_state in [
+		%Jump,
+		%Fall,
+		%DoubleJump
+	]:
+		return true
+
+	return false
+
+
+func can_morph_roll() -> bool:
+
+	# Verifica se a habilidade foi desbloqueada
+	if not can_use_ability("morph_roll"):
+		return false
+
+	# Impede utilizar depois de morrer
+	if hp <= 0.0:
+		return false
+
+	if morph_active:
+		return false
+
+	# Somente permite iniciar no chao
+	if not is_on_floor():
+		return false
+
+	# Estados que permitem a transformacao
+	if current_state in [
+		%Idle,
+		%Run
+	]:
+
+		return true
+
+	return false
+
+
+func set_morph_form(active: bool) -> void:
+
+	morph_active = active
+
+	if active:
+
+		# Desativa as colisoes humanas
+		collision_stand.set_deferred(
+			"disabled",
+			true
+		)
+
+		collision_crouch.set_deferred(
+			"disabled",
+			true
+		)
+
+		# Ativa a colisao da esfera
+		collision_morph.set_deferred(
+			"disabled",
+			false
+		)
+
+	else:
+
+		# Desativa a colisao da esfera
+		collision_morph.set_deferred(
+			"disabled",
+			true
+		)
+
+		collision_crouch.set_deferred(
+			"disabled",
+			true
+		)
+
+		# Restaura a colisao normal
+		collision_stand.set_deferred(
+			"disabled",
+			false
+		)
+
+
+func can_stand_up() -> bool:
+
+	var query := PhysicsShapeQueryParameters2D.new()
+
+	# Utiliza a forma da colisao normal
+	query.shape = collision_stand.shape
+
+	# Utiliza a posicao real da colisao normal
+	query.transform = collision_stand.global_transform
+
+	# Detecta as mesmas camadas fisicas do Player
+	query.collision_mask = collision_mask
+
+	# Ignora o proprio Player
+	query.exclude = [get_rid()]
+
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+
+	# Verifica se a colisao normal cabe no local
+	var results := (
+		get_world_2d().direct_space_state.intersect_shape(
+			query,
+			1
+		)
+	)
+
+	return results.is_empty()
+
+func has_ability(ability_name: String) -> bool:
+
+	match ability_name:
+
+		"double_jump":
+			return double_jump
+
+		"dash":
+			return dash
+
+		"dash_upgrade":
+			return dash_upgrade
+
+		"ground_slam":
+			return ground_slam
+
+		"ground_slam_upgrade":
+			return ground_slam_upgrade
+
+		"morph_roll":
+			return morph_roll
+
+	return false
+
+func unlock_ability(ability_name: String) -> bool:
+
+	# Impede adquirir uma habilidade repetida
+	if has_ability(ability_name):
+		return false
+
+	match ability_name:
+
+		"double_jump":
+			double_jump = true
+
+		"dash":
+			dash = true
+
+		"dash_upgrade":
+			dash_upgrade = true
+
+		"ground_slam":
+			ground_slam = true
+
+		"ground_slam_upgrade":
+			if not ground_slam:
+				return false
+			ground_slam_upgrade = true
+
+		"morph_roll":
+			morph_roll = true
+
+		_:
+			return false
+
+	# Emite o sinal de aquisicao
+	ability_acquired.emit(ability_name)
+
+	print("Habilidade adquirida: ", ability_name)
+
+	return true

@@ -1,0 +1,233 @@
+extends Node
+
+const SLOTS: Array[String] = ["save_01", "save_02", "save_03"]
+const DEFAULT_LEVEL: String = "uid://cilmdg5tpbdkk"
+
+var current_slot: int = 0
+var save_data: Dictionary
+var discovered_areas: Array = []
+var persistent_data: Dictionary
+var has_active_checkpoint: bool = false
+var is_loading: bool = false
+
+
+func _ready() -> void:
+	pass
+
+
+# DEBUG INPUT
+func _unhandled_key_input(event: InputEvent) -> void:
+	if is_loading or SceneManager.is_transitioning:
+		return
+	if event is InputEventKey:
+		if not event.pressed or event.echo:
+			return
+		match event.keycode:
+			KEY_F5:
+				save_game()
+			KEY_F7:
+				load_game()
+			KEY_1:
+				current_slot = 0
+			KEY_2:
+				current_slot = 1
+			KEY_3:
+				current_slot = 2
+
+
+# NEW GAME
+func prepare_new_game(scene_path: String) -> void:
+	has_active_checkpoint = false
+	discovered_areas = []
+	persistent_data = {}
+	var valid_path: String = SceneManager.resolve_scene_path(scene_path)
+	var scene_uid: String = SceneManager.get_scene_uid(valid_path)
+	if not scene_uid.is_empty():
+		discovered_areas.append(scene_uid)
+	save_data = {
+		"scene_path": valid_path,
+		"scene_uid": scene_uid,
+		"x": 60,
+		"y": 230,
+		"hp": 20,
+		"max_hp": 20,
+		"heal_charges": 3,
+		"dash": false,
+		"dash_upgrade": false,
+		"double_jump": false,
+		"ground_slam": false,
+		"ground_slam_upgrade": false,
+		"morph_roll": false,
+		"discovered_areas": discovered_areas,
+		"persistent_data": persistent_data
+	}
+
+
+func start_new_game(scene_path: String) -> bool:
+	if is_loading or SceneManager.is_transitioning:
+		return false
+	if not SceneManager.is_valid_scene(scene_path):
+		push_warning("A primeira fase e invalida.")
+		return false
+	prepare_new_game(scene_path)
+	is_loading = true
+	var player := get_tree().get_first_node_in_group("Player") as Player
+	if player != null:
+		apply_saved_abilities(player)
+	var success: bool = await SceneManager.transition_scene(
+		scene_path, "", Vector2.ZERO, "up", Callable(self, "setup_player")
+	)
+	is_loading = false
+	return success
+
+
+# Mantem compatibilidade com o sistema antigo
+func creat_new_game_saver() -> void:
+	if not SceneManager.is_valid_scene(DEFAULT_LEVEL):
+		return
+	prepare_new_game(DEFAULT_LEVEL)
+	write_save_data()
+
+
+# SAVE GAME
+func save_game() -> void:
+	if is_loading or SceneManager.is_transitioning:
+		return
+	var player := get_tree().get_first_node_in_group("Player") as Player
+	if player == null:
+		push_warning("Nao foi possivel salvar: jogador nao encontrado.")
+		return
+	if player.hp <= 0.0:
+		return
+	var scene_path: String = SceneManager.get_current_scene_path()
+	if not SceneManager.is_valid_scene(scene_path):
+		push_error("Nao foi possivel salvar: cena invalida.")
+		return
+	var scene_uid: String = SceneManager.get_scene_uid(scene_path)
+	if scene_uid not in discovered_areas:
+		discovered_areas.append(scene_uid)
+	save_data = {
+		"scene_path": scene_path,
+		"scene_uid": scene_uid,
+		"x": player.global_position.x,
+		"y": player.global_position.y,
+		"hp": player.hp,
+		"max_hp": player.max_hp,
+		"heal_charges": player.heal_charges,
+		"dash": player.dash,
+		"dash_upgrade": player.dash_upgrade,
+		"double_jump": player.double_jump,
+		"ground_slam": player.ground_slam,
+		"ground_slam_upgrade": player.ground_slam_upgrade,
+		"morph_roll": player.morph_roll,
+		"discovered_areas": discovered_areas,
+		"persistent_data": persistent_data
+	}
+	if write_save_data():
+		has_active_checkpoint = true
+		print("Jogo salvo com sucesso!")
+		print("Cena salva: ", scene_path)
+
+
+func write_save_data() -> bool:
+	var save_file := FileAccess.open(get_file_name(), FileAccess.WRITE)
+	if save_file == null:
+		push_error("Nao foi possivel abrir o arquivo de save.")
+		return false
+	save_file.store_line(JSON.stringify(save_data))
+	save_file.flush()
+	var result: Error = save_file.get_error()
+	save_file.close()
+	if result != OK:
+		push_error("Erro ao gravar o save.")
+		return false
+	return true
+
+
+# READ SAVE FILE
+func read_save_data() -> Dictionary:
+	if not FileAccess.file_exists(get_file_name()):
+		return {}
+	var save_file := FileAccess.open(get_file_name(), FileAccess.READ)
+	if save_file == null:
+		return {}
+	var loaded_data: Variant = JSON.parse_string(save_file.get_as_text())
+	save_file.close()
+	if not (loaded_data is Dictionary):
+		return {}
+	var data: Dictionary = loaded_data
+	var scene_path: String = SceneManager.resolve_scene_path(str(data.get("scene_path", "")))
+	if scene_path.is_empty():
+		scene_path = SceneManager.resolve_scene_path(str(data.get("scene_uid", "")))
+	if scene_path.is_empty():
+		return {}
+	data["scene_path"] = scene_path
+	return data
+
+
+func has_valid_save() -> bool:
+	return not read_save_data().is_empty()
+
+
+# LOAD GAME
+func load_game() -> bool:
+	if is_loading or SceneManager.is_transitioning:
+		return false
+	var loaded_data: Dictionary = read_save_data()
+	if loaded_data.is_empty():
+		push_warning("O arquivo de save nao existe ou esta invalido.")
+		return false
+	is_loading = true
+	save_data = loaded_data
+	persistent_data = save_data.get("persistent_data", {})
+	discovered_areas = save_data.get("discovered_areas", [])
+	var scene_path: String = save_data.get("scene_path", "")
+	var player := get_tree().get_first_node_in_group("Player") as Player
+	if player != null:
+		apply_saved_abilities(player)
+	var success: bool = await SceneManager.transition_scene(
+		scene_path, "", Vector2.ZERO, "up", Callable(self, "setup_player")
+	)
+	is_loading = false
+	if success:
+		has_active_checkpoint = true
+		print("Jogo carregado com sucesso!")
+		print("Cena carregada: ", scene_path)
+	return success
+
+
+# SETUP PLAYER
+func setup_player() -> bool:
+	var player: Player = null
+	for i in range(120):
+		player = get_tree().get_first_node_in_group("Player") as Player
+		if player != null:
+			break
+		await get_tree().process_frame
+	if player == null:
+		push_error("Nao foi possivel restaurar o jogador.")
+		return false
+	player.max_hp = float(save_data.get("max_hp", 20))
+	player.hp = clampf(float(save_data.get("hp", 20)), 0.0, player.max_hp)
+	player.cancel_heal()
+	player.heal_charges = clampi(int(save_data.get("heal_charges", player.max_heal_charges)), 0, player.max_heal_charges)
+	apply_saved_abilities(player)
+	player.velocity = Vector2.ZERO
+	player.global_position = Vector2(
+		float(save_data.get("x", 60)), float(save_data.get("y", 230))
+	)
+	return true
+
+
+func apply_saved_abilities(player: Player) -> void:
+	player.dash = save_data.get("dash", false)
+	# Saves anteriores nao possuem este campo: inicia bloqueado.
+	player.dash_upgrade = save_data.get("dash_upgrade", false)
+	player.double_jump = save_data.get("double_jump", false)
+	player.ground_slam = save_data.get("ground_slam", false)
+	player.ground_slam_upgrade = save_data.get("ground_slam_upgrade", false)
+	player.morph_roll = save_data.get("morph_roll", false)
+
+
+func get_file_name() -> String:
+	return "user://" + SLOTS[current_slot] + ".sav"
