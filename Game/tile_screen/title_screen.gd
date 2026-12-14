@@ -78,7 +78,7 @@ func _process(delta):
 		menu_panel.show()
 		for i in range(4):buttons[i].modulate.a=smoothstep(.73+i*.045,.865+i*.045,t)
 	if t>=1:
-		$Background.material=null
+		reveal.set_shader_parameter("progress",1.0)
 		for b in buttons:b.disabled=false
 		new_game_button.grab_focus()
 		menu_intro_started=true

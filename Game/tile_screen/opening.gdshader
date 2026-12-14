@@ -3,6 +3,16 @@ uniform float progress=0.;
 uniform int style=2;
 void fragment(){
 	vec2 p=UV*vec2(480.,270.);
+	// Blend the rectangular imprint in the painted menu recess into the mist.
+	vec2 q=abs(p-vec2(240.,179.));
+	float fog=1.-smoothstep(.93,1.60,length(q/vec2(94.,56.)));
+	if(fog>0.){
+		vec3 shade=mix(vec3(.048,.062,.085),vec3(.083,.138,.179),smoothstep(140.,221.,p.y));
+		float edge=max(smoothstep(50.,61.,q.x),smoothstep(27.,34.,q.y));
+		float gold=1.-smoothstep(1.,3.,abs(p.y-137.5));
+		gold=max(gold,1.-smoothstep(1.,3.,abs(p.y-221.5)));
+		COLOR.rgb=mix(COLOR.rgb,shade,fog*smoothstep(130.,144.,p.y)*(1.-smoothstep(215.,236.,p.y))*(.91+.09*edge)*(1.-gold*smoothstep(.04,.18,COLOR.r-COLOR.b*.6)));
+	}
 	float t=progress;
 	float sky=smoothstep(.12,.47,t);
 	float logo=smoothstep(.27,.76,t);
