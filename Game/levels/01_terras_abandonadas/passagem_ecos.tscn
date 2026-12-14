@@ -176,3 +176,10 @@ position = Vector2(145, 230)
 
 [node name="Tocha1" parent="." instance=ExtResource("torch")]
 position = Vector2(367, 230)
+
+[node name="Upgrade0" parent="." instance=ExtResource("upgrade")]
+position = Vector2(320, 205)
+stat_kind = "healing"
+pickup_id = "v62_healing_01"
+campaign_region = 1
+

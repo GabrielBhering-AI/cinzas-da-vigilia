@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+
 [ext_resource type="Script" path="res://levels/passage_vault.gd" id="vault76"]
 [ext_resource type="PackedScene" path="res://levels/01_terras_abandonadas/switch_lever.tscn" id="lever76"]
 [ext_resource type="Script" path="res://levels/secret_door.gd" id="secret76"]
@@ -431,3 +432,10 @@ position = Vector2(384, 262)
 switch_id = "cinzas"
 lever_name = "Abrir o atalho"
 activation_text = "Atalho aberto • Santuário da Forja"
+
+[node name="Upgrade0" parent="." instance=ExtResource("upgrade")]
+position = Vector2(516, 237)
+stat_kind = "damage"
+pickup_id = "eclipse_3_damage"
+campaign_region = 3
+

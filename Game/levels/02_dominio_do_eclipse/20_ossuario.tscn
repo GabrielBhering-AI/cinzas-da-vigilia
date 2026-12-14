@@ -868,10 +868,10 @@ shape = SubResource("R06SpikeShape")
 
 
 [node name="From_Secret" type="Marker2D" parent="."]
-position = Vector2(998, 261)
+position = Vector2(1230, 261)
 
 [node name="SecretDoor" type="Node2D" parent="."]
-position = Vector2(1016, 262)
+position = Vector2(1248, 262)
 script = ExtResource("secret76")
 destination = "res://levels/02_dominio_do_eclipse/passagem_cinzas.tscn"
 destination_label = "Veia de Cinzas"

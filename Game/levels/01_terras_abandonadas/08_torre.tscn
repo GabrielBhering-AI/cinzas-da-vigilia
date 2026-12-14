@@ -169,11 +169,6 @@ seal_height = 262.0
 position = Vector2(0, -131)
 shape = SubResource("seal_shape")
 
-[node name="Upgrade0" parent="." unique_id=340706601 instance=ExtResource("upgrade")]
-position = Vector2(784, 204)
-stat_kind = "healing"
-pickup_id = "v62_healing_01"
-campaign_region = 1
 
 [node name="Ability0" parent="." unique_id=885399633 instance=ExtResource("ability")]
 position = Vector2(1360, 226)

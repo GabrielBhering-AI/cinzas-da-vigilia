@@ -18,14 +18,15 @@ func _process(delta: float) -> void:
 	if not visible: return
 	clock += delta
 	burst = maxf(0.0,burst-delta)
-	super._process(delta)
+	if revealed:
+		super._process(delta)
+		if _switch_locked():prompt.hide()
+	else:prompt.hide()
 	if not revealed:
 		var p := get_tree().get_first_node_in_group("Player") as Player
 		if is_instance_valid(p) and p.hp > 0 and not SceneManager.is_transitioning:
 			var d := global_position - p.global_position
-			prompt.visible = absf(d.x) < 50 and absf(d.y) < 42
-			prompt.text = "Bloqueado"
-			if absf(d.x) <= 54 and absf(d.y) <= 34 and p.attack_area.monitoring and (absf(d.x) < 12 or p.sprite.flip_h == (d.x < 0)):
+			if absf(d.x) <= 34 and absf(d.y) <= 34 and p.attack_area.monitoring and p.sprite.flip_h == (d.x < 0):
 				revealed = true
 				SaveManager.persistent_data["passage:"+passage] = true
 				SaveManager.persist_progress()
@@ -34,7 +35,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _on_interacted(p: Player) -> void:
-	if visible and revealed:
+	if visible and revealed and not _locked(p):
 		super._on_interacted(p)
 
 func _draw() -> void:
@@ -54,10 +55,10 @@ func _draw() -> void:
 				draw_rect(Rect2(pos,Vector2(2,3)),Color(gold,burst))
 		return
 	var crack := PackedVector2Array([Vector2(-7,-64),Vector2(1,-48),Vector2(-4,-37),Vector2(6,-31),Vector2(0,-21),Vector2(9,-6)])
-	draw_polyline(crack,Color("16131e"),5)
-	draw_polyline(crack,Color(gold,0.65+0.3*sin(clock*3)),1.4)
-	draw_polyline(PackedVector2Array([Vector2(-16,-30),Vector2(-11,-38),crack[2],Vector2(12,-53)]),Color(gold,0.6),1)
-	for i in range(8):
+	draw_polyline(crack,Color("16131ec0"),3)
+	draw_polyline(crack,Color(gold,0.35+0.12*sin(clock*2)),1.0)
+	draw_polyline(PackedVector2Array([Vector2(-16,-30),Vector2(-11,-38),crack[2],Vector2(12,-53)]),Color(gold,0.27),1)
+	for i in range(5):
 		var pos := Vector2(15*sin(i*7+clock),-12-fposmod(i*23+clock*13,59))
-		draw_circle(pos,3,Color(gold,0.1))
-		draw_circle(pos,1,Color(gold,0.75))
+		draw_circle(pos,3,Color(gold,0.05))
+		draw_circle(pos,1,Color(gold,0.5))

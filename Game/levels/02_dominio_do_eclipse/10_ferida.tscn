@@ -367,11 +367,6 @@ attack_damage = 2.0
 patrol_min_x = 1236
 patrol_max_x = 1388
 
-[node name="Upgrade0" parent="." instance=ExtResource("upgrade")]
-position = Vector2(1392, 173)
-stat_kind = "damage"
-pickup_id = "eclipse_3_damage"
-campaign_region = 3
 
 [node name="SceneMusic" type="Node" parent="."]
 script = ExtResource("music_script")

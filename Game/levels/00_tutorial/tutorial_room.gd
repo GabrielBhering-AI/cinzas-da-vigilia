@@ -20,6 +20,7 @@ var guide_time := 0.0
 
 func _ready() -> void:
 	super._ready()
+	$TrainingSlime/DamageArea.add_to_group("TrainingSlimeTarget")
 	_build_guide()
 
 func _build_guide() -> void:

@@ -149,7 +149,9 @@ chase_speed = 47.0
 kind = "skeleton"
 
 [node name="Enemy4" parent="." instance=ExtResource("enemy")]
-position = Vector2(1200, 293)
+position = Vector2(1170, 293)
+patrol_min_x = 1050.0
+patrol_max_x = 1210.0
 max_health = 4.0
 attack_damage = 2.0
 patrol_speed = 20.0
@@ -214,10 +216,10 @@ horizontal_alignment = 1
 
 
 [node name="From_Secret" type="Marker2D" parent="."]
-position = Vector2(1302, 293)
+position = Vector2(1342, 293)
 
 [node name="SecretDoor" type="Node2D" parent="."]
-position = Vector2(1320, 294)
+position = Vector2(1360, 294)
 script = ExtResource("secret76")
 destination = "res://levels/01_terras_abandonadas/passagem_ecos.tscn"
 destination_label = "Galeria dos Ecos"

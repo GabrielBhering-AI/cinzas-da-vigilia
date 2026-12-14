@@ -967,10 +967,6 @@
         "key": "archdemon"
       },
       {
-        "type": "upgrade",
-        "key": "v62_healing_01"
-      },
-      {
         "type": "save",
         "key": "",
         "x": 144.0,
@@ -1031,7 +1027,7 @@
         "ability": "",
         "switch": "",
         "door_xy": [
-          1320,
+          1360,
           294
         ],
         "route": [
@@ -2470,10 +2466,6 @@
         "key": "",
         "x": 164.0,
         "y": 262.0
-      },
-      {
-        "type": "upgrade",
-        "key": "eclipse_3_damage"
       }
     ],
     "xy": [
@@ -3497,7 +3489,7 @@
         "ability": "",
         "switch": "",
         "door_xy": [
-          1016,
+          1248,
           262
         ],
         "route": [
@@ -3688,7 +3680,12 @@
         "secret": ""
       }
     ],
-    "icons": [],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "v62_healing_01"
+      }
+    ],
     "xy": [
       323,
       335
@@ -3768,7 +3765,12 @@
         "secret": ""
       }
     ],
-    "icons": [],
+    "icons": [
+      {
+        "type": "upgrade",
+        "key": "eclipse_3_damage"
+      }
+    ],
     "xy": [
       760,
       43

@@ -53,7 +53,7 @@ func _can_hit_damage_area(damage_area: DamageArea) -> bool:
 		if child is CollisionShape2D and not child.disabled:
 			destination = child.global_position
 			break
-	var mask := 3 if damage_area.is_in_group("FinalBossSwordTarget") or damage_area.is_in_group("TrainingDummyDamage") else 0xFFFFFFFF
+	var mask := 3 if damage_area.is_in_group("FinalBossSwordTarget") or damage_area.is_in_group("TrainingDummyDamage") or damage_area.is_in_group("TrainingSlimeTarget") else 0xFFFFFFFF
 	var query := PhysicsRayQueryParameters2D.create(origin, destination, mask)
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
@@ -116,6 +116,7 @@ func begin_training_swing() -> void:
 
 
 func check_training_swing(sword: Sprite2D, sword_frame: int) -> void:
+	if get_parent() is Player and get_parent().hp<=0:return
 	if not is_instance_valid(sword) or not sword.is_visible_in_tree():
 		return
 	if sword_frame < 0 or sword_frame >= TRAINING_ARC_RECTS.size():
@@ -138,7 +139,7 @@ func check_training_swing(sword: Sprite2D, sword_frame: int) -> void:
 		var target := result.get("collider") as DamageArea
 		if not is_instance_valid(target) or not target.monitorable:
 			continue
-		if not target.is_in_group("TrainingDummyDamage") and not target.is_in_group("FinalBossSwordTarget"):
+		if not target.is_in_group("TrainingDummyDamage") and not target.is_in_group("FinalBossSwordTarget") and not target.is_in_group("TrainingSlimeTarget"):
 			continue
 		var id := target.get_instance_id()
 		if _training_targets.has(id):

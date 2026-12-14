@@ -68,26 +68,5 @@ func _physics_process(_delta: float) -> void:
 				$RoomBanner.hide()
 				break
 	if p.global_position.y > float($LevelBounds.height) + 70.0:
-		if scene_file_path.ends_with("/06_ponte.tscn") and p.global_position.x >= 305 and p.global_position.x <= 485 and not SaveManager.persistent_data.get("switch:ponte_ajuda",false):
-			SaveManager.persistent_data["switch:ponte_ajuda"] = true
-			p.global_position = Vector2(86,260)
-			p.velocity = Vector2.ZERO
-			p.respawn_grace_remaining = 2.0
-			p.get_node("Camera2D").reset_smoothing()
-			var tip := Label.new()
-			tip.text = "Perto do alto do salto, use C para avançar."
-			tip.position = Vector2(0,60)
-			tip.size = Vector2(480,24)
-			tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			tip.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
-			tip.add_theme_font_size_override("font_size",13)
-			tip.add_theme_constant_override("outline_size",4)
-			tip.add_theme_color_override("font_outline_color",Color.BLACK)
-			$RoomBanner.add_child(tip)
-			var fade := create_tween()
-			fade.tween_interval(4.0)
-			fade.tween_property(tip,"modulate:a",0.0,0.5)
-			fade.tween_callback(tip.queue_free)
-			return
 		p.velocity = Vector2.ZERO
 		p.die()
