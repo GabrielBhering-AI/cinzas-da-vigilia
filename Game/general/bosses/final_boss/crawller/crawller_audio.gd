@@ -1,5 +1,5 @@
 extends Node2D
-## V45: louder boss-only mix; local audio lifecycle, all combat times remain owned by crawller.gd.
+## V47: stronger cinematic transformation mix; local audio lifecycle, all combat times remain owned by crawller.gd.
 ## All voices are children of the boss: scene unload, reset and death cannot leak loops.
 const STREAMS := {
 	&"intro_roar": preload("res://audio/audios/crawller/crawller_intro_roar.wav"),
@@ -30,7 +30,7 @@ const STREAMS := {
 	&"armor_hit": preload("res://audio/audios/crawller/crawller_armor_hit.wav"),
 	&"enrage": preload("res://audio/audios/crawller/crawller_enrage.wav"),
 	&"rupture_lift": preload("res://audio/audios/crawller/crawller_rupture_lift.wav"),
-	&"rupture_lightning": preload("res://audio/audios/crawller/crawller_rupture_lightning.wav"),
+	&"rupture_thunder": preload("res://audio/audios/crawller/crawller_rupture_thunder.wav"),
 	&"rupture_wings": preload("res://audio/audios/crawller/crawller_rupture_wings.wav"),
 	&"rupture_burst": preload("res://audio/audios/crawller/crawller_rupture_burst.wav"),
 	&"rupture_descent": preload("res://audio/audios/crawller/crawller_rupture_descent.wav"),
@@ -67,13 +67,13 @@ const GAIN := {
 	&"contact": -5.0,
 	&"hurt": -6.0,
 	&"armor_hit": -7.0,
-	&"enrage": -3.0,
+	&"enrage": 0.0,
 	&"rupture_lift": 1.0,
-	&"rupture_lightning": -4.0,
-	&"rupture_wings": -4.0,
-	&"rupture_burst": -1.0,
-	&"rupture_descent": -3.0,
-	&"rupture_land": -1.0,
+	&"rupture_thunder": 0.0,
+	&"rupture_wings": -1.0,
+	&"rupture_burst": 1.0,
+	&"rupture_descent": 0.0,
+	&"rupture_land": 1.0,
 	&"corruption_loop": -10.0,
 	&"bolt_second_tell": -5.0,
 	&"death": -2.0,
@@ -98,6 +98,10 @@ func play_cue(key: StringName, world_pos: Vector2, fit_seconds: float = 0.0, pit
 	voice.bus = &"SFX"
 	voice.max_distance = 1400.0
 	voice.attenuation = 0.5
+	# The phase transition is a cinematic beat: keep its weight across the arena.
+	if key == &"enrage" or String(key).begins_with("rupture_"):
+		voice.max_distance = 2200.0
+		voice.attenuation = 0.25
 	voice.volume_db = float(GAIN.get(key, -12.0)) + gain_offset
 	voice.pitch_scale = clampf(stream.get_length() / fit_seconds if fit_seconds > 0.0 else pitch, 0.5, 2.0)
 	add_child(voice)

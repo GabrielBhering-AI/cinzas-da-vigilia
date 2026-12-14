@@ -5,5 +5,9 @@ func _ready() -> void:
 func _on_lich_ready(_point: Vector2) -> void:
 	var boss = get_parent().get_node_or_null("LichKing")
 	if boss == null: return
-	boss.hp = boss.max_hp * (boss.ultimate_threshold if start_at_ultimate else boss.STAGE_3_THRESHOLD)
+	boss.hp = 0.0 if start_at_ultimate else boss.max_hp * boss.STAGE_3_THRESHOLD
+	if start_at_ultimate:
+		boss.announced_stage = 3
+		boss.visual_phase = 3
+		boss.rage_announced = true
 	boss.health_bar.value = boss.hp

@@ -643,8 +643,7 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	hit.confirm_enemy_damage(self, essence_old_hp - hp)
 	health_bar.value = hp
 	flash_time = 0.10
-	if hp < essence_old_hp and hp > 0.0:
-		_audio_cue(&"armor_hit" if multiplier < 1.0 else &"hurt")
+	# V51: sem efeito sonoro adicional ao receber dano.
 	if hp <= 0.0:
 		_die()
 
@@ -865,9 +864,9 @@ func _audio_state(next: State) -> void:
 func _audio_phase_events(previous: float, now: float) -> void:
 	# Crossing checks handle frame-rate differences without retriggering.
 	if previous < 0.60 and now >= 0.60: _audio_cue(&"rupture_lift")
-	if previous < 0.95 and now >= 0.95: _audio_cue(&"rupture_lightning")
+	if previous < 0.95 and now >= 0.95: _audio_cue(&"rupture_thunder")
 	if previous < 1.35 and now >= 1.35: _audio_cue(&"rupture_wings")
-	if previous < 2.05 and now >= 2.05: _audio_cue(&"rupture_lightning", 0.0, Vector2.INF, 1.04)
+	if previous < 2.05 and now >= 2.05: _audio_cue(&"rupture_thunder", 0.0, Vector2.INF, 1.04)
 	if previous < 2.60 and now >= 2.60: _audio_cue(&"rupture_burst")
 	if previous < 3.30 and now >= 3.30: _audio_cue(&"rupture_descent")
 
@@ -878,7 +877,8 @@ func _audio_update_loops() -> void:
 		return
 	var boss_pos := global_position + Vector2(0,-55)
 	combat_audio.set_loop(&"body", &"idle_breath" if state == State.REST else (&"flight_loop" if state == State.FLY else &""), boss_pos)
-	combat_audio.set_loop(&"corruption", &"corruption_loop" if phase_changed_visual else &"", boss_pos)
+	# V47: the continuous electrical crackle is intentionally disabled.
+	combat_audio.stop_loop(&"corruption")
 	# One nearest projectile voice, avoiding 3–5 simultaneous copies per volley.
 	var listen_pos := target.global_position if is_instance_valid(target) else global_position
 	var nearest := Vector2.INF

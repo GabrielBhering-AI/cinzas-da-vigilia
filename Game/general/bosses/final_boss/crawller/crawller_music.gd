@@ -1,5 +1,5 @@
 extends Node
-## V46: music only. All timing is driven by the Crawller combat events.
+## V47: music only. All timing is driven by the Crawller combat events.
 const STAGE_ONE = preload("res://audio/music/crawller_stage1.ogg")
 const STAGE_TWO = preload("res://audio/music/crawller_stage2.ogg")
 const LOOP_ONE := 0.45453514739229023
@@ -78,8 +78,10 @@ func begin_rupture() -> void:
 	_fade_out(1.35)
 
 func finish_battle() -> void:
-	# Do not restore exploration here: the scripted false victory must stay quiet.
-	_fade_out(0.85)
+	# Continue through the death animation, then fade into the existing false-victory pause.
+	# 1.20 s death animation + 4.50 s arena pause = 5.70 s before the first tremor.
+	# Fade finishes at 3.80 s after the lethal hit, leaving about 1.90 s of silence.
+	_fade_out(3.80)
 
 func _fade_out(seconds: float) -> void:
 	_cancel_fade()

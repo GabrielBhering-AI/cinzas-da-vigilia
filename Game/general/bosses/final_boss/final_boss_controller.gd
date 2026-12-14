@@ -23,6 +23,10 @@ var shake_duration := 0.24
 @export var awakening_fade_duration := 3.60
 var entrance_player: Player
 
+const TRANSITION_AUDIO = preload("res://general/bosses/final_boss/arena_transition_audio.gd")
+@export var enable_extra_death_dissolve := true
+var transition_audio
+
 const PHASE_FX = preload("res://general/bosses/final_boss/phase_fx/phase_fx.gd")
 @export var false_victory_duration := 4.5
 var throne_fx: Node2D
@@ -33,6 +37,9 @@ var lich_spawned := false
 var death_origin := Vector2.ZERO
 
 func _ready() -> void:
+	transition_audio = TRANSITION_AUDIO.new()
+	transition_audio.name = "ArenaTransitionAudio"
+	add_child(transition_audio)
 	throne_fx = PHASE_FX.new()
 	add_child(throne_fx)
 	throne_fx.center = arena.get_node("LichSpawn").global_position
@@ -82,6 +89,7 @@ func _on_crawller_death_finished() -> void:
 	throne_active = false
 	throne_fx.clear()
 	calm_pending = true
+	transition_audio.play_cue(&"arena_false_calm")
 	await get_tree().create_timer(false_victory_duration,false).timeout
 	if not is_inside_tree() or not calm_pending: return
 	calm_pending = false
@@ -91,8 +99,10 @@ func _on_crawller_death_finished() -> void:
 	player.set_boss_transition_lock(self,true,throne_fx.center.x)
 	# Shake first while the chamber is still purple, then begin the ritual.
 	_shake(10.0, awakening_tremor_duration + 0.75)
+	transition_audio.play_cue(&"arena_awakening_rumble")
 	await get_tree().create_timer(awakening_tremor_duration,false).timeout
 	if not is_inside_tree() or not is_instance_valid(player) or player.hp <= 0.0:
+		transition_audio.stop_all()
 		_release_entrance_player()
 		return
 	# From the ritual onward, let the player see the materialization.
@@ -103,6 +113,8 @@ func _on_crawller_death_finished() -> void:
 	arena.transition_duration = awakening_fade_duration
 	arena.transition_to_blood()
 	arena.portal.hide()
+	transition_audio.play_cue(&"arena_awakening_soft_rumble")
+	transition_audio.play_cue(&"arena_ritual_transition")
 
 func _on_arena_phase_changed(arena_phase: int) -> void:
 	if phase != Phase.TRANSITION or arena_phase != 1:
@@ -116,9 +128,14 @@ func _on_arena_phase_changed(arena_phase: int) -> void:
 			lich.position = to_local(spawn)
 			add_child(lich)
 			lich_spawned = true
-			if throne_active: _soften_awakening_shake(1.65,1.65)
+			if throne_active:
+				_soften_awakening_shake(1.65,1.65)
+				transition_audio.play_cue(&"arena_spawn_rumble_tail")
+			transition_audio.play_cue(&"lich_entrance")
 			if is_instance_valid(player):
 				player.restore_health_and_heals()
+				if player.hp > 0.0:
+					transition_audio.play_cue(&"arena_restore")
 				lich.target = player
 				player.set_boss_transition_lock(lich,true,spawn.x)
 				lich.active = true
@@ -159,8 +176,10 @@ func _process(delta: float) -> void:
 	if throne_active:
 		# Preserve the materialization cue at 8.85, but slow its buildup.
 		var rate := 2.55 / awakening_fade_duration if throne_clock >= 6.30 and not lich_spawned else 1.0
+		var previous_clock := throne_clock
 		throne_clock += delta * rate
 		throne_fx.tick(throne_clock,death_origin)
+		_play_throne_cues(previous_clock, throne_clock)
 		if throne_clock >= 10.9:
 			throne_active = false
 			throne_fx.clear()
@@ -175,6 +194,19 @@ func _process(delta: float) -> void:
 		shake_phase += delta
 		var envelope := minf(1.0, shake_left / minf(0.65,shake_duration))
 		shake_camera.offset = saved_offset + Vector2(sin(shake_phase * 107.0), cos(shake_phase * 83.0)) * shake_strength * envelope
+
+func _play_throne_cues(previous: float, current: float) -> void:
+	# Same clock as the visual effects; no separate approximate audio timers.
+	if phase == Phase.CRAWLLER and enable_extra_death_dissolve:
+		if previous < 0.70 and current >= 0.70:
+			transition_audio.play_cue(&"arena_crawller_dissolve")
+	elif phase == Phase.TRANSITION or phase == Phase.LICH_READY:
+		if previous < 6.75 and current >= 6.75:
+			transition_audio.play_cue(&"arena_throne_eclipse")
+		if previous < 8.20 and current >= 8.20:
+			transition_audio.play_cue(&"arena_throne_lotus")
+		if previous < 8.60 and current >= 8.60:
+			transition_audio.play_cue(&"arena_throne_mist")
 
 func _restore_camera() -> void:
 	if is_instance_valid(shake_camera): shake_camera.offset = saved_offset

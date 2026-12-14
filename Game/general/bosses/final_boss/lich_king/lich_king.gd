@@ -3,6 +3,8 @@ extends "res://general/bosses/boss_base.gd"
 signal attack_started(pattern: StringName)
 signal impact_occurred(strength: float)
 signal death_animation_finished
+# Separate the false defeat from the real victory (also useful for V54 music).
+signal false_victory_started
 
 const V14_SHIELD = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/shield.png")
 const V14_STAFF = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/staff.png")
@@ -18,13 +20,34 @@ const V14_WAVE = preload("res://general/bosses/final_boss/lich_king/assets/v14_f
 const V14_HAND = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/hand.png")
 const V14_SLASH = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/slash.png")
 const V14_BLAST = preload("res://general/bosses/final_boss/lich_king/assets/v14_fx/blast.png")
+const VIGIL_TENTACLE_SHADER = preload("res://general/bosses/final_boss/lich_king/vigil_blast.gdshader")
+const VIGIL_BLAST_FX = preload("res://general/bosses/final_boss/lich_king/vigil_blast_fx.gd")
+var vigil_blast_fx: Node2D
+var vigil_cues: Dictionary = {}
+const LICH_AUDIO = preload("res://general/bosses/final_boss/lich_king/lich_audio.gd")
+@export var combat_audio_gain_db := 0.0
+var combat_audio: LICH_AUDIO
+const LICH_MUSIC = preload("res://general/bosses/final_boss/lich_king/lich_music.gd")
+const LICH_DEATH_FX = preload("res://general/bosses/final_boss/lich_king/lich_death_fx.gd")
+const LICH_DEATH_SHADER = preload("res://general/bosses/final_boss/lich_king/lich_death_dissolve.gdshader")
+@export var lich_music_enabled := true
+var battle_music: LICH_MUSIC
+var death_fx: LICH_DEATH_FX
+var death_material: ShaderMaterial
+var death_music_started := false
+
+func _sfx(key: StringName, world_pos: Vector2, fit_seconds: float = 0.0) -> void:
+	if is_instance_valid(combat_audio):
+		combat_audio.play_cue(key, world_pos, fit_seconds)
+
 const DATA = preload("res://general/bosses/final_boss/lich_king/lich_data.gd")
 const PATTERNS: Array[String] = ["StaffSweep", "Cast", "Summon", "TeleportOut"]
 const FINAL_PATTERNS: Array[String] = ["StaffSweep", "SwordRain", "Eclipse", "RuinSlash", "Legion", "SpectralDash", "CondemnedHand"]
 const NEW_ANIMS := {"SwordRain": "Summon", "Eclipse": "Cast", "RuinSlash": "StaffSweep", "Legion": "Summon", "SpectralDash": "Float", "CondemnedHand": "Summon"}
-const STAGE_2_THRESHOLD := 0.75
-const STAGE_3_THRESHOLD := 0.50
-@export var ultimate_threshold := 0.25
+const STAGE_2_THRESHOLD := 2.0 / 3.0
+const STAGE_3_THRESHOLD := 1.0 / 3.0
+const ultimate_threshold := 0.0
+const FALSE_VICTORY_DURATION := 2.0
 var phase_bolt_cycle := 0
 var phase_ruin_cycle := 0
 var combat_stage: int:
@@ -36,6 +59,7 @@ var announced_stage := 1
 var ultimate_started := false
 var ultimate_finished := false
 var ritual_step := 0
+var ritual_reposition_started := false
 var ritual_overlay: ColorRect
 var ritual_entry_from := Vector2.ZERO
 var ritual_push_from := 0.0
@@ -67,13 +91,15 @@ var dash_pause := 0.0
 var pose_lean := 0.0
 var pose_stretch := Vector2.ONE
 var pose_lift := 0.0
-const RITUAL_DURATION := 37.3
 const RITUAL_WAVES := 10
 const RITUAL_INTERVAL := 1.06
 const RITUAL_WARNING := 0.72
 const RITUAL_ACTIVE := 0.32
-const RITUAL_BLAST_START := 32.6
+const RITUAL_REPOSITION_START := 32.6
+const RITUAL_REPOSITION_DURATION := 1.5
+const RITUAL_BLAST_START := RITUAL_REPOSITION_START + RITUAL_REPOSITION_DURATION
 const BLAST_CHARGE := 3.0
+const RITUAL_DURATION := RITUAL_BLAST_START + BLAST_CHARGE + 1.7
 const BLAST_EXPAND := 0.38
 const CORNER_SAFE := 32.0
 const DASH_WALL_MARGIN := 48.0
@@ -107,6 +133,7 @@ func _lock_player(value: bool) -> void:
 
 func _exit_tree() -> void:
 	_lock_player(false)
+	if is_instance_valid(battle_music): battle_music.reset_music(false)
 
 
 @export_category("Arena")
@@ -219,9 +246,38 @@ func _ready() -> void:
 	soul_fx = PHASE_FX.new()
 	add_child(soul_fx)
 	soul_fx.floor_y = ground_y
+	combat_audio = LICH_AUDIO.new()
+	combat_audio.name = "CombatAudio"
+	combat_audio.volume_offset_db = combat_audio_gain_db
+	add_child(combat_audio)
+	battle_music = LICH_MUSIC.new()
+	battle_music.name = "LichMusic"
+	add_child(battle_music)
+	death_fx = LICH_DEATH_FX.new()
+	death_fx.name = "LichDeathFX"
+	add_child(death_fx)
+	death_material = ShaderMaterial.new()
+	death_material.shader = LICH_DEATH_SHADER
+	vigil_blast_fx = VIGIL_BLAST_FX.new()
+	vigil_blast_fx.name = "VigilBlastFX"
+	add_child(vigil_blast_fx)
 	reset_pattern()
 
 func reset_pattern() -> void:
+	if is_instance_valid(battle_music): battle_music.reset_music()
+	if is_instance_valid(death_fx): death_fx.clear()
+	death_music_started = false
+	if is_instance_valid(sprite) and is_instance_valid(phase_fx):
+		sprite.material = phase_fx.finish_material
+		sprite.modulate = Color.WHITE
+		sprite.self_modulate = Color.WHITE
+		sprite.rotation = 0.0
+		sprite.position.y = 0.0
+		shadow.modulate.a = 0.48
+	vigil_cues.clear()
+	if is_instance_valid(vigil_blast_fx): vigil_blast_fx.hide()
+	if is_instance_valid(combat_audio): combat_audio.vigil_mix = false
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
 	_lock_player(false)
 	if is_instance_valid(phase_fx):
 		phase_fx.clear()
@@ -265,6 +321,7 @@ func reset_pattern() -> void:
 	phase_ruin_cycle = 0
 	ultimate_started = false
 	ultimate_finished = false
+	ritual_reposition_started = false
 	ritual_step = 0
 	ritual_event = 0
 	special.clear()
@@ -329,6 +386,7 @@ func _frame_event() -> void:
 		if current_pattern == "Eclipse": _spawn_eclipse()
 		else: _fire_bolts()
 	if anim == "StaffSweep" and frame_index == 5:
+		if current_pattern == "StaffSweep": _sfx(&"staff_sweep", global_position)
 		impact_occurred.emit(2.0)
 		sweep_flashes.append({"pos": global_position, "facing": facing, "age": 0.0})
 		if current_pattern == "RuinSlash": _spawn_ruin()
@@ -343,11 +401,13 @@ func _frame_event() -> void:
 			_spawn_legion()
 			return
 		# Affects the already telegraphed, locked positions. The real circle FX plays at the staff event.
+		if not summon_positions.is_empty():
+			_sfx(&"column_warn", Vector2(summon_positions[0], ground_y), pillar_warning)
 		for x in summon_positions:
 			pillars.append({"pos": Vector2(x, ground_y), "age": 0.0, "hit": false, "height": summon_height})
 
 func _intangible() -> bool:
-	return is_dead or state == "intro" or state == "ritual" or state == "ritual_entry" or state == "ritual_eclipse" or state == "phase_change" or anim == "TeleportOut" or anim == "TeleportIn"
+	return is_dead or hp <= 0.0 or state in ["intro", "false_victory", "ritual", "ritual_entry", "ritual_eclipse", "phase_change", "exhausted"] or anim == "TeleportOut" or anim == "TeleportIn"
 
 func _update_hurtbox() -> void:
 	if not is_instance_valid(hurt_shape):
@@ -379,15 +439,20 @@ func _face(x: float) -> void:
 			_sync_frame()
 
 func _physics_process(delta: float) -> void:
-	if is_dead or not update_boss(delta):
+	if is_dead: return
+	if not update_boss(delta):
+		if is_instance_valid(battle_music) and (SceneManager.is_transitioning or SaveManager.is_loading):
+			battle_music.reset_music(false)
 		return
+	if lich_music_enabled and is_instance_valid(battle_music) and battle_music.last_event == "idle" and hp > 0.0 and not ultimate_started:
+		battle_music.start_stage(announced_stage)
 	clock += delta
 	state_time += delta
 	_observe(delta)
 	# Phase transitions preempt old patterns and clear their hazards.
-	if state not in ["intro", "ritual", "ritual_entry", "ritual_eclipse", "phase_change"]:
-		if hp <= max_hp * ultimate_threshold and not ultimate_started:
-			_start_ritual()
+	if state not in ["intro", "false_victory", "ritual", "ritual_entry", "ritual_eclipse", "phase_change", "exhausted"]:
+		if hp <= 0.0 and not ultimate_started:
+			_begin_false_victory()
 		elif combat_stage > announced_stage:
 			_enter_stage(combat_stage)
 	# Only accelerate the follow-through, never the pre-hit warning or the active sweep frames.
@@ -397,12 +462,15 @@ func _physics_process(delta: float) -> void:
 	# Move before advancing to keep the active frame and the attack origin synchronized.
 	if state == "attack":
 		_attack_motion(delta)
-	if state == "exhausted":
+	if state in ["false_victory", "exhausted"]:
 		_tick_exhausted_pose()
 	elif state != "windup" and not (state == "spectral_dash" and not dash_launched and frame_index >= 2):
 		_advance_animation(delta * rate)
 	_update_effects(delta)
 	_update_special(delta)
+	# A fatal hit must never turn into victory in the same physics tick.
+	if target.hp <= 0.0:
+		return
 	_update_visual_trails(delta)
 	match state:
 		"intro":
@@ -413,6 +481,10 @@ func _physics_process(delta: float) -> void:
 				else:
 					_rest(0.9)
 					_lock_player(false)
+		"false_victory":
+			if state_time >= 0.45: hud.hide()
+			if state_time >= FALSE_VICTORY_DURATION:
+				_start_ritual()
 		"ritual_entry":
 			_ritual_entry_tick(delta)
 		"ritual_eclipse":
@@ -420,11 +492,13 @@ func _physics_process(delta: float) -> void:
 		"ritual":
 			_ritual_tick()
 		"phase_change":
-			_phase_change_tick()
+			_phase_change_tick(delta)
 		"spectral_dash":
 			_dash_tick(delta)
 		"exhausted":
-			if state_time >= 3.0: _rest(0.1)
+			if state_time >= 3.0 and target.hp > 0.0:
+				_die()
+				return
 		"rest":
 			_face(target.global_position.x)
 			if state_time >= intro_remaining:
@@ -472,6 +546,7 @@ func _physics_process(delta: float) -> void:
 				var boxes: Dictionary = DATA.ANIMS.StaffSweep.hitbox
 				if boxes.has(str(frame_index + 1)):
 					sweep_hit = _damage_rect(_world_box(boxes[str(frame_index + 1)]), sweep_damage)
+					if sweep_hit: _sfx(&"staff_hit", target.global_position)
 			if finished:
 				if anim == "TeleportOut":
 					teleport_bursts.append({"pos": global_position, "age": 0.0})
@@ -479,6 +554,7 @@ func _physics_process(delta: float) -> void:
 					teleport_bursts.append({"pos": global_position, "age": 0.0})
 					_face(target.global_position.x)
 					_play("TeleportIn")
+					_sfx(&"teleport_in", global_position)
 				elif anim == "TeleportIn":
 					reentry_combo = enraged and clock >= combo_cooldown
 					_rest(0.25)
@@ -517,8 +593,16 @@ func _update_pose(delta: float) -> void:
 		lift = -24.0 * sin(u*PI)
 		stretch = Vector2(1.0+0.035*sin(u*PI),1.0-0.025*sin(u*PI))
 	elif state == "exhausted":
-		# Slump after the release, breathe twice, then straighten before recovering.
-		var fatigue := smoothstep(0.0,.32,state_time)*(1.0-smoothstep(2.45,3.0,state_time))
+		# A visible, irreversible loss of strength; no collision or combat changes.
+		var fall := smoothstep(0.0, 2.8, state_time)
+		var breath := sin(state_time*TAU/0.85) * (1.0-fall)
+		lean = facing * (0.12 + 0.21*fall + 0.018*breath)
+		lift = 9.0 + 12.0*fall + 1.3*breath
+		stretch = Vector2(1.0+0.04*fall, 1.0-0.13*fall)
+		_update_death_visual(state_time, false)
+	elif state == "false_victory":
+		# False defeat retains its original shorter, restrained posture.
+		var fatigue := smoothstep(0.0,.32,state_time)
 		var breath := sin(state_time*TAU/1.05)
 		lean = facing * (.12+.018*breath)*fatigue
 		lift = (9.0+1.6*breath)*fatigue
@@ -675,6 +759,7 @@ func _prepare_attack(name_value: String) -> void:
 		state = "windup"
 		state_time = 0.0
 		_play("StaffSweep")
+		_sfx(&"staff_charge", global_position, sweep_warning)
 	else:
 		_begin_attack(name_value)
 
@@ -731,6 +816,8 @@ func _begin_attack(name_value: String) -> void:
 		if NEW_ANIMS.has(name_value):
 			attack_goal = _safe_x(global_position.x - facing * 38.0)
 		_play(NEW_ANIMS.get(name_value, name_value))
+	if name_value == "Cast": _sfx(&"bolt_charge", global_position)
+	if name_value == "TeleportOut": _sfx(&"teleport_out", global_position)
 	attack_started.emit(StringName(name_value))
 
 func _player_rect() -> Rect2:
@@ -745,11 +832,13 @@ func _apply_contact_damage() -> bool:
 	if not active or not is_instance_valid(target) or is_dead:
 		return false
 	# Shield protects the Lich, not the player. Initial repulsion stays damage-free.
-	var dangerous_ritual := state in ["ritual_eclipse", "ritual"] or (state == "ritual_entry" and state_time >= ENTRY_CHARGE+ENTRY_PUSH)
+	var dangerous_ritual := state == "ritual_eclipse" or (state == "ritual" and state_time < RITUAL_REPOSITION_START) or (state == "ritual_entry" and state_time >= ENTRY_CHARGE+ENTRY_PUSH)
 	if _intangible() and not dangerous_ritual:
 		return false
 	# Only torso, not staff, cape or transparent pixels.
-	return _damage_rect(Rect2(global_position + Vector2(-24, -109) * visual_scale, Vector2(48, 101) * visual_scale), contact_attack_damage)
+	var did_hit := _damage_rect(Rect2(global_position + Vector2(-24, -109) * visual_scale, Vector2(48, 101) * visual_scale), contact_attack_damage)
+	if did_hit: _sfx(&"contact", target.global_position)
+	return did_hit
 
 func _phase_projectile_pending() -> bool:
 	for p in projectiles:
@@ -775,6 +864,7 @@ func _fire_bolts() -> void:
 	var direction := (aim - origin).normalized()
 	if direction.x * facing < 0.0 or direction.is_zero_approx():
 		direction = Vector2(facing, 0.15).normalized()
+	_sfx(&"bolt_fire", origin)
 	var angles := [-0.17, 0.0, 0.17] if enraged else [0.0]
 	for angle in angles:
 		projectiles.append({"pos": origin, "vel": direction.rotated(angle) * bolt_speed, "age": 0.0})
@@ -784,11 +874,20 @@ func _update_effects(delta: float) -> void:
 		var p: Dictionary = projectiles[i]
 		var was_warning: bool = p.age < 0.0
 		p.age += delta
-		if p.age < 0.0: continue
+		if p.age < 0.0:
+			if p.get("ritual", false) and p.age >= -RITUAL_BOLT_WARN and not p.get("audio_warned", false):
+				p["audio_warned"] = true
+				_sfx(&"bolt_charge", p.pos, RITUAL_BOLT_WARN)
+			continue
 		if was_warning and p.get("ritual",false):
 			if absf(target.global_position.x-float(p.pos.x)) < RITUAL_BOLT_CLEARANCE:
 				projectiles.remove_at(i)
 				continue
+		if was_warning:
+			if p.has("ritual_path"):
+				_sfx(StringName("bolt_" + String(p.ritual_path)), p.pos)
+			else:
+				_sfx(&"bolt_fire", p.pos)
 		if p.has("ritual_path"):
 			# The entire trajectory is frozen at the tell. No homing after launch.
 			var previous: Vector2 = p.pos
@@ -797,6 +896,7 @@ func _update_effects(delta: float) -> void:
 		else:
 			p.pos += p.vel * delta
 		if _damage_rect(Rect2(p.pos - Vector2(11, 9), Vector2(22, 18)), bolt_damage) or p.pos.y >= ground_y:
+			_sfx(&"bolt_impact", p.pos)
 			impacts.append({"pos": p.pos, "age": 0.0})
 			projectiles.remove_at(i)
 		elif p.age > (3.4 if p.has("ritual_path") else 2.5) or p.pos.x < 10.0 or p.pos.x > 630.0 or p.pos.y < 4.0:
@@ -807,7 +907,10 @@ func _update_effects(delta: float) -> void:
 		var warning := float(p.get("warning", pillar_warning))
 		var active_time := float(p.get("active", 0.55))
 		if p.age >= warning and p.age - delta < warning:
+			_sfx(&"column_eruption", p.pos, active_time)
 			impact_occurred.emit(3.0)
+		if p.age >= warning + active_time and p.age - delta < warning + active_time:
+			_sfx(&"column_decay", p.pos)
 		if p.age >= warning and p.age < warning + active_time and not p.hit:
 			p.hit = _damage_rect(_pillar_rect(p), pillar_damage)
 		if p.age >= warning + active_time + 0.20:
@@ -1005,7 +1108,7 @@ func _draw() -> void:
 				draw_line(at+Vector2(x,-y),at+Vector2(x*0.87,-minf(height,y+5.0)),Color(1,0.20,0.28,fade*0.65),1.0,false)
 
 func _on_damage_taken(hit: AttackArea) -> void:
-	if _intangible() or hit == null or not is_instance_valid(target) or target.hp <= 0.0 or SaveManager.is_loading or SceneManager.is_transitioning:
+	if _intangible() or combat_stage > announced_stage or hit == null or not is_instance_valid(target) or target.hp <= 0.0 or SaveManager.is_loading or SceneManager.is_transitioning:
 		return
 	var id := hit.get_instance_id()
 	if hit_sources.get(id, -1) == hit.activation_id:
@@ -1014,20 +1117,24 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	active = true
 	hud.show()
 	aggression = minf(1.0, aggression + 0.24)
-	var vulnerable := state in ["rest", "hurt", "move", "exhausted"]
+	var vulnerable := state in ["rest", "hurt", "move"]
 	var multiplier := 1.0 if vulnerable else armor_multiplier
 	if vulnerable and hit == target.slam_attack_area:
 		multiplier = slam_bonus
 	var essence_old_hp := hp
 	hp = maxf(0.0, hp - maxf(hit.damage, 0.0) * multiplier)
-	# A finishing blow cannot skip the once-per-fight ritual.
-	if not ultimate_started and hp <= max_hp * ultimate_threshold:
-		hp = maxf(hp, max_hp * ultimate_threshold)
+	# A very large hit cannot skip an entire phase. Normal hits keep their overflow.
+	if announced_stage == 1 and hp <= max_hp * STAGE_3_THRESHOLD:
+		hp = max_hp * STAGE_2_THRESHOLD
+	elif announced_stage == 2 and hp <= 0.0:
+		hp = max_hp * STAGE_3_THRESHOLD
 	hit.confirm_enemy_damage(self, essence_old_hp - hp)
 	health_bar.value = hp
 	flash_time = 0.10
+	# V51: sem efeito sonoro adicional ao receber dano.
 	if hp <= 0.0:
-		_die()
+		# Let the next physics tick begin the false victory before any attack updates.
+		_update_hurtbox()
 	elif vulnerable and hit == target.slam_attack_area:
 		hurt_pending = true
 
@@ -1036,6 +1143,10 @@ func _die() -> void:
 	if is_dead:
 		return
 	state = "dead"
+	if is_instance_valid(vigil_blast_fx): vigil_blast_fx.hide()
+	if is_instance_valid(combat_audio): combat_audio.vigil_mix = false
+	if is_instance_valid(combat_audio): combat_audio.stop_all()
+	_sfx(&"death", global_position)
 	if is_instance_valid(phase_fx): phase_fx.clear()
 	if is_instance_valid(soul_fx): soul_fx.clear()
 	special.clear()
@@ -1051,17 +1162,46 @@ func _die() -> void:
 	super._die()
 
 func _finish_death() -> void:
+	# Keep the authored collapse atlas, followed by a gradual spectral disintegration.
+	# Physics is disabled by BossBase; process-frame animation remains visual only.
+	if not death_music_started and lich_music_enabled and is_instance_valid(battle_music):
+		battle_music.begin_elegy()
+		death_music_started = true
+	sprite.rotation = 0.0
+	sprite.position.y = 0.0
 	_play("Death")
-	# BossBase disables physics; play each original frame using its own duration.
-	while not finished and is_inside_tree():
+	var death_clock := 0.0
+	while death_clock < 5.3 and is_inside_tree():
 		await get_tree().process_frame
-		_advance_animation(get_process_delta_time())
+		if not is_inside_tree(): return
+		var dt := get_process_delta_time()
+		death_clock += dt
+		if not finished: _advance_animation(dt * 0.78)
+		_update_death_visual(death_clock, true)
+	sprite.hide()
+	shadow.hide()
+	if is_instance_valid(death_fx): death_fx.clear()
 	death_animation_finished.emit()
-	# Keep the final remains in the arena; no damage, no reward ability.
+	# Keep this inert node so the elegy may finish during free player movement.
+
+func _update_death_visual(t: float, dying: bool) -> void:
+	if death_material == null: return
+	if sprite.material != death_material: sprite.material = death_material
+	death_material.set_shader_parameter("design", 9)
+	death_material.set_shader_parameter("strength", 1.0)
+	death_material.set_shader_parameter("phase_time", clock+t)
+	death_material.set_shader_parameter("death_weakness", 1.0 if dying else smoothstep(0.0, 2.8, t))
+	death_material.set_shader_parameter("dissolve", smoothstep(2.0, 5.0, t) if dying else 0.0)
+	if dying:
+		shadow.modulate.a = 0.48*(1.0-smoothstep(2.0,5.0,t))
+		if is_instance_valid(death_fx): death_fx.set_dissolve(t, facing)
+	elif is_instance_valid(death_fx):
+		death_fx.set_exhaustion(t, facing)
 
 
 # V8: the final third has its own attack pool. All body poses use the original atlas.
-func _clear_hazards() -> void:
+func _clear_hazards(keep_final_blast: bool = false) -> void:
+	if is_instance_valid(combat_audio): combat_audio.stop_all(keep_final_blast)
 	projectiles.clear()
 	pillars.clear()
 	special.clear()
@@ -1073,6 +1213,7 @@ func _clear_hazards() -> void:
 func _enter_stage(next_stage: int) -> void:
 	_lock_player(true)
 	announced_stage = next_stage
+	if lich_music_enabled and is_instance_valid(battle_music): battle_music.begin_transformation()
 	rage_announced = next_stage >= 2
 	_clear_hazards()
 	bag.assign(FINAL_PATTERNS if next_stage == 3 else PATTERNS)
@@ -1087,9 +1228,20 @@ func _enter_stage(next_stage: int) -> void:
 	phase_fx.load_group(3 if next_stage == 2 else 4,-1,INF,true)
 	_play("Summon" if next_stage == 2 else "Cast")
 	impact_occurred.emit(2.0)
+	if next_stage == 2: _sfx(&"stage2_ritual", global_position)
 
-func _phase_change_tick() -> void:
+func _phase_change_tick(delta: float) -> void:
 	var t := state_time + .6
+	if announced_stage == 2:
+		if state_time >= 1.25 and state_time - delta < 1.25:
+			_sfx(&"stage2_release", global_position)
+			if lich_music_enabled and is_instance_valid(battle_music): battle_music.start_stage(2)
+	else:
+		if state_time >= 0.15 and state_time - delta < 0.15: _sfx(&"stage3_chains", global_position)
+		if state_time >= 0.75 and state_time - delta < 0.75: _sfx(&"stage3_necro", global_position)
+		if state_time >= 2.15 and state_time - delta < 2.15:
+			_sfx(&"stage3_vortex", global_position)
+			if lich_music_enabled and is_instance_valid(battle_music): battle_music.start_stage(3)
 	phase_visual_time = t
 	global_position.y = phase_visual_from.y - 9.0*smoothstep(.75,1.7,t)*(1.0-smoothstep(2.6,3.1,t))
 	if t >= 2.65 and anim != "Idle": _play("Idle")
@@ -1119,10 +1271,12 @@ func _update_phase_visuals(_delta: float) -> void:
 			phase_fx.tick(FINAL_FX_START+state_time-RITUAL_BLAST_START,global_position)
 	else:
 		phase_fx.skin(9 if ultimate_finished else (6 if visual_phase == 3 else 4),1.0 if visual_phase >= 2 else 0.0,clock)
+	_update_vigil_tentacles()
 	if visual_phase >= 3 and is_instance_valid(soul_fx):
 		soul_fx.tick(maxf(0.0,clock-souls_started_at),global_position+Vector2(0,pose_lift))
 
 func _spawn_swords() -> void:
+	_sfx(&"sword_materialize", Vector2((arena_left + arena_right) * 0.5, arena_ceiling_y + 48.0))
 	var order := [4, 0, 8, 2, 6, 1, 9, 3, 7, 5, 2, 7]
 	for i in range(order.size()):
 		var x := lerpf(arena_left + 8.0, arena_right - 8.0, float(order[i]) / 9.0)
@@ -1131,10 +1285,12 @@ func _spawn_swords() -> void:
 func _spawn_hand() -> void:
 	var dir := facing
 	var x := clampf(_predict_x(0.12) - dir * 108.0, combat_wall_left + 18.0, combat_wall_right - 18.0)
+	_sfx(&"hand_portal", Vector2(x, ground_y - 48.0))
 	special.append({"kind":"hand", "pos":Vector2(x, ground_y-48.0), "age":0.0, "dir":dir, "hit":false})
 
 func _spawn_eclipse() -> void:
 	var x := clampf(_predict_x(0.20), arena_left + 105.0, arena_right - 105.0)
+	_sfx(&"eclipse_birth", Vector2(x, ground_y - 62.0))
 	special.append({"kind":"eclipse", "pos":Vector2(x, ground_y - 62.0), "age":0.0, "hit":false})
 
 func _spawn_ruin() -> void:
@@ -1151,6 +1307,7 @@ func _spawn_ruin() -> void:
 	phase_ruin_cycle = (phase_ruin_cycle + 1) % profiles.size()
 
 func _spawn_legion() -> void:
+	_sfx(&"legion_portal_open", Vector2((arena_left + arena_right) * 0.5, ground_y))
 	for i in range(4):
 		var direction := -1.0 if i % 2 else 1.0
 		var x := arena_left - 26.0 if direction > 0 else arena_right + 26.0
@@ -1192,6 +1349,7 @@ func _setup_dash() -> void:
 	facing = signf(dash_goal - dash_origin)
 	glide_speed = 0.0
 	_play("StaffSweep")
+	_sfx(&"dash_charge" if dash_count == 0 else &"dash_charge_short", global_position)
 
 func _dash_tick(delta: float) -> void:
 	if not dash_launched and state_time < dash_wait:
@@ -1204,6 +1362,7 @@ func _dash_tick(delta: float) -> void:
 		dash_start = global_position.x
 		dash_duration = clampf(absf(dash_goal-dash_start)/460.0 + 0.14,0.34,1.45)
 		_play("Float")
+		_sfx(&"dash_cross", global_position, dash_duration)
 		impact_occurred.emit(1.4)
 	if dash_flight < dash_duration:
 		var old := global_position.x
@@ -1212,19 +1371,109 @@ func _dash_tick(delta: float) -> void:
 		# Smoothstep produces a real acceleration and braking curve, not a teleport.
 		global_position.x = lerpf(dash_start,dash_goal,smoothstep(0.0,1.0,t))
 		glide_speed = (global_position.x-old)/maxf(delta,0.0001)
+		if is_instance_valid(combat_audio): combat_audio.move_cue(&"dash_cross", global_position)
 		if not dash_hit:
 			dash_hit = _damage_rect(Rect2(Vector2(minf(old,global_position.x)-23.0,ground_y-104.0),Vector2(absf(global_position.x-old)+46.0,96.0)),3.0)
 		return
 	glide_speed = 0.0
+	if dash_pause == 0.0:
+		if is_instance_valid(combat_audio): combat_audio.stop_cue(&"dash_cross")
 	dash_pause += delta
 	if dash_pause >= 0.30:
 		dash_count += 1
 		if dash_count < 3: _setup_dash()
 		else: _rest(0.70)
 
+# One-shot cues are keyed by the state clock, never by rendering frames.
+func _vigil_cue(key: StringName) -> void:
+	if vigil_cues.has(key): return
+	vigil_cues[key] = true
+	_sfx(key, global_position)
+
+# V53.1: restore the original organic tentacle atlas and its companion layers.
+# Only adjust the copies loaded for this ritual, not the shared scenario data.
+func _vigil_prepare_tentacles(crimson: bool) -> void:
+	var bounds := _final_blast_rect(1.0)
+	var blast_start := FINAL_FX_START + BLAST_CHARGE if crimson else ECLIPSE_FX_START + ECLIPSE_BLAST_TIME
+	for item in phase_fx.items:
+		var spec: Dictionary = item.spec
+		if String(spec.n) not in ["pv_shadow_burst", "vigil_blast", "pv_void"] or float(spec.t) < 10.7:
+			continue
+		var copy: Dictionary = spec.duplicate(true)
+		copy.t = blast_start
+		var node: Sprite2D = item.sprite
+		if String(copy.n) == "vigil_blast":
+			copy.s = [bounds.size.x / 520.0, bounds.size.y / 304.0]
+			copy.a = 0.96
+			copy.d = 1.35
+			var mat := ShaderMaterial.new()
+			mat.shader = VIGIL_TENTACLE_SHADER
+			mat.set_shader_parameter("crimson", crimson)
+			node.material = mat
+			node.scale = Vector2(float(copy.s[0]), float(copy.s[1]))
+		else:
+			# Restore the previous central burst and void layers, but keep them secondary.
+			copy.a = float(copy.a) * 0.72
+		item.spec = copy
+
+func _update_vigil_tentacles() -> void:
+	if not is_instance_valid(vigil_blast_fx): return
+	var age := -1.0
+	var crimson := false
+	if state == "ritual_eclipse":
+		age = state_time - ECLIPSE_BLAST_TIME
+	elif state == "ritual":
+		for hazard in special:
+			if hazard.kind == "final_blast":
+				age = float(hazard.age) - BLAST_CHARGE
+				crimson = true
+				break
+	if age < 0.0 or age >= 1.50:
+		vigil_blast_fx.hide()
+		return
+	var bounds := _final_blast_rect(1.0)
+	var spread := smoothstep(0.0, BLAST_EXPAND, age)
+	for item in phase_fx.items:
+		if String(item.spec.n) != "vigil_blast": continue
+		var node: Sprite2D = item.sprite
+		# The original 24-frame texture remains the dominant silhouette.
+		# Grow from the center in step with the existing damage rectangle.
+		node.scale.x = bounds.size.x / 520.0 * maxf(0.001, spread)
+		node.scale.y = bounds.size.y / 304.0
+		if node.material is ShaderMaterial:
+			node.material.set_shader_parameter("blast_age", age)
+	vigil_blast_fx.present(bounds, age, BLAST_EXPAND, crimson)
+
+func _begin_false_victory() -> void:
+	# No defeated signal, reward or real death animation until the player survives.
+	hp = 0.0
+	health_bar.value = 0.0
+	_clear_hazards()
+	_lock_player(false)
+	if is_instance_valid(phase_fx): phase_fx.clear()
+	if is_instance_valid(soul_fx): soul_fx.clear()
+	afterimages.clear()
+	teleport_bursts.clear()
+	sweep_flashes.clear()
+	glide_speed = 0.0
+	hurt_pending = false
+	state = "false_victory"
+	state_time = 0.0
+	_play("Hurt")
+	_tick_exhausted_pose()
+	if lich_music_enabled and is_instance_valid(battle_music): battle_music.false_victory()
+	false_victory_started.emit()
+
 func _start_ritual() -> void:
+	hp = 0.0
+	health_bar.value = 0.0
+	hud.hide()
 	_lock_player(true)
 	_clear_hazards()
+	vigil_cues.clear()
+	if is_instance_valid(combat_audio): combat_audio.vigil_mix = true
+	_vigil_cue(&"ritual_charge")
+	if lich_music_enabled and is_instance_valid(battle_music): battle_music.begin_vigil()
 	ultimate_started = true
 	visual_phase = 3
 	phase_fx.skin(6,1.0,clock)
@@ -1239,6 +1488,7 @@ func _start_ritual() -> void:
 	bag.assign(FINAL_PATTERNS)
 	state = "ritual_entry"
 	state_time = 0.0
+	ritual_reposition_started = false
 	ritual_step = 0
 	ritual_event = 0
 	ritual_entry_from = global_position
@@ -1260,6 +1510,7 @@ func _ritual_entry_tick(delta: float) -> void:
 		var side := signf(ritual_push_from-ritual_entry_from.x)
 		if side == 0.0: side = -facing
 		ritual_push_goal = combat_wall_left+26.0 if side < 0 else combat_wall_right-26.0
+		_vigil_cue(&"ritual_repulsion")
 		impact_occurred.emit(4.0)
 	if t < ENTRY_CHARGE+ENTRY_PUSH:
 		var q := clampf((t-ENTRY_CHARGE)/ENTRY_PUSH,0,1)
@@ -1272,6 +1523,7 @@ func _ritual_entry_tick(delta: float) -> void:
 		target.velocity.x = 0.0
 		target.move_and_collide(Vector2(ritual_push_goal-target.global_position.x,0.0))
 		_face((combat_wall_left+combat_wall_right)*0.5)
+		_vigil_cue(&"ritual_glide")
 		_play("Float")
 	var u := clampf((t-ENTRY_CHARGE-ENTRY_PUSH)/ENTRY_GLIDE,0,1)
 	var old := global_position.x
@@ -1285,6 +1537,8 @@ func _ritual_entry_tick(delta: float) -> void:
 		global_position.x = (combat_wall_left+combat_wall_right)*0.5
 		phase_fx.origin = global_position
 		phase_fx.load_group(5,ECLIPSE_FX_START,13.2,true)
+		_vigil_prepare_tentacles(false)
+		_vigil_cue(&"ritual_eclipse_small")
 		_lock_player(false)
 		state = "ritual_eclipse"
 		state_time = 0.0
@@ -1295,6 +1549,13 @@ func _ritual_entry_tick(delta: float) -> void:
 
 func _ritual_eclipse_tick() -> void:
 	var t := state_time
+	if t >= 0.62: _vigil_cue(&"shield_form")
+	if t >= 2.50: _vigil_cue(&"ritual_eclipse_large")
+	if t >= ECLIPSE_BLAST_TIME - 0.95: _vigil_cue(&"ritual_first_implosion")
+	if t >= ECLIPSE_BLAST_TIME and not vigil_cues.has(&"ritual_first_blast"):
+		_vigil_cue(&"ritual_first_blast")
+		if lich_music_enabled and is_instance_valid(battle_music): battle_music.first_blast()
+		impact_occurred.emit(6.5)
 	ritual_overlay.color.a = .16+.16*smoothstep(2.5,ECLIPSE_BLAST_TIME-.1,t)*(1.0-smoothstep(ECLIPSE_BLAST_TIME+.45,ECLIPSE_BLAST_TIME+1.25,t))
 	if t >= ECLIPSE_BLAST_TIME and anim != "Cast": _play("Cast")
 	if t >= ECLIPSE_BLAST_TIME and t < ECLIPSE_BLAST_TIME+.75 and not eclipse_hit:
@@ -1383,6 +1644,7 @@ func _spawn_ritual_bolt(air_only: bool = false, high: bool = false, profile: Str
 # additional swords lock onto the current player position at their own tell.
 # No sword changes direction after materializing.
 func _spawn_ritual_sword_group(group: int) -> void:
+	_sfx(&"sword_materialize", Vector2((combat_wall_left + combat_wall_right) * 0.5, arena_ceiling_y + 48.0))
 	var patterns := [[0, 4, 8], [2, 6, 9], [1, 5], [3, 7]]
 	var positions: Array[float] = []
 	for lane in patterns[group % 4]:
@@ -1409,6 +1671,7 @@ func _ritual_tick() -> void:
 		match action:
 			"columns":
 				_play("Summon")
+				_sfx(&"column_warn", Vector2((combat_wall_left + combat_wall_right) * 0.5, ground_y), RITUAL_WARNING)
 				for lane in range(ritual_step%2,10,2):
 					var x := lerpf(combat_wall_left,combat_wall_right,(float(lane)+0.5)/10.0)
 					pillars.append({"pos":Vector2(x,ground_y),"age":0.0,"height":ground_y-arena_ceiling_y,"hit":false,"warning":RITUAL_WARNING,"active":RITUAL_ACTIVE})
@@ -1430,22 +1693,36 @@ func _ritual_tick() -> void:
 				_play("Summon")
 				_spawn_ritual_sword_group(int(RITUAL_EVENTS[ritual_event][2]))
 		ritual_event += 1
-	if ritual_step == RITUAL_WAVES and ritual_event == RITUAL_EVENTS.size() and t >= RITUAL_BLAST_START:
+	# Finish the last volley, then allow a short, completely safe repositioning window.
+	if not ritual_reposition_started and ritual_step == RITUAL_WAVES and ritual_event == RITUAL_EVENTS.size() and t >= RITUAL_REPOSITION_START:
+		ritual_reposition_started = true
 		_clear_hazards()
+		_lock_player(false)
+		_play("Idle")
+	if ritual_reposition_started and ritual_step == RITUAL_WAVES and t >= RITUAL_BLAST_START:
 		_play("Cast")
 		phase_fx.load_group(5,43.3,47.5,true)
+		_vigil_prepare_tentacles(true)
 		special.append({"kind":"final_blast","pos":Vector2((combat_wall_left+combat_wall_right)*0.5,ground_y-46.0),"age":0.0,"hit":false})
 		ritual_step += 1
 	if t >= RITUAL_DURATION:
-		_clear_hazards()
+		_clear_hazards(true)
 		ultimate_finished = true
+		if is_instance_valid(combat_audio): combat_audio.vigil_mix = false
+		_vigil_cue(&"shield_drop")
+		_vigil_cue(&"exhausted")
+		if lich_music_enabled and is_instance_valid(battle_music):
+			battle_music.begin_elegy()
+			death_music_started = true
 		if is_instance_valid(phase_fx): phase_fx.clear()
 		if is_instance_valid(soul_fx):
 			souls_started_at = clock
 			soul_fx.load_souls(true)
 		ritual_overlay.color.a = 0.0
-		_rest(3.0)
+		_lock_player(false)
 		state = "exhausted"
+		state_time = 0.0
+		glide_speed = 0.0
 		_play("Hurt")
 		_tick_exhausted_pose()
 
@@ -1453,7 +1730,7 @@ func _tick_exhausted_pose() -> void:
 	# Original staff/body frames, not idle and not repeated hit flashes.
 	var next_frame := 1
 	if state_time < .22: next_frame = 1 if state_time < .10 else 2
-	elif state_time >= 2.65: next_frame = 3 if state_time < 2.82 else 4
+	elif state_time >= 2.65: next_frame = 2
 	else: next_frame = 2 if sin(state_time*TAU/1.05) > -.2 else 1
 	if frame_index != next_frame:
 		frame_index = next_frame
@@ -1475,22 +1752,30 @@ func _update_special(delta: float) -> void:
 		var remove := false
 		match h.kind:
 			"hand":
+				if a >= 0.85 and a - delta < 0.85: _sfx(&"hand_strike", pos)
+				if a >= 1.18 and a - delta < 1.18: _sfx(&"hand_fade", pos)
 				if a >= 0.85 and a < 1.18 and not h.hit:
 					var x: float = pos.x if h.dir > 0 else pos.x - 138.0
 					h.hit = _damage_rect(Rect2(x, pos.y-36.0,138.0,72.0), 4.0)
 				remove = a >= 1.65
 			"sword":
+				if a >= h.delay and a - delta < h.delay: _sfx(&"sword_fall", pos)
 				if a >= h.delay:
 					var old_y := float(h.pos.y)
 					var speed := minf(565.0, 125.0 + (a-float(h.delay))*1150.0)
 					h.pos.y += speed * delta
 					if not h.hit: h.hit = _damage_rect(Rect2(Vector2(h.pos.x-7,old_y-24), Vector2(14,48+h.pos.y-old_y)), 3.0)
 					if h.pos.y + 28.0 >= ground_y:
+						_sfx(&"sword_impact", Vector2(h.pos.x, ground_y))
 						special.append({"kind":"sword_impact","pos":Vector2(h.pos.x,ground_y),"age":0.0})
 						remove = true
 			"sword_impact", "ruin_impact":
 				remove = a >= 0.55
 			"eclipse":
+				if a >= 0.65 and a - delta < 0.65: _sfx(&"eclipse_pull", pos)
+				if a >= 3.0 and a - delta < 3.0:
+					if is_instance_valid(combat_audio): combat_audio.stop_cue(&"eclipse_pull")
+					_sfx(&"eclipse_implosion", pos)
 				if a >= 0.65 and a < 3.0 and not target.dash_invulnerable and target.hp > 0:
 					var offset := pos.x - target.global_position.x
 					if absf(offset) < 205.0:
@@ -1500,28 +1785,56 @@ func _update_special(delta: float) -> void:
 					h.hit = _damage_circle(pos, 88.0 * clampf((a-3.0)/0.22,0,1), 5.0)
 				if a >= 3.6: remove = true
 			"ruin", "ghost":
+				if h.kind == "ruin" and a >= float(h.delay) - RITUAL_BOLT_WARN and not h.get("audio_warned", false):
+					h["audio_warned"] = true
+					_sfx(&"ruin_warn", pos)
 				if a >= h.delay:
 					if h.kind == "ruin" and h.has("ritual_path"):
 						if a - delta < h.delay and absf(target.global_position.x-float(h.origin_x)) < RITUAL_BOLT_CLEARANCE:
 							special.remove_at(i)
 							continue
+						if a - delta < h.delay:
+							_sfx(&"ruin_slash", pos)
+							_sfx(StringName("bolt_" + String(h.ritual_path)), pos)
 						var previous: Vector2 = h.pos
 						h.pos = _ritual_bolt_position(h, a-float(h.delay))
 						h.vel = (Vector2(h.pos)-previous)/maxf(delta,0.0001)
 					else:
+						if h.kind == "ghost" and a - delta < h.delay:
+							_sfx(&"legion_minion", pos)
+							var later := false
+							for other in special:
+								if other.kind == "ghost" and other.dir == h.dir and float(other.delay) > float(h.delay): later = true
+							if not later: _sfx(&"legion_portal_close", pos)
 						h.pos.x += h.dir * (320.0 if h.kind == "ruin" else 210.0) * delta
 					var rect := Rect2(h.pos - Vector2(12,19), Vector2(24,38)) if h.kind == "ruin" else Rect2(h.pos - Vector2(14,57),Vector2(28,57))
 					if not h.hit:
 						h.hit = _damage_rect(rect, 4.0 if h.kind == "ruin" else 2.0)
 						if h.hit and h.kind == "ruin":
+							_sfx(&"ruin_hit", h.pos)
 							special.append({"kind":"ruin_impact","pos":h.pos,"age":0.0})
 					remove = h.pos.x < (combat_wall_left if h.has("ritual_path") else arena_left - 65) or h.pos.x > (combat_wall_right if h.has("ritual_path") else arena_right + 65) or a > 5.5
 			"final_blast":
+				# The original charge peaks early: start it later, without stretching.
+				if a >= 1.25: _vigil_cue(&"ritual_blast_charge")
+				if a >= BLAST_CHARGE and not vigil_cues.has(&"ritual_blast"):
+					_vigil_cue(&"ritual_blast")
+					if lich_music_enabled and is_instance_valid(battle_music): battle_music.final_blast()
 				if a >= BLAST_CHARGE and a < BLAST_CHARGE + 0.85 and not h.hit:
-					h.hit = _damage_rect(_final_blast_rect(smoothstep(0.0,1.0,(a-BLAST_CHARGE)/BLAST_EXPAND)),5.0)
+					h.hit = _fatal_vigil_blast(_final_blast_rect(smoothstep(0.0,1.0,(a-BLAST_CHARGE)/BLAST_EXPAND)))
 				if a >= BLAST_CHARGE and a-delta < BLAST_CHARGE: impact_occurred.emit(9.0)
 				remove = a > BLAST_CHARGE + 1.50
 		if remove: special.remove_at(i)
+
+# Final red tentacles are lethal only inside the existing expanding damage area.
+# Bypass normal damage invulnerability; the normal Player.die() flow still runs.
+func _fatal_vigil_blast(rect: Rect2) -> bool:
+	if not is_instance_valid(target) or target.hp <= 0.0 or not rect.has_area():
+		return false
+	if not rect.intersects(_player_rect()):
+		return false
+	target.die()
+	return true
 
 func _damage_circle(center: Vector2, radius: float, damage: float) -> bool:
 	var r := _player_rect()
@@ -1633,7 +1946,7 @@ func _draw_special() -> void:
 				var pivot := Vector2(size_fx.x*0.5,size_fx.y*(0.86 if h.kind=="sword_impact" else 0.5))
 				_atlas(IMPACT_ATLAS,Vector2(128,80),int(f*12.0),Rect2(at-pivot,size_fx),Color(1,1,1,1.0-f*0.45))
 			"final_blast":
-				if not is_instance_valid(phase_fx) or phase_fx.items.is_empty(): _draw_final_blast(at,a)
+				if not is_instance_valid(vigil_blast_fx) and (not is_instance_valid(phase_fx) or phase_fx.items.is_empty()): _draw_final_blast(at,a)
 			"hand":
 				var f := clampf(a/0.85,0,1)
 				var fade := 1.0-smoothstep(1.18,1.65,a)

@@ -320,9 +320,7 @@ func _update_attack_events() -> void:
 
 
 func _update_hurt() -> void:
-	if previous_hp >= 0.0 and boss.hp < previous_hp and hurt_cooldown_left <= 0.0:
-		hurt_cooldown_left = maxf(0.0, hurt_min_interval)
-		_play_variant(&"hurt", hurt_sounds, boss.global_position)
+	# V51: acompanhar HP sem reproduzir efeito de dano recebido.
 	previous_hp = boss.hp
 
 
