@@ -16,3 +16,4 @@ export_credentials.cfg
 *.mp4
 *.ttf
 *.import
+!Art/Screenshots/*.png

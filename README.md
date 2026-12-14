@@ -1,30 +1,37 @@
 # Cinzas da Vigília
 
-**Gabriel Oliveira Bhering** · UFOP · Design e Desenvolvimento de Jogos · 2º período · 2026
+Projeto de Design e Desenvolvimento de Jogos da UFOP, desenvolvido por Gabriel Oliveira Bhering no 2º período de 2026.
 
-Um cavaleiro sem memória atravessa duas regiões interligadas para descobrir o que jurou proteger. Ao derrotar guardiões, ele recupera habilidades que abrem caminhos em salas já visitadas. As lembranças encontradas pelo caminho influenciam a homenagem final.
+Um cavaleiro sem memória desperta em um reino onde a morte perdeu seu curso. Para descobrir o que jurou proteger, ele precisa enfrentar os guardiões e voltar a lugares conhecidos com novas habilidades.
 
-**Classificação indicativa sugerida pelo autor — 12 anos.** Violência fantasiosa e inimigos de aparência assustadora.
+[Baixar para Windows](https://drive.google.com/file/d/1hYVw4HtuRk_5uocgwqe-ZEgbaANurBcQ/view) · [Assistir à gameplay](https://youtu.be/0bn_92vlYLY) · [LEIAME](LEIAME.txt)
 
-## Jogar no Windows
+## Como jogar
 
-Baixe o ZIP indicado no [LEIAME](LEIAME.txt), extraia todos os arquivos e abra **Cinzas da Vigília.exe**. Escolha uma jornada vazia. A versão de avaliação usa o renderizador Compatibility do Godot 4.7.2 com OpenGL 3.3.
+1. Extraia o ZIP e abra **Cinzas da Vigília.exe** em um computador com Windows de 64 bits.
+2. Escolha uma jornada vazia. No Limiar das Cinzas, caminhe com **A** e **D**, salte com **Espaço** e ataque com **X**.
+3. Aproxime-se da chama e pressione **E** para salvar. Use a mesma tecla para abrir portas e acionar alavancas.
+4. Consulte o mapa com **M**. Quando conquistar uma habilidade, volte aos caminhos que ficaram fora de alcance. Use **F** para se curar.
 
-Comece pelo Limiar das Cinzas. Use A e D para andar, Espaço para saltar, X para atacar e E para interagir. Salve junto à chama. Abra o mapa com M, o inventário com I e o diário com J. O LEIAME reúne os demais comandos, os vídeos e as instruções de avaliação.
+A campanha termina no Salão do Trono. As lembranças recuperadas influenciam a homenagem final.
 
-## Código para revisão
+**Classificação sugerida pelo autor — 12 anos**, por violência fantasiosa e inimigos de aparência assustadora.
 
-A campanha inclui 38 salas, 14 melhorias, seis lembranças e duas passagens secretas.
+## Onde encontrar cada parte
 
-- `tile_screen/` contém o menu e a seleção de jornadas.
-- `00_global/` controla o progresso, o mapa, as memórias e as preferências.
-- `player/` reúne os movimentos e as habilidades do cavaleiro.
-- `levels/` contém o tutorial, as regiões e o epílogo.
-- `general/` reúne inimigos, chefes e efeitos.
-- `tests/` inclui testes e dependências da campanha em `enemy_lab/`.
+| Pasta | Conteúdo |
+|---|---|
+| [Game](Game/) | [Projeto Godot](Game/project.godot), [personagem](Game/player/), [salas](Game/levels/) e [testes](Game/tests/) |
+| [Art](Art/) | [Tela inicial](Art/Screenshots/Titulo.png) e [alavanca do Baluarte](Art/Screenshots/Alavanca.png) |
+| [Design](docs/Design/) | [GDD](docs/Design/GDD.md), [história](docs/Design/Historia.md), [personagens](docs/Design/Personagens.md) e [mecânicas](docs/Design/Mecanicas.md) |
+| [Desenvolvimento](docs/Desenvolvimento/) | [Arquitetura](docs/Desenvolvimento/Arquitetura.md), [áudio](docs/Desenvolvimento/Audio.md), [testes](docs/Desenvolvimento/Testes.md) e [histórico](docs/Desenvolvimento/DevLog.md) |
+| [Entregas](docs/Entregas/) | [Protótipo da etapa 7](docs/Entregas/Etapa_7/) e [demo da etapa 8](docs/Entregas/Etapa_8/) |
+| [Créditos](docs/Creditos/) | [Autores e licenças](docs/Creditos/CREDITOS_E_LICENCAS.txt) e [Godot](docs/Creditos/GODOT_COPYRIGHT.txt) |
 
-Esta cópia de revisão contém código GDScript, shaders, cenas e dados. A execução pelo editor requer os recursos gráficos, fontes e áudios do projeto completo. Para avaliar a campanha, use a edição Windows.
+## Desenvolvimento
 
-## Créditos
+O jogo usa Godot 4.7.2 e GDScript. A cópia de revisão depende das imagens, fontes e faixas de áudio externas ao repositório. Para jogar, use o pacote Windows.
 
-Base técnica de Michael Games (Metroidvania Forge). Desenvolvimento em Godot, assistência de ChatGPT e Codex, trilha com Stable Audio 3 e efeitos com ElevenLabs. Consulte as [atribuições e condições por recurso](CREDITOS_E_LICENCAS.txt) e os [avisos do Godot e dependências](GODOT_COPYRIGHT.txt).
+## Referências de design
+
+O projeto segue a estrutura de exploração dos metroidvanias. O [GDD](docs/Design/GDD.md) descreve como o mapa, as habilidades e as lembranças orientam o retorno a salas anteriores. A base técnica é Metroidvania Forge, de Michael Games.
