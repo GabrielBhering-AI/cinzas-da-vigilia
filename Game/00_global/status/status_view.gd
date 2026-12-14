@@ -6,7 +6,7 @@ var shadow_icon: Texture2D
 const GOLD := Color("dfbb83")
 const PAPER := Color("eee0c9")
 const DIM := Color("9d899a")
-const BORDER := Color("74545e")
+const BORDER := Color("95704d")
 const BASE := Vector2(480,270)
 var player: Player
 func _ready() -> void:
@@ -20,7 +20,7 @@ func _text(value: String, rect: Rect2, font_size: int, color: Color, align: int 
 	var y := rect.position.y+(rect.size.y-FONT.get_height(font_size))*0.5+FONT.get_ascent(font_size)
 	draw_string(FONT,Vector2(rect.position.x,y),value,align,rect.size.x,font_size,color)
 func _frame(rect: Rect2, color: Color = BORDER) -> void:
-	draw_rect(rect,Color("201923"))
+	draw_rect(rect,Color("21181e"))
 	draw_rect(rect,color,false,0.8)
 	draw_rect(rect.grow(-2),Color(color.r,color.g,color.b,0.35),false,0.5)
 func _draw() -> void:
@@ -39,13 +39,12 @@ func _draw() -> void:
 	_text("J  ·  MEMÓRIAS",Rect2(341,43,124,24),10,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
 	_frame(Rect2(15,73,190,73))
 	draw_texture_rect_region(HERO,Rect2(30,80,28,56),Rect2(23,23,28,56),Color.WHITE)
-	_text("Vigília",Rect2(77,78,120,15),12,GOLD)
+	_text("Vigília",Rect2(77,84,120,15),12,GOLD)
 	var known := 0
 	for key in WorldMap.rooms:
 		if key in SaveManager.discovered_areas or key==WorldMap.current_path: known+=1
-	_text("Mundo: %d%%" % roundi(100.0*known/maxf(1,WorldMap.rooms.size())),Rect2(77,99,120,12),9,PAPER)
-	_text("Vida: %s / %s" % [str(snappedf(player.hp,0.1)),str(player.max_hp)],Rect2(77,113,120,12),9,PAPER)
-	_text("Frascos %d/%d  •  Essência %d/%d" % [player.heal_charges,player.max_heal_charges,player.essence_hits,player.hits_per_heal],Rect2(66,127,138,12),9,PAPER)
+	_text("Mundo: %d%%" % roundi(100.0*known/maxf(1,WorldMap.rooms.size())),Rect2(77,104,120,12),9,PAPER)
+	_text("Vida: %s / %s" % [str(snappedf(player.hp,0.1)),str(player.max_hp)],Rect2(77,120,120,12),9,PAPER)
 	_frame(Rect2(15,151,190,90))
 	_text("MELHORIAS",Rect2(21,153,178,13),10,GOLD)
 	var stats := [["health","Vitalidade"],["damage","Afiação"],["speed","Agilidade"],["healing","Cura"],["flasks","Frascos"]]

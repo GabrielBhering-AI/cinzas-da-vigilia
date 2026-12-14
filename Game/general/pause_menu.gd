@@ -50,6 +50,7 @@ var changing_panel: bool = false
 
 
 func _ready() -> void:
+	selector_bar.color=Color("64212cba")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("cursor_pause_menu")
 
@@ -297,11 +298,11 @@ func _style_slider_grabbers() -> void:
 			if distance <= 81.0:
 				if distance >= 56.0:
 					image.set_pixel(
-						x, y, Color("#704629")
+						x, y, Color("#98633b")
 					)
 				else:
 					image.set_pixel(
-						x, y, Color("#E8BB7C")
+						x, y, Color("#ffda92")
 					)
 
 	var texture: ImageTexture = ImageTexture.create_from_image(image)

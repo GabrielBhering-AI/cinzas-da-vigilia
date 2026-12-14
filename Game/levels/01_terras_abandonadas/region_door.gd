@@ -50,22 +50,23 @@ func _locked(p: Player) -> bool:
 	return _switch_locked()
 
 func _blocked_message() -> String:
-	if _switch_locked():
-		match required_switch:
-			"hub_shrine": return "Procure a alavanca nas Ruínas da Sentinela."
-			"crypt_heal": return "Procure a alavanca no Jardim Esquecido."
-			"atalho_eclipse_17": return "Abra pelo Reservatório Esquecido."
-			"atalho_eclipse_18": return "Abra pelo Arsenal do Carrasco."
-			"atalho_eclipse_19": return "Abra pelo Ossuário Profundo."
-			"malgar_eclipse": return "Derrote Malgar na Forja do Rei Demônio."
-			"morph_tunnel_seen","laser_eclipse_visto": return blocked_label
-			_: return "Acione a alavanca desta passagem."
-	match required_ability:
-		"dash": return "Você precisa da Investida."
-		"double_jump": return "Você precisa do Salto Duplo."
-		"morph_roll": return "Obtenha a Forma Esférica na Câmara do Selo."
-		"dash_upgrade": return "Recolha a Investida Sombria na arena de Malgar."
-	return "Busque outra entrada."
+	return "Bloqueado"
+
+@export var label_offset := Vector2.ZERO
+var last_layout := ""
+func align_label(screen: Vector2) -> void:
+	var center := screen+label_offset
+	var width := clampf(2*minf(center.x-4,476-center.x),66,196)
+	var signature := prompt.text+str(int(width))
+	if signature!=last_layout:
+		last_layout=signature
+		prompt.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		prompt.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM
+		prompt.add_theme_font_override("font",preload("res://general/fonts/alagard.ttf"))
+		prompt.add_theme_font_size_override("font_size",11)
+		prompt.size=Vector2(floorf(width),1)
+		prompt.size.y=prompt.get_minimum_size().y
+	prompt.position=Vector2(roundf(clampf(center.x-prompt.size.x*.5,3,477-prompt.size.x)-screen.x),roundf(maxf(4-screen.y,label_offset.y-104-prompt.size.y)))
 
 func _update_eclipse_gate() -> void:
 	if is_instance_valid(eclipse_gate):
@@ -84,8 +85,7 @@ func _process(delta: float) -> void:
 		prompt.hide()
 		return
 	var screen := get_global_transform_with_canvas().origin
-	prompt.position.x = clampf(-prompt.size.x*0.5,6-screen.x,474-screen.x-prompt.size.x)
-	prompt.position.y = maxf(-94.0,8.0-screen.y)
+	align_label(screen)
 	if message_time > 0.0:
 		return
 	prompt.visible = _near(p)
@@ -102,7 +102,7 @@ func _on_interacted(p: Player) -> void:
 		return
 	if boundary:
 		prompt.show()
-		prompt.text = "Fim da primeira região\nProfundezas em construção"
+		prompt.text = "Bloqueado"
 		message_time = 5.0
 		return
 	busy = true

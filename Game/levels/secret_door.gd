@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 		if is_instance_valid(p) and p.hp > 0 and not SceneManager.is_transitioning:
 			var d := global_position - p.global_position
 			prompt.visible = absf(d.x) < 50 and absf(d.y) < 42
-			prompt.text = Preferences.display_text("[X] Romper o selo")
+			prompt.text = "Bloqueado"
 			if absf(d.x) <= 54 and absf(d.y) <= 34 and p.attack_area.monitoring and (absf(d.x) < 12 or p.sprite.flip_h == (d.x < 0)):
 				revealed = true
 				SaveManager.persistent_data["passage:"+passage] = true

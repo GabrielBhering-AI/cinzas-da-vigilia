@@ -157,7 +157,19 @@ func display_text(text):
 	hint_cache[text]=result
 	return result
 
+var style_id=2
+var drag=-1
+var hover=-1
+func sliding(i):
+	return page==0 or (page==3 and i==0)
+func slide(x):
+	var t=clampf((x-207.)/151.,0.,1.)
+	if page==0:AudioManager.set_bus_volume(BUSES[drag],snappedf(t,.01))
+	else:values[4]=roundi(4*t)
+	board.queue_redraw()
 func open():
+	drag=-1
+	hover=-1
 	page=0
 	index=0
 	capturing=false
@@ -224,7 +236,29 @@ func rect(i):
 func _input(event):
 	if not visible:return
 	get_viewport().set_input_as_handled()
+	if event is InputEventMouseButton and event.button_index==1 and not event.pressed:
+		if drag>=0:
+			slide(event.position.x)
+			drag=-1
+			store()
+		return
+	if drag>=0:
+		if event is InputEventMouseMotion:slide(event.position.x)
+		elif event.is_action_pressed("ui_cancel"):
+			drag=-1
+			store()
+		return
+	if event is InputEventMouseMotion:
+		hover=-1
+		for i in range(LABELS[page].size()+2):
+			if rect(i).has_point(event.position):hover=i
+		board.queue_redraw()
+		return
 	if event.is_echo():return
+	if OS.has_feature("editor") and event is InputEventKey and event.pressed and event.keycode==KEY_F7 and not capturing:
+		style_id=posmod(style_id+1,5)
+		board.queue_redraw()
+		return
 	if event is InputEventJoypadButton and event.pressed:
 		var pad={JOY_BUTTON_DPAD_UP:"ui_up",JOY_BUTTON_DPAD_DOWN:"ui_down",JOY_BUTTON_DPAD_LEFT:"ui_left",JOY_BUTTON_DPAD_RIGHT:"ui_right"}
 		if pad.has(event.button_index):
@@ -262,9 +296,13 @@ func _input(event):
 		for j in range(count+2):
 			if rect(j).has_point(event.position):
 				index=j
-				if page==0 and j<count:
-					AudioManager.set_bus_volume(BUSES[j],clampf((event.position.x-210)/153,0,1))
-				else:change(-1 if event.position.x<240 and j<count else 1)
+				if j>=count or page==2:change(1)
+				elif sliding(j):
+					if event.position.x>=198 and event.position.x<=367:
+						drag=j
+						slide(event.position.x)
+				elif event.position.x>=210 and event.position.x<=241:change(-1)
+				elif event.position.x>=391 and event.position.x<=422:change(1)
 				return
 	elif confirm:change(1)
 	elif event.is_action_pressed("ui_focus_next") or event.is_action_pressed("ui_page_down"):change_tab(1)
@@ -292,30 +330,66 @@ func label(text,x,y,width,size=13,color=Color("f4e4ca"),align=HORIZONTAL_ALIGNME
 	board.draw_string(FONT,Vector2(x,y),text,align,width,size,color)
 
 func paint():
-	board.draw_rect(Rect2(0,0,480,270),Color("0c090eed"))
-	board.draw_rect(Rect2(9,7,462,256),Color("815437"),false,1)
-	label("Configurações",0,26,480,17,GOLD)
+	var gold=Color(["dfbd95","f4cb75","eac183","f5e5ce","ffc78b"][style_id])
+	var edge=Color(["886654","a77c39","9b7047","625959","aa4145"][style_id])
+	var hot=Color(["402628","47311b","49212a","322e31","721830"][style_id])
+	board.draw_rect(Rect2(0,0,480,270),Color(["110e13ee","170f09f8","120e13f5","100f12fc","1c0b12f5"][style_id]))
+	if style_id!=3:board.draw_rect(Rect2(8,6,464,258),edge,false,1)
+	if style_id in [1,2]:
+		board.draw_rect(Rect2(12,10,456,250),Color(edge,.45),false,1)
+		for x in [12,468]:
+			for y in [10,260]:
+				var pos=Vector2(x,y)
+				var dx=Vector2(1 if x==12 else -1,0)
+				var dy=Vector2(0,1 if y==10 else -1)
+				board.draw_polyline(PackedVector2Array([pos+dx*34,pos,pos+dy*27]),gold,1)
+				if style_id==2:
+					board.draw_polyline(PackedVector2Array([pos+dx*20,pos+(dx+dy)*6,pos+dy*20]),gold,1)
+	if style_id in [1,2,4]:
+		for sign_x in [-1,1]:
+			board.draw_line(Vector2(240+sign_x*72,21),Vector2(240+sign_x*174,21),edge,1)
+			var c=Vector2(240+sign_x*72,21)
+			board.draw_colored_polygon(PackedVector2Array([c+Vector2(-5,0),c+Vector2(0,-3),c+Vector2(5,0),c+Vector2(0,3)]),gold)
+	label("Configurações",0,27,480,18,gold)
 	for i in range(4):
-		if page==i:board.draw_rect(Rect2(21+110*i,34,108,23),Color("532a22"))
-		label(TABS[i],20+110*i,50,110,13,GOLD if page==i else Color("c5af9b"))
+		var tx=20+110*i
+		if page==i:
+			if style_id!=3:board.draw_rect(Rect2(tx,35,110,22),hot)
+			board.draw_rect(Rect2(tx+5,56,100,1),gold)
+		label(TABS[i],tx,51,110,13,gold if page==i else Color("c6b6aa"))
 	var count=LABELS[page].size()
 	for i in range(count+2):
 		var box=rect(i)
 		var x=box.position.x
 		var y=box.position.y
-		if index==i:
-			board.draw_rect(box,Color("39211f"))
-			board.draw_rect(box,Color("b88450"),false,1)
+		var focus=index==i
+		if focus or hover==i:
+			board.draw_rect(box,hot if focus else Color(hot,.48))
+		if focus or i>=count:
+			if style_id!=3:board.draw_rect(box,gold if focus else edge,false,1)
+			if focus:board.draw_rect(Rect2(x,y,3,box.size.y),gold)
 		if i>=count:
-			label("Restaurar padrões" if i==count else "Voltar",x,y+16,box.size.x,12,GOLD)
+			label("Restaurar padrões" if i==count else "Voltar",x,y+16,box.size.x,12,gold)
+			continue
+		var baseline=y+(14 if page==2 else 17)
+		label(LABELS[page][i],x+9,baseline,157,12 if page==2 else 13,Color("ffefd6") if focus else Color("e6d8c9"),HORIZONTAL_ALIGNMENT_LEFT)
+		if sliding(i):
+			var t=clampf(AudioManager.get_bus_volume(BUSES[i]) if page==0 else shake,0,1)
+			var at=Vector2(207+151*t,y+12)
+			board.draw_rect(Rect2(207,y+10,151,4),Color("54413b"))
+			board.draw_rect(Rect2(207,y+10,151*t,4),gold if style_id!=4 else Color("e24b52"))
+			board.draw_circle(at,6,INK)
+			board.draw_circle(at,5,gold)
+			board.draw_circle(at,3,hot)
+			board.draw_circle(at,1.5,gold)
+			label(value(i),365,baseline,49,13,gold,HORIZONTAL_ALIGNMENT_RIGHT)
+		elif page==2:label(value(i),x+4,baseline,box.size.x-12,12,gold,HORIZONTAL_ALIGNMENT_RIGHT)
 		else:
-			var size=12 if page==2 else 13
-			var baseline=y+(14 if page==2 else 17)
-			label(LABELS[page][i],x+7,baseline,161,size,Color("f7e8d4"),HORIZONTAL_ALIGNMENT_LEFT)
-			label(value(i),x+5,baseline,box.size.x-13,size,GOLD,HORIZONTAL_ALIGNMENT_RIGHT)
-			if page==0:
-				board.draw_rect(Rect2(210,y+11,153,3),Color("473036"))
-				board.draw_rect(Rect2(210,y+11,153*AudioManager.get_bus_volume(BUSES[i]),3),GOLD)
+			for side in [-1,1]:
+				var c=Vector2(316+side*91,y+12)
+				board.draw_polyline(PackedVector2Array([c+Vector2(-side*3,-5),c+Vector2(side*3,0),c+Vector2(-side*3,5)]),gold,2)
+			label(value(i),243,baseline,146,13,gold)
+
 	var hint="Tab   •   Categoria       Setas   •   Ajustar       Esc   •   Voltar"
 	if capturing:hint="Pressione uma tecla ou Esc para cancelar"
 	label(warning if warning else hint,10,223,460,11,GOLD)

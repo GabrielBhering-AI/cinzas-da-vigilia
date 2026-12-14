@@ -6,7 +6,7 @@ const FIRE=preload("res://levels/aurora_3.png")
 const GOLD=Color("f7cf88")
 const ASH=Color("c8b39f")
 const PALE=Color("fff1d7")
-const EDGE=Color("795439")
+const EDGE=Color("997142")
 const INK=Color("140f10f5")
 const BUSES=["Master","Music","SFX","UI","Ambience"]
 const NAMES=["Geral","Música","Efeitos","Interface","Ambiente"]
@@ -168,7 +168,7 @@ func rule(x,y,w):
 func action(i,text):
 	var r:=box(i)
 	if focus==i:
-		draw_rect(r,Color("39211b"))
+		draw_rect(r,Color("51212a"))
 		draw_rect(r,EDGE,false,1)
 	label(text,r.position.x,r.position.y+17,r.size.x,13,GOLD if focus==i else ASH)
 
@@ -222,9 +222,9 @@ func card(i,style):
 	var data:Dictionary=item.data
 	var empty:=data.is_empty()
 	var hot:float=amount[i]
-	var edge:Color=(Color("795439") if item.won else Color("503633")).lerp(GOLD,hot)
+	var edge:Color=(Color("997142") if item.won else Color("715047")).lerp(GOLD,hot)
 	if style==3:edge=Color("736e70").lerp(PALE,hot)
-	draw_rect(r,Color("110d12d9" if style==8 else "150f12ef").lerp(Color("37201bf9"),hot))
+	draw_rect(r,Color("110d12d9" if style==8 else "150f12ef").lerp(Color("492029fa"),hot))
 	if style!=1:
 		draw_rect(r,edge,false,1)
 	else:draw_line(r.position+Vector2.DOWN*42,r.end,edge)
