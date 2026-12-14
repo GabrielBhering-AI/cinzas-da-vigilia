@@ -55,6 +55,7 @@ func prepare_new_game(scene_path: String) -> void:
 		"max_heal_charges": 1,
 		"upgrade_levels": {},
 		"progression_version": 1,
+		"map_version": 69,
 		"essence_hits": 0,
 		"dash": false,
 		"dash_upgrade": false,
@@ -66,13 +67,14 @@ func prepare_new_game(scene_path: String) -> void:
 	}
 
 
-func start_new_game(scene_path: String) -> bool:
+func start_new_game(scene_path: String, retained: Dictionary = {}) -> bool:
 	if is_loading or SceneManager.is_transitioning:
 		return false
 	if not SceneManager.is_valid_scene(scene_path):
 		push_warning("A primeira fase e invalida.")
 		return false
 	prepare_new_game(scene_path)
+	_merge_retry_progress(retained)
 	is_loading = true
 	var player := get_tree().get_first_node_in_group("Player") as Player
 	if player != null:
@@ -125,6 +127,7 @@ func save_game() -> void:
 		"double_jump_upgrade": player.double_jump_upgrade,
 		"upgrade_levels": player.upgrade_levels.duplicate(),
 		"progression_version": 1,
+		"map_version": 69,
 		"morph_roll": player.morph_roll,
 		"discovered_areas": discovered_areas,
 		"persistent_data": persistent_data
@@ -168,6 +171,13 @@ func read_save_data() -> Dictionary:
 	if scene_path.is_empty():
 		return {}
 	data["scene_path"] = scene_path
+	# V69 uses native tile geometry. Earlier region checkpoints are not valid coordinates.
+	if int(data.get("map_version", 0)) < 69 and scene_path.begins_with("res://levels/01_terras_abandonadas/"):
+		data["scene_path"] = DEFAULT_LEVEL
+		data["scene_uid"] = SceneManager.get_scene_uid(DEFAULT_LEVEL)
+		data["x"] = 60.0
+		data["y"] = 230.0
+		data["map_version"] = 69
 	return data
 
 
@@ -176,7 +186,7 @@ func has_valid_save() -> bool:
 
 
 # LOAD GAME
-func load_game() -> bool:
+func load_game(retained: Dictionary = {}) -> bool:
 	if is_loading or SceneManager.is_transitioning:
 		return false
 	var loaded_data: Dictionary = read_save_data()
@@ -187,6 +197,7 @@ func load_game() -> bool:
 	save_data = loaded_data
 	persistent_data = save_data.get("persistent_data", {})
 	discovered_areas = save_data.get("discovered_areas", [])
+	_merge_retry_progress(retained)
 	var scene_path: String = save_data.get("scene_path", "")
 	var player := get_tree().get_first_node_in_group("Player") as Player
 	if player != null:
@@ -254,3 +265,37 @@ func read_progression(data: Dictionary) -> Dictionary:
 		"damage": 0, "speed": 0, "healing": 0,
 		"flasks": clampi(int(data.get("max_heal_charges", 1)) - 1, 0, 2)
 	}
+
+
+# V67: retain only permanent progression on retry. Position, switches, and enemies
+# still follow the checkpoint. A fresh New Game never inherits a previous run.
+func capture_retry_progress(player: Player) -> Dictionary:
+	if not is_instance_valid(player) or player.progression_test_mode:
+		return {}
+	var collected: Dictionary = {}
+	for key in persistent_data:
+		if (str(key).begins_with("upgrade:") or str(key).begins_with("guardian:")) and bool(persistent_data[key]):
+			collected[key] = true
+	return {"dash": player.dash, "dash_upgrade": player.dash_upgrade,
+		"double_jump": player.double_jump, "double_jump_upgrade": player.double_jump_upgrade,
+		"morph_roll": player.morph_roll, "upgrade_levels": player.upgrade_levels.duplicate(true),
+		"collected": collected}
+
+func _merge_retry_progress(retained: Dictionary) -> void:
+	if retained.is_empty():
+		return
+	for key in ["dash", "dash_upgrade", "double_jump", "double_jump_upgrade", "morph_roll"]:
+		save_data[key] = bool(save_data.get(key, false)) or bool(retained.get(key, false))
+	var levels: Dictionary = read_progression(save_data).duplicate(true)
+	var current: Dictionary = retained.get("upgrade_levels", {})
+	for key in current:
+		levels[key] = maxi(int(levels.get(key, 0)), int(current[key]))
+	save_data["upgrade_levels"] = levels
+	var collected: Dictionary = retained.get("collected", {})
+	for key in collected:
+		persistent_data[key] = true
+	save_data["persistent_data"] = persistent_data
+	# Retry restores the new maximum, including any upgrades acquired after the save.
+	save_data["hp"] = 10.0 + 5.0 * clampi(int(levels.get("health", 0)), 0, 3)
+	save_data["heal_charges"] = 1 + clampi(int(levels.get("flasks", 0)), 0, 2)
+	save_data["essence_hits"] = 0

@@ -201,6 +201,8 @@ func _on_retry_pressed() -> void:
 		"Player"
 	) as Player
 
+	var retained: Dictionary = SaveManager.capture_retry_progress(player)
+
 	# Restaura o jogador persistente
 	if player != null:
 		player.reset_after_death()
@@ -211,11 +213,11 @@ func _on_retry_pressed() -> void:
 
 	if SaveManager.has_active_checkpoint:
 		# Carrega o ultimo checkpoint salvo
-		await SaveManager.load_game()
+		await SaveManager.load_game(retained)
 
 	else:
 		# Restart with the actual initial progression and abilities.
-		await SaveManager.start_new_game(first_level_scene)
+		await SaveManager.start_new_game(first_level_scene, retained)
 
 	# Encerra o Game Over
 	queue_free()

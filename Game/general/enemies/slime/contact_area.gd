@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 
-	if enemy.is_dead:
+	if not is_instance_valid(enemy) or enemy.is_dead or SceneManager.is_transitioning or SaveManager.is_loading:
 		return
 
 	# Verifica jogadores dentro da area
@@ -34,7 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 func try_damage_player(body: Node2D) -> void:
 
 	# Inimigos mortos nao causam dano
-	if enemy.is_dead:
+	if not is_instance_valid(enemy) or enemy.is_dead or SceneManager.is_transitioning or SaveManager.is_loading:
 		return
 
 	# Verifica se o corpo e o Player
