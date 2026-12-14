@@ -115,47 +115,16 @@ func _knight(at: float,frame: int,side: int,tint: Color) -> void:
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
 func _horizon(dawn: float) -> void:
-	var high := Color("14132d").lerp(Color("504464"),dawn)
-	var low := Color("813954").lerp(Color("ffce80"),dawn)
-	for i in range(55):
-		draw_rect(Rect2(0,i*4,480,4),high.lerp(low,smoothstep(0,45,i)))
-	var sun := Vector2(270,174-dawn*79)
-	for i in range(12):
-		draw_circle(sun,94-i*6,Color(1.0,0.65,0.25,0.042*dawn))
-	draw_circle(sun,20,Color("ffedba").lerp(Color("fff8d9"),dawn))
-	for i in range(24):
-		var cx := fposmod(i*83+clock*(1.5+i%4),650.0)-120.0
-		var cy := 40+(i*37)%110
-		draw_rect(Rect2(cx,cy,34+(i*63)%91,1+i%3),Color(1.0,0.77,0.59,0.09))
-	for layer in range(3):
-		var ridge := PackedVector2Array([Vector2(0,220)])
-		for i in range(61):
-			var height := 132+layer*24+sin(i*0.31+layer*2.2)*11+sin(i*0.73)*4+sin(i*1.3+layer)*3
-			ridge.append(Vector2(i*8,roundf(height)))
-		ridge.append(Vector2(480,220))
-		draw_colored_polygon(ridge,Color("5d3650").lerp(Color("211932"),layer*0.37))
-		if layer == 0:
-			for j in range(9):
-				var bx := 109+j*7
-				var by := 119-(j*17)%23
-				var stone := Color("4a2b45")
-				draw_rect(Rect2(bx,by,8,47),stone)
-				draw_colored_polygon(PackedVector2Array([Vector2(bx-2,by),Vector2(bx+4,by-12),Vector2(bx+10,by)]),stone)
-				draw_rect(Rect2(bx+3,by+4,2,4),Color(GOLD,dawn))
-	draw_texture_rect_region(WOODS,Rect2(0,0,90,219),Rect2(340,50,267,650),Color("9d809e"))
-	draw_texture_rect_region(WOODS,Rect2(396,0,84,219),Rect2(720,0,250,650),Color("9d809e"))
-	for i in range(7):
-		var pos := Vector2(105+fposmod(clock*13+i*17,245),80+sin(clock+i)*6+i*3)
-		var flap := 2*sin(clock*5+i)-1
-		draw_polyline(PackedVector2Array([pos+Vector2(-4,flap),pos,pos+Vector2(4,flap)]),Color(NIGHT,dawn),1)
+	var forest := preload("res://levels/01_terras_abandonadas/art/01_vila_bg.png")
+	draw_texture_rect_region(forest,Rect2(0,0,480,216),Rect2(200,0,480,198),Color("8b8197").lerp(Color("ffdeab"),dawn))
+	draw_rect(Rect2(0,0,480,216),Color(0.09,0.04,0.16,0.26*(1.0-dawn)))
+	for band in range(24):
+		draw_rect(Rect2(0,band*9,480,9),Color(1.0,0.62,0.31,dawn*0.22*(1.0-band/24.0)))
 
 func _draw() -> void:
 	var dawn := smoothstep(0,story.size()*4.5-4,elapsed)
 	_horizon(dawn)
-	draw_rect(Rect2(0,FLOOR_Y,480,60),NIGHT)
-	draw_rect(Rect2(0,FLOOR_Y,480,2),Color("986359"))
-	for pt in rubble:
-		draw_rect(Rect2(pt+Vector2(0,FLOOR_Y),Vector2(5,2)),Color("493148"))
+	draw_texture_rect_region(preload("res://levels/01_terras_abandonadas/art/01_vila_terrain.png"),Rect2(0,FLOOR_Y,480,58),Rect2(180,240,480,58))
 	for i in range(42):
 		var pos := Vector2(fposmod(31*i+clock*6,480),FLOOR_Y-fposmod(75*i+clock*(8+i%9),170))
 		draw_rect(Rect2(pos,Vector2(1,2)),Color(GOLD,0.45+0.32*sin(clock*2+i)))
@@ -166,10 +135,21 @@ func _draw() -> void:
 		var alpha := smoothstep(7,10,elapsed)*(1.0-smoothstep(16,20,elapsed))
 		for at in [51,92,134,206,389,435]:
 			_knight(at,0,1 if at<SHRINE else -1,Color(0.68,0.91,1.0,alpha*0.63))
-	var light := Vector2(SHRINE,145) if elapsed<0 else Vector2(SHRINE,145).lerp(Vector2(270,95),dawn)
+	var release_time := (story.size()-2)*4.5
+	var offering := smoothstep(release_time,release_time+2.8,elapsed)
+	var light := Vector2(x+facing*14,FLOOR_Y-30).lerp(Vector2(SHRINE,161),offering)
+	var height := 18.0+offering*14.0
+	for i in range(9):
+		draw_circle(light-Vector2(0,9),48-i*5,Color(1,0.55,0.12,0.038))
+	for i in range(3):
+		var h := height*(1.0-i*0.24)
+		var radius := h*0.34
+		var sway := sin(clock*6+i)*h*0.18
+		var tongue := PackedVector2Array([light+Vector2(-radius,0),light+Vector2(-radius,-h*0.46),light+Vector2(sway,-h),light+Vector2(radius*0.35,-h*0.55),light+Vector2(radius,-h*0.65),light+Vector2(radius,0),light+Vector2(0,3)])
+		draw_colored_polygon(tongue,[Color("f36737"),Color("ffc14f"),Color("fff3bb")][i])
 	for i in range(10):
-		draw_circle(light,25-i*2,Color(1.0,0.54,0.15,0.05*(1.0-dawn)))
-	draw_circle(light,3+0.65*sin(clock*5),Color(GOLD,1.0-dawn))
+		var rise := fposmod(clock*17+i*9,48)
+		draw_circle(light+Vector2(sin(clock+i+rise*0.09)*8,-rise),1,Color(1,0.8,0.45,1.0-rise/48.0))
 	if finished:
 		draw_rect(Rect2(0,0,480,82),Color(NIGHT,0.51))
 		_caption("EPÍLOGO    •    CINZAS DA VIGÍLIA",22,11,GOLD)

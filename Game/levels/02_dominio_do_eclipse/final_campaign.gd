@@ -21,4 +21,5 @@ func _record_victory() -> void:
 	await get_tree().create_timer(5.5,false).timeout
 	if not is_inside_tree(): return
 	if not saved: SaveManager.record_victory()
+	await Memories.play_intro(true)
 	await SceneManager.transition_scene("res://levels/epilogue.tscn","",Vector2.ZERO,"up")

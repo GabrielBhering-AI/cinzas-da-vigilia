@@ -101,7 +101,11 @@ func found_count() -> int:
 		if found(id): total += 1
 	return total
 
-func play_intro() -> void:
+const ENDING = ["Quando Nethram caiu, a lua começou a sair da sombra. Na sala do trono, a chama eterna ainda ardia.", "Retirei a chama da coroa. O ouro ficou frio. Do outro lado das muralhas, os mortos fecharam os olhos.", "Levei a brasa pelo mesmo caminho por onde chegara. Ao passar pelo bosque, ouvi água correr sob a ponte.", "No lugar onde eu despertara, os nomes da Ordem ainda estavam na pedra. Ajoelhei diante deles pela última vez."]
+var narration: Array = INTRO
+
+func play_intro(ending: bool = false) -> void:
+	narration = ENDING if ending else INTRO
 	clear_remembrance()
 	clear_discovery()
 	mode = "intro"
@@ -309,7 +313,7 @@ func journal_move(direction: int) -> void:
 
 func advance_intro() -> void:
 	if closing: return
-	if page < INTRO.size() - 1:
+	if page < narration.size() - 1:
 		page += 1
 		elapsed = 0.0
 	else:
