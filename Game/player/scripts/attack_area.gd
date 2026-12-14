@@ -41,30 +41,27 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _can_hit_damage_area(damage_area: DamageArea) -> bool:
-	if damage_area == null or not is_instance_valid(damage_area):
-		return false
-	var owner := get_parent()
-	var target_owner := damage_area.get_parent()
-	var query := PhysicsRayQueryParameters2D.create(global_position, damage_area.global_position)
+	if not is_instance_valid(damage_area): return false
+	var origin := global_position
+	var destination := damage_area.global_position
+	for child in damage_area.get_children():
+		if child is CollisionShape2D and not child.disabled:
+			destination = child.global_position
+			break
+	var mask := 3 if damage_area.is_in_group("FinalBossSwordTarget") or damage_area.is_in_group("TrainingDummyDamage") else 0xFFFFFFFF
+	var query := PhysicsRayQueryParameters2D.create(origin, destination, mask)
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
-	query.exclude = [self]
-	if is_instance_valid(owner):
-		query.exclude.append(owner)
-	if is_instance_valid(target_owner):
-		query.exclude.append(target_owner)
-	var hit := get_world_2d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		return true
-	var collider := hit.get("collider") as Node
-	if collider == null:
-		return true
-	if is_instance_valid(owner) and (collider == owner or owner.is_ancestor_of(collider)):
-		return true
-	if is_instance_valid(target_owner) and (collider == target_owner or target_owner.is_ancestor_of(collider)):
-		return true
-	return false
-
+	var excluded: Array[RID] = [self.get_rid()]
+	var owner_node := get_parent() as CollisionObject2D
+	var target_owner := damage_area.get_parent() as CollisionObject2D
+	if is_instance_valid(owner_node): excluded.append(owner_node.get_rid())
+	if is_instance_valid(target_owner): excluded.append(target_owner.get_rid())
+	if damage_area.get_parent() is Breakable:
+		for child in damage_area.get_parent().get_children():
+			if child is StaticBody2D: excluded.append(child.get_rid())
+	query.exclude = excluded
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func activate(duration: float = 0.1) -> void:
@@ -79,8 +76,9 @@ func activate(duration: float = 0.1) -> void:
 
 
 func set_activate(value: bool = true) -> void:
-	activation_id += 1
-	essence_targets.clear()
+	if value:
+		activation_id += 1
+		essence_targets.clear()
 	monitoring = value
 	visible = value
 
@@ -126,22 +124,20 @@ func check_training_swing(sword: Sprite2D, sword_frame: int) -> void:
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = _training_shape
 	query.transform = sword.global_transform * Transform2D(0.0, center)
-	query.collision_mask = 32
+	query.collision_mask = 96
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	var space := get_world_2d().direct_space_state
 	for result in space.intersect_shape(query, 64):
 		var target := result.get("collider") as DamageArea
-		if not is_instance_valid(target) or not target.is_in_group("TrainingDummyDamage"):
+		if not is_instance_valid(target) or not target.monitorable:
+			continue
+		if not target.is_in_group("TrainingDummyDamage") and not target.is_in_group("FinalBossSwordTarget"):
 			continue
 		var id := target.get_instance_id()
 		if _training_targets.has(id):
 			continue
-		# Check line of sight to the actual body, not the dummy's floor pivot.
-		var ray := PhysicsRayQueryParameters2D.create(global_position, target.global_position, 3)
-		ray.collide_with_areas = false
-		ray.collide_with_bodies = true
-		if not space.intersect_ray(ray).is_empty():
+		if not _can_hit_damage_area(target):
 			continue
 		_training_targets[id] = true
 		target.take_damage(self)

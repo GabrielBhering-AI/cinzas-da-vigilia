@@ -97,6 +97,7 @@ var impact_age := -1.0
 var impact_origin := Vector2.ZERO
 var death_sent := false
 var hurt_shape: CollisionShape2D
+var sword_hurt_shape: CollisionShape2D
 const PHASE_FX = preload("res://general/bosses/final_boss/phase_fx/phase_fx.gd")
 var phase_fx: PHASE_FX
 var phase_changed_visual := false
@@ -139,6 +140,12 @@ func _ready() -> void:
 	super._ready()
 	ground_y = home.y
 	hurt_shape = damage_area.get_child(0) as CollisionShape2D
+	damage_area.add_to_group("FinalBossSwordTarget")
+	sword_hurt_shape = CollisionShape2D.new()
+	var sword_body := RectangleShape2D.new()
+	sword_body.size = Vector2(76, 101)
+	sword_hurt_shape.shape = sword_body
+	damage_area.add_child(sword_hurt_shape)
 	sprite.scale = Vector2.ONE * visual_scale * 0.5
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color("963caa")
@@ -616,6 +623,7 @@ func _update_hurtbox() -> void:
 	if state == State.EXPLOSION:
 		center = -70.0
 	hurt_shape.position = Vector2(4.0 * facing, center)
+	if is_instance_valid(sword_hurt_shape): sword_hurt_shape.position = Vector2(4.0*facing, center-3.0)
 	var intangible := state == State.TELEPORT_OUT or state == State.TELEPORT_IN or state == State.PHASE_CHANGE or is_dead
 	if damage_area.monitorable == intangible:
 		damage_area.set_deferred("monitorable", not intangible)

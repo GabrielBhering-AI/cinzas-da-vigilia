@@ -224,6 +224,7 @@ func _ready() -> void:
 	if wall_r != null and wall_r.shape is RectangleShape2D:
 		combat_wall_right = wall_r.global_position.x - (wall_r.shape as RectangleShape2D).size.x * 0.5 * absf(wall_r.global_scale.x)
 	hurt_shape = damage_area.get_child(0) as CollisionShape2D
+	damage_area.add_to_group("FinalBossSwordTarget")
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color("9e273d")
 	fill.border_color = Color("f6a2a0")
@@ -422,7 +423,7 @@ func _update_hurtbox() -> void:
 	damage_area.set_deferred("monitorable", tangible)
 	if not tangible:
 		return
-	var rect := _world_box(box)
+	var rect := _world_box(box).grow(3.0)
 	var shape := hurt_shape.shape as RectangleShape2D
 	shape.set_deferred("size", rect.size)
 	hurt_shape.set_deferred("position", rect.get_center() - global_position)

@@ -48,16 +48,16 @@ func tick(delta: float) -> void:
 		_limit_pan()
 	queue_redraw()
 
-# Region 2 follows the actual rightward doors, with optional rooms above.
+# Region 2 descends at the Baluarte, with optional rooms around the main route.
 func _layout_center() -> Vector2:
-	return Vector2(716.8, 68.1) if region == 2 else Vector2(449.0, 196.0)
+	return Vector2(651.0, 110.0) if region == 2 else Vector2(436.52, 196.0)
 
 func _minimum_zoom() -> float:
 	return 0.30 if region == 2 else 0.44
 
 func _limit_pan() -> void:
-	var half_width: float = 725.0 if region == 2 else 461.0
-	var half_height: float = 52.0 if region == 2 else 169.0
+	var half_width: float = 675.0 if region == 2 else 486.0
+	var half_height: float = 104.0 if region == 2 else 169.0
 	var extent := Vector2(maxf(0.0, half_width * zoom - AREA.size.x / 2.0 + 8.0), maxf(0.0, half_height * zoom - AREA.size.y / 2.0 + 10.0))
 	pan = pan.clamp(-extent, extent)
 
@@ -186,6 +186,7 @@ func handle_event(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				if Rect2(16, 29, 141, 20).has_point(p): _set_region(1)
 				elif Rect2(161, 29, 141, 20).has_point(p) and _region_visible(2): _set_region(2)
+				elif Rect2(15, 8, 65, 17).has_point(p): manager.show_status()
 				elif Rect2(441, 8, 25, 17).has_point(p): manager._close(true)
 				elif Rect2(345, 29, 41, 20).has_point(p): reset_view()
 				elif Rect2(389, 29, 22, 20).has_point(p): _change_zoom(1.0/1.18, AREA.get_center())
@@ -401,7 +402,8 @@ func _draw() -> void:
 		draw_line(Vector2(i,0),Vector2(i,270),Color(0.65,0.4,0.37,0.025),0.5)
 	draw_rect(Rect2(5,5,470,260),Color("805b56"),false,1.0)
 	draw_rect(Rect2(8,8,464,254),Color("3e3039"),false,0.65)
-	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(30,8,420,18),GOLD,16)
+	_label("CARTOGRAFIA DA VIGÍLIA",Rect2(82,8,352,18),GOLD,14)
+	_button(Rect2(15,8,65,17),"I · Status")
 	_button(Rect2(441,8,25,17),"X")
 	_button(Rect2(16,29,141,20),"1  Terras Abandonadas",region==1)
 	if _region_visible(2):

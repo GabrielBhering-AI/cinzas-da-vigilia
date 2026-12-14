@@ -135,7 +135,3 @@ func _draw() -> void:
 		"flasks":
 			draw_rect(Rect2(at+Vector2(-3,-6),Vector2(6,3)),Color.WHITE)
 			draw_circle(at+Vector2(0,2),5,Color.WHITE)
-	var font := ThemeDB.fallback_font
-	var text: String = NAMES.get(stat_kind, "Melhoria")
-	var text_width := font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x
-	draw_string(font,at+Vector2(-text_width*0.5,-24),text,HORIZONTAL_ALIGNMENT_LEFT,-1,10,tint)

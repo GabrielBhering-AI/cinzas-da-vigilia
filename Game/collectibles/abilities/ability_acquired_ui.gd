@@ -37,8 +37,8 @@ const ABILITIES := {
 	},
 	"dash_upgrade": {
 		"row": 0, "title": "DASH SOMBRIO",
-		"description": "Atravesse inimigos sem sofrer dano durante a investida sombria.",
-		"action": "dash", "usage": "Invulnerabilidade durante o Dash"
+		"description": "Atravesse inimigos e barreiras de luz carmesim durante a investida sombria.",
+		"action": "dash", "usage": "Atravesse os raios com o Dash Sombrio"
 	},
 	"double_jump": {
 		"row": 1, "title": "SALTO DUPLO",

@@ -289,7 +289,7 @@ func _physics_process(_delta: float) -> void:
 		# A player caught in the air lands normally, with no horizontal input.
 		velocity.x = 0.0
 		velocity.y = minf(velocity.y + gravity * _delta, max_fall_velocity)
-		move_and_slide()
+		_move_with_shadow_lasers()
 		if is_on_floor():
 			air_jump_used = false
 			air_dash_used = false
@@ -330,7 +330,7 @@ func _physics_process(_delta: float) -> void:
 		fall_limit
 	)
 
-	move_and_slide()
+	_move_with_shadow_lasers()
 
 	# Recupera as habilidades aereas
 	if is_on_floor():
@@ -357,6 +357,15 @@ func _physics_process(_delta: float) -> void:
 
 
 
+
+
+func _move_with_shadow_lasers() -> void:
+	var lasers := get_tree().get_nodes_in_group("ShadowLaser")
+	for laser in lasers:
+		laser.before_motion(self)
+	move_and_slide()
+	for laser in lasers:
+		laser.after_motion(self)
 
 
 func initialize_states() -> void:
@@ -760,7 +769,7 @@ func has_upgraded_dash() -> bool:
 
 
 func has_upgraded_double_jump() -> bool:
-	return double_jump_upgrade
+	return false
 
 
 func can_double_jump() -> bool:
@@ -895,6 +904,17 @@ func set_morph_form(active: bool) -> void:
 
 
 func can_stand_up() -> bool:
+	# Os corredores do Eclipse oferecem altura de salto, mas exigem a esfera.
+	# A checagem usa a forma real do teto, sem depender do dano ou do input.
+	if morph_active:
+		for roof in get_tree().get_nodes_in_group("MorphTunnel"):
+			var shape_node := roof.get_node_or_null("CollisionShape2D") as CollisionShape2D
+			if not is_instance_valid(shape_node) or not shape_node.shape is RectangleShape2D:
+				continue
+			var half_size: Vector2 = (shape_node.shape as RectangleShape2D).size * 0.5
+			var local_feet := shape_node.to_local(global_position)
+			if absf(local_feet.x) < half_size.x + 12.0 and local_feet.y >= half_size.y - 2.0 and local_feet.y <= half_size.y + 62.0:
+				return false
 
 	var query := PhysicsShapeQueryParameters2D.new()
 
@@ -960,9 +980,7 @@ func unlock_ability(ability_name: String) -> bool:
 		"double_jump":
 			double_jump = true
 		"double_jump_upgrade":
-			if not double_jump:
-				return false
-			double_jump_upgrade = true
+			return false
 
 		"dash":
 			dash = true

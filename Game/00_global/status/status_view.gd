@@ -1,0 +1,101 @@
+extends Control
+const FONT := preload("res://general/fonts/alagard.ttf")
+const HERO := preload("res://player/sprites/hero_v29.png")
+const ICONS := preload("res://general/sprites/abilities_vigilia_animadas.png")
+var shadow_icon: Texture2D
+const GOLD := Color("dfbb83")
+const PAPER := Color("eee0c9")
+const DIM := Color("9d899a")
+const BORDER := Color("74545e")
+const BASE := Vector2(480,270)
+var player: Player
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	shadow_icon = load("res://00_global/status/shadow_dash.png") as Texture2D
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_process(true)
+func _process(_delta: float) -> void:
+	if visible: queue_redraw()
+func _text(value: String, rect: Rect2, font_size: int, color: Color, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> void:
+	var y := rect.position.y+(rect.size.y-FONT.get_height(font_size))*0.5+FONT.get_ascent(font_size)
+	draw_string(FONT,Vector2(rect.position.x,y),value,align,rect.size.x,font_size,color)
+func _frame(rect: Rect2, color: Color = BORDER) -> void:
+	draw_rect(rect,Color("201923"))
+	draw_rect(rect,color,false,0.8)
+	draw_rect(rect.grow(-2),Color(color.r,color.g,color.b,0.35),false,0.5)
+func _draw() -> void:
+	if not is_instance_valid(player): return
+	draw_set_transform(Vector2.ZERO,0,size/BASE)
+	draw_rect(Rect2(Vector2.ZERO,BASE),Color("151119"))
+	draw_rect(Rect2(5,5,470,260),BORDER,false,1)
+	draw_rect(Rect2(8,8,464,254),Color("44303b"),false,0.7)
+	_text("STATUS DA VIGÍLIA",Rect2(12,9,456,18),16,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("Cinzas da Vigília",Rect2(12,27,456,11),8,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+	_frame(Rect2(15,43,190,24),GOLD)
+	_frame(Rect2(211,43,254,24))
+	_text("STATUS",Rect2(15,43,190,24),11,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	_text("M  ·  CARTOGRAFIA",Rect2(211,43,254,24),10,PAPER,HORIZONTAL_ALIGNMENT_CENTER)
+	_frame(Rect2(15,73,190,73))
+	draw_texture_rect_region(HERO,Rect2(30,80,28,56),Rect2(23,23,28,56),Color.WHITE)
+	_text("Vigília",Rect2(77,78,120,15),12,GOLD)
+	var known := 0
+	for key in WorldMap.rooms:
+		if key in SaveManager.discovered_areas or key==WorldMap.current_path: known+=1
+	_text("Mundo: %d%%" % roundi(100.0*known/maxf(1,WorldMap.rooms.size())),Rect2(77,99,120,12),9,PAPER)
+	_text("Vida: %s / %s" % [str(snappedf(player.hp,0.1)),str(player.max_hp)],Rect2(77,113,120,12),9,PAPER)
+	_text("Frascos: %s" % str(player.max_heal_charges),Rect2(77,127,120,12),9,PAPER)
+	_frame(Rect2(15,151,190,90))
+	_text("MELHORIAS",Rect2(21,153,178,13),10,GOLD)
+	var stats := [["health","Vitalidade"],["damage","Afiação"],["speed","Agilidade"],["healing","Essência"],["flasks","Frascos"]]
+	for i in range(stats.size()):
+		var key: String=stats[i][0]
+		var count := int(player.upgrade_levels.get(key,0))
+		var maximum := int(Player.MAX_UPGRADE_LEVELS[key])
+		var y := 167.0+i*14.0
+		_upgrade_icon(key,Vector2(29,y+6.5))
+		_text(stats[i][1],Rect2(40,y,80,13),9,PAPER)
+		_text("%d/%d"%[count,maximum],Rect2(109,y,31,13),9,GOLD)
+		for j in range(maximum):
+			var p := Vector2(151+j*12,y+6.5)
+			var points := PackedVector2Array([p+Vector2(0,-4),p+Vector2(4,0),p+Vector2(0,4),p+Vector2(-4,0)])
+			if j<count: draw_colored_polygon(points,GOLD)
+			else:
+				points.append(points[0]);draw_polyline(points,DIM,0.8,true)
+	_frame(Rect2(211,73,254,168))
+	_text("HABILIDADES",Rect2(220,75,234,13),11,GOLD)
+	var abilities := [["dash","Dash","Avanço rápido. C / Shift",0],["double_jump","Salto duplo","Segundo salto no ar. Espaço / Z",5],["morph_roll","Morph Roll","Forma esférica. Q",15],["dash_upgrade","Dash Sombrio","Atravessa barreiras sombrias. C / Shift",0]]
+	for i in range(abilities.size()):
+		var entry: Array = abilities[i]
+		var acquired := player.has_ability(str(entry[0]))
+		var y := 93.0+i*35.0
+		_frame(Rect2(219,y,238,31),GOLD if acquired else Color("55434f"))
+		if acquired:
+			var idx := int(entry[3])
+			var src := Rect2((idx%5)*64,floori(float(idx)/5.0)*64,64,64)
+			if entry[0]=="dash_upgrade":
+				draw_texture_rect(shadow_icon,Rect2(219,y-0.5,32,32),false)
+			else:
+				draw_texture_rect_region(ICONS,Rect2(219,y-0.5,32,32),src,Color.WHITE)
+		else: _text("?",Rect2(222,y+2,26,27),19,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+		_text(str(entry[1]) if acquired else "Habilidade desconhecida",Rect2(253,y+2,199,12),10,GOLD if acquired else DIM)
+		_text(str(entry[2]) if acquired else "???",Rect2(253,y+15,199,12),8,PAPER if acquired else DIM)
+	_text("I / Esc voltar   •   M cartografia",Rect2(15,245,450,14),10,DIM,HORIZONTAL_ALIGNMENT_CENTER)
+
+func _upgrade_icon(key: String, p: Vector2) -> void:
+	var tint: Color = {"health":Color("d56369"),"damage":Color("d8ae72"),"speed":Color("a9c9e0"),"healing":Color("8fbda0"),"flasks":Color("e5aa58")}.get(key,GOLD)
+	var diamond := PackedVector2Array([p+Vector2(0,-6),p+Vector2(5,0),p+Vector2(0,6),p+Vector2(-5,0)])
+	draw_colored_polygon(diamond,tint.darkened(0.55))
+	diamond.append(diamond[0]); draw_polyline(diamond,tint,0.75,true)
+	match key:
+		"health":
+			draw_line(p+Vector2(-2.5,0),p+Vector2(2.5,0),PAPER,1.2)
+			draw_line(p+Vector2(0,-2.5),p+Vector2(0,2.5),PAPER,1.2)
+		"damage":
+			draw_line(p+Vector2(-2,3),p+Vector2(2,-3),PAPER,1.2)
+			draw_line(p+Vector2(-3,0),p+Vector2(0,3),PAPER,1.0)
+		"speed":
+			for x in [-2.5,0.5]: draw_polyline(PackedVector2Array([p+Vector2(x,-2),p+Vector2(x+2,0),p+Vector2(x,2)]),PAPER,0.9,true)
+		"healing": draw_circle(p,2.0,PAPER)
+		"flasks":
+			draw_rect(Rect2(p+Vector2(-1,-3),Vector2(2,2)),PAPER)
+			draw_circle(p+Vector2(0,1),2.1,PAPER)

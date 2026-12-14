@@ -82,6 +82,11 @@ func can_open() -> bool:
 	return is_instance_valid(p) and p.hp > 0.0 and not p.is_boss_transition_locked() and not is_instance_valid(p.game_over_instance)
 
 func _input(event: InputEvent) -> void:
+	if PlayerStatus.opened: return
+	if owns_pause and event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_I or event.keycode == KEY_I):
+		get_viewport().set_input_as_handled()
+		show_status()
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_M or event.keycode == KEY_M:
 			if owns_pause:
@@ -134,6 +139,7 @@ func edge_locked(edge: Dictionary) -> bool:
 	var p := get_tree().get_first_node_in_group("Player") as Player
 	if not ability.is_empty() and (not is_instance_valid(p) or not p.has_ability(ability)):
 		return true
+	if gate == "morph_tunnel_seen" and is_instance_valid(p) and p.has_ability("morph_roll"): return false
 	if gate == "malgar_eclipse":
 		return not bool(SaveManager.persistent_data.get("guardian:" + gate, false))
 	return not gate.is_empty() and not bool(SaveManager.persistent_data.get("switch:" + gate, false))
@@ -147,3 +153,7 @@ func icon_active(item: Dictionary) -> bool:
 			return is_instance_valid(p) and not p.has_ability(k)
 		"boss": return not bool(SaveManager.persistent_data.get("guardian:" + k, false))
 	return true
+
+func show_status() -> void:
+	_close(false)
+	PlayerStatus._open()

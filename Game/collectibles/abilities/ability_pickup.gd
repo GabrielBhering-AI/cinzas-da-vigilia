@@ -3,6 +3,7 @@ class_name AbilityPickup extends Area2D
 @export_category("Ability Settings")
 @export_enum("double_jump", "dash", "morph_roll", "dash_upgrade", "double_jump_upgrade")
 var ability_name: String = "double_jump"
+@export var required_guardian: String = ""
 
 @export_category("Visual Settings")
 @export var float_amplitude: float = 2.5
@@ -114,6 +115,14 @@ func _ready() -> void:
 	material = effect_material
 	body_entered.connect(_on_body_entered)
 	check_already_unlocked()
+	_update_guardian_visibility()
+
+
+func _update_guardian_visibility() -> bool:
+	if required_guardian.is_empty(): return true
+	var ready := bool(SaveManager.persistent_data.get("guardian:" + required_guardian, false))
+	visible = ready
+	return ready
 
 
 func _process(delta: float) -> void:
@@ -126,6 +135,7 @@ func _process(delta: float) -> void:
 	check_already_unlocked()
 	if is_queued_for_deletion():
 		return
+	if not _update_guardian_visibility(): return
 	# Reavalia a coleta se a habilidade basica for adquirida
 	# enquanto o jogador ainda estiver dentro da area.
 	if monitoring and not SaveManager.is_loading and not SceneManager.is_transitioning:
@@ -272,6 +282,7 @@ func draw_forge_aura() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if collected or is_queued_for_deletion():
 		return
+	if not _update_guardian_visibility(): return
 	if not (body is Player):
 		return
 	var player: Player = body as Player

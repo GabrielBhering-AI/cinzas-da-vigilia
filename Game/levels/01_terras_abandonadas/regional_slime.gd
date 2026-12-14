@@ -1,6 +1,7 @@
 extends Slime
 ## V71: quicker response, attack poise and shorter stagger windows.
 @export var patrol_min_x: float = -1.0
+@export var patrol_max_x: float = -1.0
 @export var aggro_min_x: float = -1.0
 var hurt_lock: float = 0.0
 var hit_flash: float = 0.0
@@ -33,6 +34,13 @@ func _physics_process(delta: float) -> void:
 		if current_state == attack_state:
 			change_state(idle_state)
 	super._physics_process(delta)
+	if patrol_max_x >= 0.0 and not is_dead and global_position.x >= patrol_max_x:
+		global_position.x = patrol_max_x
+		if velocity.x > 0.0:
+			velocity.x = 0.0
+			set_facing(-1.0)
+			if current_state == attack_state or current_state == chase_state:
+				change_state(idle_state)
 	if patrol_min_x >= 0.0 and not is_dead and global_position.x < patrol_min_x:
 		global_position.x = patrol_min_x
 		velocity.x = maxf(velocity.x, 0.0)
@@ -62,6 +70,11 @@ func _on_damage_taken(hit: AttackArea) -> void:
 # Only slimes with an explicit entrance exclusion use this limit.
 func update_target() -> void:
 	super.update_target()
+	if patrol_max_x >= 0.0 and is_instance_valid(target) and target.global_position.x > patrol_max_x:
+		target = null
+		if current_state == attack_state or current_state == chase_state:
+			velocity.x = 0.0
+			change_state(idle_state)
 	if aggro_min_x >= 0.0 and is_instance_valid(target) and target.global_position.x < aggro_min_x:
 		target = null
 		if current_state == attack_state or current_state == chase_state:

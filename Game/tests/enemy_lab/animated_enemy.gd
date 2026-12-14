@@ -4,6 +4,8 @@ extends Slime
 @export var guardian_id: String = ""
 # Negative means no left boundary. Tower hound cannot enter the checkpoint alcove.
 @export var patrol_min_x: float = -1.0
+@export var patrol_max_x: float = -1.0
+var turn_cooldown := 0.0
 const FRAMES := {
 	"skeleton": preload("res://tests/enemy_lab/sprites/skeleton/animations.tres"),
 	"hound": preload("res://tests/enemy_lab/sprites/hound/animations.tres"),
@@ -17,7 +19,7 @@ const START_RANGE := {"skeleton": 66.0, "hound": 70.0, "demonkin": 50.0, "nightb
 const ACTIVE_FIRST := {"skeleton": 13, "hound": 1, "demonkin": 6, "nightborne": 9, "archdemon": 7}
 const ACTIVE_LAST := {"skeleton": 18, "hound": 5, "demonkin": 10, "nightborne": 11, "archdemon": 12}
 const CHASE := {"skeleton": 88.0, "hound": 88.0, "demonkin": 82.0, "nightborne": 104.0, "archdemon": 160.0}
-const RECOVER := {"skeleton": 0.22, "hound": 0.52, "demonkin": 0.34, "nightborne": 0.32, "archdemon": 1.25}
+const RECOVER := {"skeleton": 0.22, "hound": 0.52, "demonkin": 0.34, "nightborne": 0.68, "archdemon": 1.25}
 var animated: AnimatedSprite2D
 var mode: String = "patrol"
 var wait_time: float = 0.0
@@ -46,6 +48,18 @@ var arch_has_engaged := false
 var stagger_cooldown := 0.0
 var projectiles: Array[Dictionary] = []
 var release_done := false
+# The guardian has a separate readable, fixed-location spike attack and a ground wave.
+const NIGHT_SPIKE_WARNING := 1.05
+const NIGHT_SPIKE_RISE := 0.14
+const NIGHT_SPIKE_HOLD := 0.23
+const NIGHT_SPIKE_FALL := 0.16
+const NIGHT_SPIKE_HEIGHT := 39.0
+const NIGHT_SPIKE_WIDTH := 54.0
+const NIGHT_WAVE_WARNING := 0.82
+var night_spike_center := Vector2.ZERO
+var night_spike_hit := false
+var night_spike_visible := false
+
 const SHOT_RADIUS := 7.0
 @export var death_blast_damage: float = 2.0
 var death_blast_hit: bool = false
@@ -63,7 +77,7 @@ func _ready() -> void:
 	home = global_position
 	# A saved defeat, or an already collected ability from a legacy save, removes only campaign guardians.
 	if not guardian_id.is_empty():
-		var ability_key := "dash" if kind == "nightborne" else "double_jump"
+		var ability_key := "dash" if guardian_id == "nightborne" else "double_jump" # Legacy save IDs represent the ability slot.
 		var p := get_tree().get_first_node_in_group("Player") as Player
 		if bool(SaveManager.persistent_data.get("guardian:" + guardian_id, false)) or bool(SaveManager.save_data.get(ability_key, false)) or (is_instance_valid(p) and p.has_ability(ability_key)):
 			is_dead = true
@@ -128,6 +142,7 @@ func _play(anim: String) -> void:
 		animated.play(anim)
 
 func _start_attack(dx: float, variant: int) -> void:
+	if kind == "nightborne": variant = posmod(variant, 3)
 	if absf(dx) > 3.0:
 		_face(signf(dx))
 	mode = "attack"
@@ -144,13 +159,20 @@ func _start_attack(dx: float, variant: int) -> void:
 	var speed := 1.45 if kind == "skeleton" else (1.62 if health <= max_health * 0.5 else 1.42) if kind == "archdemon" else 0.90 if kind == "hound" else 1.0
 	if variant == 1:
 		speed = 1.24 if kind in ["nightborne", "demonkin"] else speed
-	if variant == 2 and kind == "nightborne": speed = 1.12
+	if kind == "nightborne":
+		# Slower preparation for the original sword and lunge, never change their active-frame hitboxes.
+		speed = 0.92 if variant == 0 else 1.0
 	var anim := "pulse" if kind == "archdemon" and variant != 0 else "attack"
 	animated.play(anim, speed)
 	animated.set_frame_and_progress(0, 0.0)
 	attack_duration = float(animated.sprite_frames.get_frame_count(anim)) / (animated.sprite_frames.get_animation_speed(anim) * speed)
 
 func _step_toward(dir: float, speed: float, dy: float) -> void:
+	if absf(dir) < 0.01: return
+	if dir != facing and turn_cooldown > 0.0:
+		velocity.x = 0.0
+		return
+	if dir != facing: turn_cooldown = 0.16
 	_face(dir)
 	if can_walk():
 		velocity.x = facing * speed
@@ -180,6 +202,7 @@ func _physics_process(delta: float) -> void:
 		aggro_time = 0.0
 		if mode == "attack":
 			mode = "recover"
+			night_spike_visible = false
 			wait_time = float(RECOVER[kind])
 			_play("idle")
 	var dx := target.global_position.x - global_position.x if valid else 9999.0
@@ -193,6 +216,7 @@ func _physics_process(delta: float) -> void:
 	var seen := valid and absf(dx) < (380.0 if _elite() else 290.0) and absf(dy) < 110.0 and _clear_path(target)
 	aggro_time = 3.0 if seen or (kind == "archdemon" and valid and _arena_active()) else maxf(0.0, aggro_time - delta)
 	jump_cooldown = maxf(0.0, jump_cooldown - delta)
+	turn_cooldown = maxf(0.0, turn_cooldown - delta)
 	stagger_cooldown = maxf(0.0, stagger_cooldown - delta)
 	flash_time = maxf(0.0, flash_time - delta)
 	animated.self_modulate = Color(1.0, 0.30, 0.30) if flash_time > 0.0 else Color.WHITE
@@ -219,16 +243,24 @@ func _physics_process(delta: float) -> void:
 				if kind == "archdemon" and variant == 2: reach = 320.0
 				if kind == "nightborne" and variant == 2: reach = 220.0
 				var height_limit := 110.0 if variant == 2 and _elite() else 85.0 if kind == "archdemon" else 64.0 if _elite() else 48.0
-				if seen and dist <= reach and absf(dy) < height_limit and is_on_floor() and pulse_time < 0.0:
+				if seen and dist <= reach and absf(dy) < height_limit and is_on_floor() and pulse_time < 0.0 and (kind != "nightborne" or projectiles.is_empty()):
 					_start_attack(dx, variant)
 				else:
 					_step_toward(signf(dx) if dist > 3.0 else facing, chase_speed, dy)
 			else:
-				if absf(global_position.x - home.x) > 96.0:
+				if patrol_min_x >= 0.0 and patrol_max_x >= 0.0 and patrol_max_x - patrol_min_x < 40.0:
+					# Narrow ledges are guard posts, not places to pace rapidly.
+					velocity.x = 0.0
+					_play("idle")
+				elif absf(global_position.x - home.x) > 96.0:
 					_face(signf(home.x - global_position.x))
-				elif not can_walk():
-					_face(-facing)
-				velocity.x = facing * patrol_speed if can_walk() else 0.0
+				elif not _patrol_direction_clear(facing) and turn_cooldown <= 0.0:
+					var old_facing := facing
+					_face(-old_facing)
+					if not _patrol_direction_clear(facing): _face(old_facing)
+					turn_cooldown = 0.30
+				if patrol_min_x < 0.0 or patrol_max_x < 0.0 or patrol_max_x - patrol_min_x >= 40.0:
+					velocity.x = facing * patrol_speed if _patrol_direction_clear(facing) else 0.0
 			if mode == "patrol":
 				_play("move" if absf(velocity.x) > 1.0 else "idle")
 		"reposition":
@@ -312,17 +344,20 @@ func _physics_process(delta: float) -> void:
 					mode = "patrol"
 					_play("idle")
 	if patrol_min_x >= 0.0 and velocity.x < 0.0:
-		velocity.x = maxf(velocity.x, (patrol_min_x - global_position.x) / maxf(delta, 0.001))
-		if global_position.x <= patrol_min_x + 2.0:
-			_face(1.0)
+		velocity.x = maxf(velocity.x, -maxf(0.0, global_position.x - patrol_min_x) / maxf(delta, 0.001))
+	if patrol_max_x >= 0.0 and velocity.x > 0.0:
+		velocity.x = minf(velocity.x, maxf(0.0, patrol_max_x - global_position.x) / maxf(delta, 0.001))
+
 	move_and_slide()
-	if global_position.y > home.y + 200.0:
-		global_position = home
-		velocity = Vector2.ZERO
-		mode = "recover"
-		wait_time = 0.4
-		_play("idle")
+	if _fell_into_void():
+		die()
+		return
 	queue_redraw()
+
+func _patrol_direction_clear(dir: float) -> bool:
+	if dir < 0.0 and patrol_min_x >= 0.0 and global_position.x <= patrol_min_x + 1.0: return false
+	if dir > 0.0 and patrol_max_x >= 0.0 and global_position.x >= patrol_max_x - 1.0: return false
+	return can_walk()
 
 func _begin_arch_move(dx: float) -> void:
 	mode = "reposition"
@@ -353,11 +388,94 @@ func _weapon_rect_hits(rect: Rect2, p: Player) -> bool:
 	rect.position += global_position
 	return _world_rect_hits(rect, p)
 
+func _night_spike_location() -> Vector2:
+	var x := target.global_position.x if is_instance_valid(target) else global_position.x + attack_direction * 75.0
+	var left := get_parent().get_node_or_null("ArenaBarrier") as Node2D
+	var right := get_parent().get_node_or_null("Seal") as Node2D
+	if left != null and right != null:
+		x = clampf(x, left.global_position.x + 33.0, right.global_position.x - 33.0)
+	var floor_y := global_position.y + 1.0
+	var ray := PhysicsRayQueryParameters2D.create(Vector2(x, floor_y - 160.0), Vector2(x, floor_y + 40.0), 3)
+	var result := get_world_2d().direct_space_state.intersect_ray(ray)
+	if not result.is_empty():
+		floor_y = float(result.position.y)
+	return Vector2(x, floor_y)
+
+func _night_spike_fraction() -> float:
+	var age := attack_elapsed - NIGHT_SPIKE_WARNING
+	if age < 0.0: return 0.0
+	if age < NIGHT_SPIKE_RISE: return age / NIGHT_SPIKE_RISE
+	if age < NIGHT_SPIKE_RISE + NIGHT_SPIKE_HOLD: return 1.0
+	return clampf(1.0 - (age - NIGHT_SPIKE_RISE - NIGHT_SPIKE_HOLD) / NIGHT_SPIKE_FALL, 0.0, 1.0)
+
+func _night_spike_polygon(index: int, fraction: float) -> PackedVector2Array:
+	var x := -NIGHT_SPIKE_WIDTH * 0.5 + float(index) * 18.0
+	var height := NIGHT_SPIKE_HEIGHT * fraction * (1.0 if index == 1 else 0.85)
+	return PackedVector2Array([Vector2(x,0), Vector2(x+8.0,-height), Vector2(x+18.0,0)])
+
+func _update_night_special(valid: bool) -> void:
+	velocity.x = 0.0
+	var warning := NIGHT_SPIKE_WARNING if attack_variant == 2 else NIGHT_WAVE_WARNING
+	if attack_elapsed >= warning and not release_done:
+		release_done = true
+		animated.play("attack", 1.0)
+		animated.set_frame_and_progress(9, 0.0)
+		if attack_variant == 3:
+			pulse_center = global_position
+			pulse_time = 0.0
+			pulse_hit = false
+			pulse_radius = 0.0
+			pulse_previous = 0.0
+			pulse_damage = attack_damage * 0.85
+	if attack_variant == 2 and release_done:
+		var fraction := _night_spike_fraction()
+		if valid and fraction > 0.05 and not night_spike_hit:
+			var player_shape := _active_player_shape(target)
+			if player_shape != null:
+				for index in range(3):
+					var shape := ConvexPolygonShape2D.new()
+					shape.points = _night_spike_polygon(index, fraction)
+					if shape.collide(Transform2D(0.0, night_spike_center), player_shape.shape, player_shape.global_transform):
+						night_spike_hit = target.take_damage(attack_damage, night_spike_center)
+						if night_spike_hit: break
+	var end_time := warning + (NIGHT_SPIKE_RISE + NIGHT_SPIKE_HOLD + NIGHT_SPIKE_FALL if attack_variant == 2 else 0.64)
+	if attack_elapsed >= end_time:
+		night_spike_visible = false
+		mode = "recover"
+		wait_time = 0.82
+		_play("idle")
+
+func _draw_night_special() -> void:
+	if kind != "nightborne" or mode != "attack": return
+	if attack_variant == 2 and night_spike_visible:
+		var origin := to_local(night_spike_center)
+		if not release_done:
+			var progress := clampf(attack_elapsed / NIGHT_SPIKE_WARNING,0.0,1.0)
+			var rect := Rect2(origin + Vector2(-NIGHT_SPIKE_WIDTH*0.5,-5), Vector2(NIGHT_SPIKE_WIDTH,5))
+			draw_rect(rect,Color(0.75,0.15,0.36,0.22+progress*0.38))
+			draw_rect(rect,Color("ffb16c"),false,1.0)
+			draw_line(rect.position,rect.position+Vector2(rect.size.x*progress,0),Color("ffe0a0"),2.0)
+			for index in range(3):
+				var at := origin + Vector2(-18.0+index*18.0,-7.0)
+				draw_polyline(PackedVector2Array([at+Vector2(-4,2),at+Vector2(0,-4),at+Vector2(4,2)]),Color("e898b9"),1.2,true)
+		else:
+			var fraction := _night_spike_fraction()
+			if fraction > 0.0:
+				for index in range(3):
+					var points := _night_spike_polygon(index,fraction)
+					for i in range(points.size()): points[i] += origin
+					draw_colored_polygon(points,Color("a93f78"))
+					draw_polyline(PackedVector2Array([points[0],points[1],points[2]]),Color("ef9bcc"),1.5,true)
+	elif attack_variant == 3 and not release_done:
+		var progress := clampf(attack_elapsed/NIGHT_WAVE_WARNING,0.0,1.0)
+		draw_line(Vector2(-26, -2),Vector2(26,-2),Color(0.86,0.49,0.94,0.3+progress*0.7),3.0,true)
+		draw_arc(Vector2(0,-14),18.0+progress*12.0,PI,TAU,24,Color("dfb3fa"),1.6,true)
+
 func _fire_projectiles(valid: bool) -> void:
 	var origin := global_position + Vector2(attack_direction * 23.0, -25.0)
 	if kind == "nightborne":
-		# Lâmina rasteira: pula-se por cima, sem hitbox aérea invisível.
-		projectiles.append({"pos": origin + Vector2(0, 13), "vel": Vector2(attack_direction * 245.0, 0), "life": 0.95})
+		# Original energy orb: one horizontal projectile at weapon height.
+		projectiles.append({"pos": origin, "vel": Vector2(attack_direction * 245.0, 0), "life": 0.95})
 	else:
 		var aim := Vector2(attack_direction, 0.0)
 		if valid:
@@ -435,6 +553,7 @@ func _on_damage_taken(hit: AttackArea) -> void:
 	stagger_cooldown = 1.05 if kind == "archdemon" else 0.85 if kind == "skeleton" else 0.65
 	if kind == "archdemon":
 		pulse_time = -1.0
+	night_spike_visible = false
 	mode = "hurt"
 	wait_time = 0.13 if kind in ["skeleton", "archdemon"] else 0.18 if _elite() or kind == "demonkin" else 0.23
 	if animated.sprite_frames.has_animation("hurt"):
@@ -472,6 +591,7 @@ func die() -> void:
 	if is_dead: return
 	is_dead = true
 	projectiles.clear()
+	night_spike_visible = false
 	health = 0.0
 	pulse_time = -1.0
 	velocity = Vector2.ZERO
@@ -528,3 +648,11 @@ func _draw() -> void:
 	draw_rect(Rect2(-39,-105,78,5), Color(0.08,0.05,0.06))
 	if health > 0.0:
 		draw_rect(Rect2(-38,-104,76 * clampf(health/max_health,0.0,1.0),3), Color(0.7,0.24,0.24))
+
+func _fell_into_void() -> bool:
+	var scene := get_tree().current_scene
+	if scene != null:
+		var bounds := scene.get_node_or_null("LevelBounds")
+		if bounds != null:
+			return global_position.y > float(bounds.get("height")) + 70.0
+	return global_position.y > home.y + 240.0

@@ -4,12 +4,12 @@ const GOLD := Color("d8b781")
 const FONT := preload("res://general/fonts/alagard.ttf")
 const STATIONS := [
 	{"x": 0.0, "title": "01  |  OS PRIMEIROS PASSOS", "keys": "A / D  MOVER     S  AGACHAR", "body": "Avance pela trilha. A barra no alto mostra sua vida; ao zerar, você morre."},
-	{"x": 155.0, "title": "02  |  TRAVESSIA", "keys": "ESPAÇO / Z  SALTAR     S + SALTO  DESCER", "body": "Salte sobre a plataforma. Agache e salte para descer por plataformas atravessáveis."},
-	{"x": 365.0, "title": "03  |  A LÂMINA", "keys": "X / BOTÃO ESQUERDO  ATACAR", "body": "Treine no boneco e quebre a caixa. Ataque novamente para encadear golpes; você também ataca no ar."},
-	{"x": 565.0, "title": "04  |  COMBATE E ESQUIVA", "keys": "ATAQUE, RECUO E SALTO", "body": "Leia o movimento dos inimigos, ataque nas aberturas e não encoste neles. Pratique no slime."},
-	{"x": 775.0, "title": "05  |  FRASCO DE CINZAS", "keys": "F  CURAR (NO CHÃO)", "body": "Comece com 1 frasco: cura 5 de vida. F exige ficar parado por um instante; receber dano cancela. Com frasco vazio, 10 acertos em inimigos recuperam uma carga."},
-	{"x": 975.0, "title": "06  |  SANTUÁRIO", "keys": "E  INTERAGIR / SALVAR     ESC  PAUSA", "body": "Interaja com o altar para salvar, restaurar vida e frascos. Ao morrer, volte ao último altar; sem ele, ao início."},
-	{"x": 1135.0, "title": "07  |  ALÉM DA VIGÍLIA", "keys": "E  ABRIR PASSAGEM     M  MAPA", "body": "Explore caminhos e procure segredos. Abra o mapa com M: as salas aparecem conforme você as visita. Volte às passagens bloqueadas mais tarde."}
+	{"x": 219.0, "title": "02  |  TRAVESSIA", "keys": "ESPAÇO / Z  SALTAR     S + SALTO  DESCER", "body": "Salte sobre a plataforma. Agache e salte para descer por plataformas atravessáveis."},
+	{"x": 493.0, "title": "03  |  A LÂMINA", "keys": "X / BOTÃO ESQUERDO  ATACAR", "body": "Treine no boneco e quebre a caixa. Ataque novamente para encadear golpes; você também ataca no ar."},
+	{"x": 757.0, "title": "04  |  COMBATE E ESQUIVA", "keys": "ATAQUE, RECUO E SALTO", "body": "Leia o movimento dos inimigos, ataque nas aberturas e não encoste neles. Pratique no slime."},
+	{"x": 1031.0, "title": "05  |  FRASCO DE CINZAS", "keys": "F  CURAR (NO CHÃO)", "body": "Comece com 1 frasco: cura 5 de vida. F exige ficar parado por um instante; receber dano cancela. Com frasco vazio, 10 acertos em inimigos recuperam uma carga."},
+	{"x": 1295.0, "title": "06  |  SANTUÁRIO", "keys": "E  INTERAGIR / SALVAR     ESC  PAUSA", "body": "Interaja com o altar para salvar, restaurar vida e frascos. Ao morrer, volte ao último altar; sem ele, ao início."},
+	{"x": 1450.0, "title": "07  |  ALÉM DA VIGÍLIA", "keys": "E  PASSAGEM     M  MAPA     I  INVENTÁRIO", "body": "Explore caminhos e procure segredos. M revela as salas visitadas; I mostra suas melhorias e habilidades. Retorne às passagens bloqueadas mais tarde."}
 ]
 var guide: Panel
 var guide_title: Label

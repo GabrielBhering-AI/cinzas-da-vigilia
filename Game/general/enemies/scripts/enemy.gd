@@ -103,6 +103,12 @@ func _ready() -> void:
 # =====================================
 
 func _physics_process(delta: float) -> void:
+	var scene := get_tree().current_scene
+	if not is_dead and scene != null:
+		var bounds := scene.get_node_or_null("LevelBounds")
+		if bounds != null and global_position.y > float(bounds.get("height")) + 70.0:
+			die()
+			return
 
 	if current_state == null:
 		return

@@ -6,8 +6,10 @@ class_name PlayerStateMorphRoll extends PlayerState
 
 @export_category("Morph Roll Settings")
 
-@export var roll_speed: float = 190.0
-@export var roll_jump_velocity: float = 330.0
+@export var roll_speed: float = 220.0
+@export var roll_jump_velocity: float = 375.0
+@export var roll_gravity_multiplier: float = 0.86
+@export var roll_jump_buffer: float = 0.12
 
 @export var morph_in_duration: float = 0.15
 @export var morph_out_duration: float = 0.15
@@ -36,6 +38,7 @@ var phase: Phase = Phase.TRANSFORMING
 var timer: float = 0.0
 var exit_requested: bool = false
 var jump_requested: bool = false
+var jump_buffer_remaining: float = 0.0
 
 var roll_angle: float = 0.0
 
@@ -51,6 +54,7 @@ var sprite_base_flip_h: bool = false
 
 func enter() -> void:
 	jump_requested = false
+	jump_buffer_remaining = 0.0
 	next_state = null
 	exit_requested = false
 
@@ -97,6 +101,7 @@ func enter() -> void:
 
 func exit() -> void:
 	jump_requested = false
+	jump_buffer_remaining = 0.0
 	timer = 0.0
 	next_state = null
 	exit_requested = false
@@ -126,6 +131,7 @@ func handle_input(event: InputEvent) -> PlayerState:
 	if event.is_action_pressed("jump"):
 
 		jump_requested = true
+		jump_buffer_remaining = roll_jump_buffer
 
 	return null
 
@@ -182,11 +188,10 @@ func physics_process(delta: float) -> PlayerState:
 			# =====================================
 
 			if jump_requested:
-
-				jump_requested = false
-
-				# Somente permite pular no chao
+				jump_buffer_remaining = maxf(0.0, jump_buffer_remaining - delta)
 				if player.is_on_floor():
+					jump_requested = false
+					jump_buffer_remaining = 0.0
 
 					player.velocity.y = (
 						-roll_jump_velocity
@@ -197,6 +202,8 @@ func physics_process(delta: float) -> PlayerState:
 						AudioManager.jump,
 						player.global_position
 					)
+				elif jump_buffer_remaining <= 0.0:
+					jump_requested = false
 
 		Phase.UNTRANSFORMING:
 
@@ -226,6 +233,7 @@ func physics_process(delta: float) -> PlayerState:
 func start_rolling() -> void:
 
 	phase = Phase.ROLLING
+	player.gravity_multiplier = roll_gravity_multiplier
 
 	timer = 0.0
 
@@ -247,6 +255,7 @@ func start_rolling() -> void:
 func start_untransforming() -> void:
 
 	phase = Phase.UNTRANSFORMING
+	player.gravity_multiplier = 1.0
 
 	timer = morph_out_duration
 

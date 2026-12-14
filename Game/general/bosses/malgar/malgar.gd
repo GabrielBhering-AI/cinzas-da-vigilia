@@ -296,7 +296,7 @@ var explosion_phase_threshold: float = 0.50
 # ==========================================
 
 @export_category("Phase Transition")
-@export_range(1.0, 12.0, 0.1) var phase_transition_duration: float = 6.0
+@export_range(1.0, 12.0, 0.1) var phase_transition_duration: float = 3.57
 @export_range(0.1, 10.0, 0.05) var phase_transition_burst_time: float = 2.65
 # Propriedade legada: nao cria mais uma janela sem contato na transformacao.
 @export_range(0.0, 2.0, 0.05) var phase_transition_touch_grace: float = 0.0
@@ -482,6 +482,19 @@ var touch_collision_shape: CollisionShape2D
 
 func _ready() -> void:
 	_apply_ai_balance_profile()
+	# Slightly faster attacks only; preserve health, damage and recovery windows.
+	attack_speed *= 1.13
+	phase_two_attack_speed *= 1.13
+	minimum_slash_windup /= 1.13
+	phase_two_minimum_windup /= 1.13
+	minimum_wave_windup /= 1.13
+	combo_first_speed *= 1.13
+	combo_second_speed *= 1.13
+	combo_minimum_windup /= 1.13
+	infernal_windup /= 1.13
+	infernal_speed *= 1.10
+	infernal_final_speed *= 1.13
+	explosion_windup /= 1.10
 	super._ready()
 
 	attack_area.damage = slash_damage
@@ -791,7 +804,7 @@ func _update_phase_transition(delta: float) -> void:
 
 	var duration: float = get_phase_transition_duration()
 	var impact_time: float = get_phase_burst_time()
-	var settle_time: float = lerpf(impact_time, duration, 0.50)
+	var settle_time: float = minf(duration, impact_time + 0.80)
 
 	# Os frames originais sao usados como poses, sem reproduzir a morte inteira.
 	if sprite.animation == &"phase_transition":
@@ -891,7 +904,7 @@ func _finish_phase_transition() -> void:
 	phase_transition_pending = false
 	_set_phase_two_sprite_art(true)
 	damage_area.set_deferred("monitorable", true)
-	_begin_recovery(0.35)
+	_begin_recovery(0.12)
 
 
 

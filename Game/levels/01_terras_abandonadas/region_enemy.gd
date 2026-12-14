@@ -161,11 +161,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, 450.0 * delta)
 			if remaining <= 0.0: phase = "patrol"
 	move_and_slide()
-	if global_position.y > home.y + 165.0:
-		if elite or kind == "idol":
-			global_position = home; velocity = Vector2.ZERO; phase = "recover"; remaining = 0.5
-		else:
-			queue_free()
+	if _fell_into_void():
+		die()
+		return
 	_update_pose()
 
 func _clear_path(p: Player) -> bool:
@@ -238,3 +236,11 @@ func die() -> void:
 	var fade := create_tween()
 	fade.tween_property(self, "modulate:a", 0.0, 0.48)
 	fade.tween_callback(queue_free)
+
+func _fell_into_void() -> bool:
+	var scene := get_tree().current_scene
+	if scene != null:
+		var bounds := scene.get_node_or_null("LevelBounds")
+		if bounds != null:
+			return global_position.y > float(bounds.get("height")) + 70.0
+	return global_position.y > home.y + 240.0

@@ -108,7 +108,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if WorldMap.owns_pause:
+	if WorldMap.owns_pause or PlayerStatus.opened:
 		return
 	if event.is_action_pressed("pause") and not event.is_echo():
 		# Upgrade overlays own the pause until they are explicitly dismissed.
